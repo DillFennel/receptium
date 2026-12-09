@@ -1,0 +1,97 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Контракт модели извлечения ингредиентов",
+    "version": "2.0.0",
+    "description": "На вход передаётся полный текст. На выходе строго два массива названий. required, фильтры, SQLite и ранжирование обрабатываются приложением. Та же версия ingredient-catalog.json. X-Catalog-Version в запросе/ответе рекомендуется для проверки совместимости; сам JSON не содержит метаданных."
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8000"
+    }
+  ],
+  "paths": {
+    "/v1/parse-query": {
+      "post": {
+        "operationId": "parseQuery",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelParseRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Извлечённые названия, включая пустые массивы",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelParseResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Модель недоступна"
+          },
+          "504": {
+            "description": "Тайм-аут"
+          },
+          "409": {
+            "description": "Несовместимый словарь (если версия проверяется)"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ModelParseRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "ModelParseResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "include": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          },
+          "exclude": {
+            "type": "array",
+            "maxItems": 30,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            }
+          }
+        },
+        "required": [
+          "include",
+          "exclude"
+        ]
+      }
+    }
+  }
+}

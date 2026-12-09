@@ -1,0 +1,19 @@
+{
+  "source_snapshot_sha256": "9ff3bf5629e8b68e722d2af6144511c493c414e3a4a78a39bed532bec6b59482",
+  "catalog_version": "sha256:3161456ccf1f178f8fb3e58438e3018f8d205b33fe458fe7478fa2e653b97efa",
+  "recipes": 50,
+  "ingredients": 105,
+  "aliases": 36,
+  "categories": {
+    "appetizers": 8,
+    "baking": 5,
+    "breakfast": 2,
+    "desserts": 8,
+    "drinks": 2,
+    "main": 12,
+    "salads": 10,
+    "soups": 3
+  },
+  "missing_time": 0,
+  "note": "Structural checks only; recipe correctness and timings are from the source, not experimentally verified."
+}

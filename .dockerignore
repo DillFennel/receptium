@@ -1,0 +1,11 @@
+.git
+node_modules
+.local
+.env
+.env.*
+*.sqlite*
+.next
+artifacts
+test-results
+playwright-report
+docs/coursework-source.txt

@@ -1,0 +1,47 @@
+services:
+  app:
+    build:
+      context: .
+      target: app
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8080}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      DATABASE_PATH: /app/.local/recipes.sqlite
+      MODEL_URL: http://model:8000
+      MODEL_TIMEOUT_MS: "10000"
+      TRUST_PROXY: "true"
+    volumes:
+      - recipe-data:/app/.local
+    networks: [frontend, backend]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/v1/ingredients').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+  model:
+    build:
+      context: .
+      dockerfile: mocks/model/Dockerfile
+    environment:
+      MODEL_MOCK_MODE: ${MODEL_MOCK_MODE:-normal}
+    networks: [backend]
+    restart: unless-stopped
+  nginx:
+    image: nginx:1.28-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./deploy/nginx/http.conf:/etc/nginx/conf.d/default.conf:ro
+    networks: [frontend]
+    depends_on:
+      app:
+        condition: service_healthy
+    restart: unless-stopped
+volumes:
+  recipe-data:
+networks:
+  frontend:
+  backend:
+    internal: true
+

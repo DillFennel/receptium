@@ -1,0 +1,3499 @@
+{
+  "schema_version": "1",
+  "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9",
+  "recipes": [
+    {
+      "id": "97976e94-c995-4a1b-ad39-b5977e6572e9",
+      "title": "Бутерброды \"Кораблики с икрой\"",
+      "description": "Как можно украсить обычные бутерброды с красной икрой",
+      "category": "appetizers",
+      "cooking_time_minutes": 20,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/153.jpg",
+      "steps": [
+        "Сделать бутерброды с красной икрой.",
+        "Тонко порезать лимон.",
+        "Проколоть одну сторону лимона зубочисткой, зацепить маслину.",
+        "Закрепить маслину, таким образом:",
+        "Воткнуть зубочистки в бутерброды."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "b1155666-7d6b-45e0-a33d-3d16794366f6",
+          "original_name": "Батон",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "c60c5e95-02e1-4b9f-87a1-b7c27586d3ff",
+          "original_name": "Икра красная",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "4d52e432-bbf4-4586-879b-8a6524caf48a",
+          "original_name": "Маслины",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "4e3af894-a2df-40e1-a7a0-650cac1cd65f",
+          "original_name": "Зелень",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "9",
+        "url": "https://www.povarenok.ru/recipes/show/9/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "0d0e4e2c-1847-4d94-ab02-4e4d4304dc5e",
+      "title": "Баклажаны с грибами под сметаной",
+      "description": "Обжаренные баклажаны с жареными грибами в сметанном соусе",
+      "category": "main",
+      "cooking_time_minutes": 50,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/129.jpg",
+      "steps": [
+        "Баклажаны промыть, нарезать крупными кусочками, посолить.",
+        "Уложить под пресс, чтобы из баклажанов вытек горький сок.",
+        "После этого кусочки баклажанов запанировать в муке",
+        "И обжарить в масле",
+        "До золотистого цвета",
+        "Промытые свежие грибы нарезать кусочками.",
+        "Лук нашинковать",
+        "И поджарить до золотистого цвета",
+        "В посуду для запекания уложить слоями баклажаны",
+        "Свежие (размороженные) грибы, лук",
+        "Завершающий слой - баклажаны.",
+        "Сметану смешать с мукой.",
+        "Залить сметаной баклажаны.",
+        "Накрыть крышкой, поставить в духовку.",
+        "Запекать 45 минут при температуре 200-205*С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "1982eafd-c62b-4c8d-9944-b8fde01189e7",
+          "original_name": "Баклажан",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "b0e4f990-03c5-473f-8892-a483ed694f27",
+          "original_name": "Грибы",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "8",
+        "url": "https://www.povarenok.ru/recipes/show/8/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d2e09306-1340-4ae6-8503-4bb0f4566c90",
+      "title": "Мясо в сухарях",
+      "description": "Отбитые кусочки мяса,  обжаренные в панировочных сухарях",
+      "category": "main",
+      "cooking_time_minutes": 30,
+      "servings": 4,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/120.jpg",
+      "steps": [
+        "Яйца несильно взбить.",
+        "Подготовить панировочные сухари.",
+        "Мясо, разрезанное на порционные куски, посолить, поперчить, завернуть в пищевую пленку и отбить.",
+        "Отбитое мясо обмакнуть с яйцо, затем обвалять в панировочных сухарях.",
+        "Обжарить на растительном масле до готовности.",
+        "На гарнир подавать овощи."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "dbb2e427-c976-437e-8200-4c4671af6a35",
+          "original_name": "Свинина",
+          "amount_text": "800 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "7280de26-0ba3-4c8a-99fb-9de5c73180a3",
+          "original_name": "Сухари панировочные",
+          "amount_text": "Панировка"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "7",
+        "url": "https://www.povarenok.ru/recipes/show/7/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d1091158-ddad-43cd-af29-73a05b827c97",
+      "title": "Фаршированная щука",
+      "description": "Вообще это больше, банкетное блюдо, но я думаю, что если его подать вечерком, со свечами, да еще и под винцо...",
+      "category": "main",
+      "cooking_time_minutes": 90,
+      "servings": 4,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/107.jpg",
+      "steps": [
+        "Свежую щуку почистить, не повредив кожу. Вырезать жабры. Голову отрезать.",
+        "Острым ножом подрезать кожу по окружности (со стороны головы). Освободившуюся кожу вывернуть в направлении к хвосту.",
+        "Для большей сохранности кожи подрезание лучше производить так, чтобы на коже оставался небольшой (1~2мм) слой мяса.",
+        "Плавники вырезать не нужно.",
+        "Так, постепенно подрезая и выворачивая кожу, дойти до хвоста.",
+        "Кость у хвоста отрезать, чтобы хвостовой плавник остался с кожей.",
+        "Из очищенной тушки вынуть внутренности. Вырезать хребет.",
+        "Ломтики батона замочить в молоке.",
+        "Мясо с луком и хлебом пропустить три раза через мясорубку.",
+        "Добавить размягченное сливочное масло, яйцо и взбить в пышную массу.",
+        "Посолить и поперчить.",
+        "Кожу заполнить фаршем. Заполнять не очень туго, иначе при запекании кожа лопнет.",
+        "На фольге, сложенной вдвое, выложить линию из лавровых листов и на них положить нафаршированную шкуру. Голову положить к туловищу.",
+        "Сверху щуку слегка посолить и полить лимонным соком.",
+        "Стороны фольги соединить и завернуть края три раза, оставив небольшое отверстие для выхода пара. В это отверстие влить ~0,5 стакана воды.",
+        "Щуку в фольге положить на противень и поставить в духовку на 1,5~2 часа при t=180°С.",
+        "Готовую щуку вынуть из духовки и охладить, не вынимая из фольги.",
+        "Подавать холодной, выложив на большое блюдо и украсив дольками лимона.",
+        "К фаршированной щуке подать соус с хреном.",
+        "(Совет - фаршированную щуку чаще отваривают в воде или на пару, но если нет кастрюли подходящего размера, можно запечь щуку в фольге.)"
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "ae6c8010-6fa6-4632-b90b-64e658f4d840",
+          "original_name": "Щука",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "b1155666-7d6b-45e0-a33d-3d16794366f6",
+          "original_name": "Батон",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "50 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1/4 стак."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 8,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 9,
+          "ingredient_id": "06b23302-fade-49bb-99dc-2fccc34298ce",
+          "original_name": "Лист лавровый",
+          "amount_text": "6 шт"
+        },
+        {
+          "position": 10,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": "1/4 шт"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "6",
+        "url": "https://www.povarenok.ru/recipes/show/6/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "9e092475-f7b8-4d9b-b7f9-a820444995f2",
+      "title": "Мясо в виноградных листьях",
+      "description": "Фарш со вкусом виноградных листьев.",
+      "category": "main",
+      "cooking_time_minutes": 30,
+      "servings": 4,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/169.jpg",
+      "steps": [
+        "Виноградные листья промыть, ошпарить кипятком.",
+        "Лук почистить, порезать кубиками, обжарить в растительном масле.",
+        "Мокровь натереть на мелкой терке и обжарить вместе с луком.",
+        "Фарш посолить, добавить приправы по вкусу, перемешать с жареным луком и морковью.",
+        "Чайной ложкой выложить фарш на листья, свернуть конвертиком.",
+        "Выложить в сковороду с растительным маслом и жарить под крышкой. Обжарить с двух сторон."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "ce235d5f-7f34-4870-b2e4-106894cac0c1",
+          "original_name": "Фарш мясной",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "032b4218-f49d-4820-97dd-4a8449ad5bd9",
+          "original_name": "Лист виноградный",
+          "amount_text": "15 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "d2e84d5d-84f9-46f4-b2ff-39b55dfe9da0",
+          "original_name": "Приправа",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "11",
+        "url": "https://www.povarenok.ru/recipes/show/11/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d0daedfa-cfa8-4fc8-aa82-ce6711b76daf",
+      "title": "Винегрет",
+      "description": "Салат овощной",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/155.jpg",
+      "steps": [
+        "Морковь, свеклу и картофель отварить.",
+        "...",
+        "Морковь, свеклу и картофель нарезать мелкими кубиками.",
+        "...",
+        "...",
+        "Квашеную капусту выложить в глубокую посуду.",
+        "Огурец нарезать кубиками, добавить к квашеной капусте.",
+        "Лук нарезать полукольцами.",
+        "Добавить к капусте, положить зеленый горошек.",
+        "Все овощи соединить.",
+        "...",
+        "Заправить растительным маслом, посолить",
+        "И тщательно перемешать."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "819eedb0-210a-4aca-bf53-0ab2880fb34b",
+          "original_name": "Капуста квашеная",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "095bcc8b-37ca-481e-8b65-a65f15b89cc4",
+          "original_name": "Свекла",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "8a8ae431-3ceb-4904-b162-13b5f7cdb544",
+          "original_name": "Огурец соленый",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "1bf4010a-b758-4110-8348-7df61fd6b8be",
+          "original_name": "Горошек зеленый",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "10",
+        "url": "https://www.povarenok.ru/recipes/show/10/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "e660c52c-86c1-43aa-bbe9-aa2fa15369b9",
+      "title": "Заливное в яйцах",
+      "description": "Оригинальное заливное в форме яиц станет прекрасным украшением стола",
+      "category": "appetizers",
+      "cooking_time_minutes": 60,
+      "servings": 15,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/1/184.jpg",
+      "steps": [
+        "Мясо отварить.",
+        "Бульон процедить.",
+        "Желатин замочить в 1/2 стакане воды.",
+        "Мясо порезать мелкими кусочками или разделать по волокнам.",
+        "Колбасу порезать мелкими кубиками.",
+        "Перец также порезать мелкими кубиками.",
+        "Зелень промыть и обсушить, разделать по веточкам.",
+        "В подготовленную скорлупу разложить маленькие веточки зелени, перец, мясо и колбасу.",
+        ".",
+        ".",
+        ".",
+        "В кипящем процеженном бульоне растворить набухший желатин.",
+        "Горячим бульоном залить подготовленные «яйца».",
+        "Поставить в холодильник на ночь. Утром очистить от скорлупы, как вареные яйца."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "30 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "edc24cbf-c4e4-405e-8179-de6717bd5769",
+          "original_name": "Мясо",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "2f9edd9d-011f-42a6-86c0-965cdd2f20fb",
+          "original_name": "Колбаса",
+          "amount_text": "300 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "d8870c62-89df-49e3-b5cb-6224375dd768",
+          "original_name": "Желатин",
+          "amount_text": "60 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "1356b600-e2f2-413f-8a03-93e2934ed529",
+          "original_name": "Перец сладкий",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "4e3af894-a2df-40e1-a7a0-650cac1cd65f",
+          "original_name": "Зелень",
+          "amount_text": "1 пуч."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "12",
+        "url": "https://www.povarenok.ru/recipes/show/12/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "857a323a-2649-4790-8f53-68fca488bf22",
+      "title": "Квашеная капуста без уксуса",
+      "description": "Как вкусно квасить капусту для тех, кто не любит уксус.",
+      "category": "appetizers",
+      "cooking_time_minutes": 40,
+      "servings": 15,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/2/262.jpg",
+      "steps": [
+        "Рассол вскипятить с солью. Охладить.",
+        "Капусту нашинковать.",
+        "Морковь натереть на крупной терке.",
+        "Плотно набить в 5ти-литровую банку (лучше в широким горлышком).",
+        "Таким образом.",
+        "Залить охлажденным рассолом.",
+        "Оставить на двое суток при комнатной температуре.",
+        "За это время несколько раз «протыкать» капусту (до дна), чтобы выходили газы.",
+        "Через двое суток слить рассол.",
+        "В нем расстворить сахарный песок (на 1 литр рассола).",
+        "Вновь залить в капусту. Через 10-12 часов убрать в холод."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "f8949be5-3c4f-426f-a6e7-7a0a71ab7aca",
+          "original_name": "Капуста белокочанная",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "1 л"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "17",
+        "url": "https://www.povarenok.ru/recipes/show/17/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "451575ea-9da3-4122-b2f8-694504dc5d46",
+      "title": "Запеканка \"Курица под шубой\"",
+      "description": "Картофельная запеканка с куриными грудками.",
+      "category": "main",
+      "cooking_time_minutes": 90,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/2/219.jpg",
+      "steps": [
+        "Курицу порезать мелкими кусочками, замариновать с приправами.",
+        "Сыр натереть на крупной терке.",
+        "Помидор нарезать тонкими кружочками.",
+        "Картофель натереть на терке или порезать кружочками.",
+        "Выложить на блюдо для запекания слой картофеля, на него кусочки курицы.",
+        "Затем снова картофель.",
+        "Залить все стаканом молока.",
+        "Сверху выложить помидоры.",
+        "Посыпать сыром.",
+        "Накрыть крышкой и поставить в духовку. Запекать 40-50 минут при 220-230 градусах. Последние 10 минут запекать без крышки для образования корочки."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "0cbf1801-d0cc-4de9-9d9a-cf163e1ee29b",
+          "original_name": "Грудка куриная",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "1aec4847-06af-4b3a-aed2-0ff6cc648c32",
+          "original_name": "Помидор",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "d2e84d5d-84f9-46f4-b2ff-39b55dfe9da0",
+          "original_name": "Приправа",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "c1c15a53-dda2-420b-97f6-378c8af8756e",
+          "original_name": "Сыр твердый",
+          "amount_text": "300 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "14",
+        "url": "https://www.povarenok.ru/recipes/show/14/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "f8a81014-8a90-4f1e-9351-07b27397f23d",
+      "title": "Котлеты куриные",
+      "description": "Котлеты из курицы в панировочных сухарях.",
+      "category": "main",
+      "cooking_time_minutes": 30,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/306.jpg",
+      "steps": [
+        "Батон замочить в молоке.",
+        "Мясо курицы отделить от костей.",
+        "Пропустить через мясорубку курицу, лук, батон.",
+        "Добавить яйца, перец.",
+        "Сформировать котлеты, обвалять в панировочных сухарях.",
+        "Обжарить с двух сторон на растительном масле."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "2f63d3df-65cd-4d1f-a0e6-d24a361abadf",
+          "original_name": "Курица",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "b1155666-7d6b-45e0-a33d-3d16794366f6",
+          "original_name": "Батон",
+          "amount_text": "1/3 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 8,
+          "ingredient_id": "7280de26-0ba3-4c8a-99fb-9de5c73180a3",
+          "original_name": "Сухари панировочные",
+          "amount_text": "Панировка"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "21",
+        "url": "https://www.povarenok.ru/recipes/show/21/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "7bf89edb-51b5-49be-888d-90d91261f73f",
+      "title": "Запеканка с куриной печенью",
+      "description": "Картофельная запеканка с куриной печенкой.",
+      "category": "main",
+      "cooking_time_minutes": 40,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/2/200.jpg",
+      "steps": [
+        "Картофель отварить, сделать пюре с добавлением кипяченого молока.",
+        "Куриную печень обжарить в растительном масле.",
+        "Пропустить через мясорубку.",
+        "Лук порезать кубиками.",
+        "Обжарить на растительном масле.",
+        "Печенку смешать с обжаренным луком.",
+        "Желток отделить от белка.",
+        "Подготовленную для запеканки форму смазать растительным маслом.",
+        "Первым слоем положить пюре...",
+        "Затем фарш...",
+        "Затем снова пюре. Сделать углубления.",
+        "Смазать желтком и поставить в духовку.",
+        "Запекать в течение 30 минут при 200-230 градусах."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "1.5 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "0e909370-94a4-48c8-8381-7679a2b5c675",
+          "original_name": "Печень куриная",
+          "amount_text": "700 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "13",
+        "url": "https://www.povarenok.ru/recipes/show/13/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "17780e11-5fd9-4664-964b-001ec26293bd",
+      "title": "Кексы с изюмом",
+      "description": "Кексы в формочках с изюмом",
+      "category": "baking",
+      "cooking_time_minutes": 50,
+      "servings": 12,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/2/297.jpg",
+      "steps": [
+        "Растереть яйца с сахаром.",
+        "Добавить творог, тщательно перемешать.",
+        "К смеси добавить ванилин, соду, гашеную уксусом.",
+        "Маргарин растопить.",
+        "Влить к творожной массе.",
+        "Добавить муку и замесить тесто.",
+        "В тесто добавить ошпаренный изюм изюм, перемешать.",
+        "Разложить по формочкам и запекать в духовке 30 минут при температуре 200 С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "cfeb6884-d9a9-457d-b006-fd3fb89af716",
+          "original_name": "Творог",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "e2fbdb6c-571a-4f34-8794-0083f4e4365d",
+          "original_name": "Маргарин",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "57476df8-9062-470b-bdbc-1deb1f07265f",
+          "original_name": "Изюм",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "c92a5637-0ab4-4b00-8a81-c1957ddf2f69",
+          "original_name": "Сода",
+          "amount_text": "1/2 ч. л."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "19",
+        "url": "https://www.povarenok.ru/recipes/show/19/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "3e9a77b4-d528-474f-bc4d-c494cf970654",
+      "title": "Суфле \"Апельсины в снегу\"",
+      "description": "Апельсиновые чашечки, наполненные нежным суфле.",
+      "category": "desserts",
+      "cooking_time_minutes": 60,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/328.jpg",
+      "steps": [
+        "Из сахара и 2 ст. ложек воды приготовить сахарный сироп.",
+        "Апельсины разрезать на половинки, вынуть из них мякоть.",
+        "Сварить измельченную мякоть в сахарном сиропе, пока жидкость не станет прозрачной.",
+        "...",
+        "Взбить белки с щепоткой сахара. Добавить апельсиновую мякоть и крахмал.",
+        "Взбить полученную массу.",
+        "Апельсиновые половинки уложить в огнеупорное блюдо и наполнить полученной массой.",
+        "...",
+        "Накрыть лощеной бумагой или фольгой и поставить в духовку на 15 минут при температуре 200 С.",
+        "..."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "fb822c8f-dc34-490c-825f-9697389b33bb",
+          "original_name": "Апельсин",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "250 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "61972cd7-9c5e-470a-a404-8f0666dc5c6e",
+          "original_name": "Белок яичный",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "d14f80ec-fd8f-4302-bcc4-a1bddfa9ebaf",
+          "original_name": "Крахмал",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "11b92c1e-a509-4191-9cb5-e1c06d742574",
+          "original_name": "Сахарная пудра",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "249e0d97-65b5-4a5a-91e2-baa95fe9bace",
+          "original_name": "Шоколад молочный",
+          "amount_text": "Шоколад"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "22",
+        "url": "https://www.povarenok.ru/recipes/show/22/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "5d31d8ac-a982-482a-aa04-366e0c07175d",
+      "title": "Коктейль с глазурью",
+      "description": "Шоколадный коктейль с шоколадной глазурью.",
+      "category": "drinks",
+      "cooking_time_minutes": 25,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/2/299.jpg",
+      "steps": [
+        "Сделать глазурь для коктейля:",
+        "Смешать 100 мл воды и 100 мл молока, вскипятить на небольшом огне.",
+        "Добавить муку, какао и сахар.",
+        "Довести до загустения.",
+        "В миксере взбить молоко с получившейся глазурью."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "249e0d97-65b5-4a5a-91e2-baa95fe9bace",
+          "original_name": "Шоколад молочный",
+          "amount_text": "Шоколад"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "709dc2c2-a763-4da1-b0e3-fad1aa9180ae",
+          "original_name": "Лед",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "100 мл"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "f406ccfd-7197-463e-8f4c-66d79f1d480f",
+          "original_name": "Какао-порошок",
+          "amount_text": "50 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "20",
+        "url": "https://www.povarenok.ru/recipes/show/20/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "13066755-70e6-4712-add9-e68067171059",
+      "title": "Грибной пудинг",
+      "description": "Запеченные грибы с картофелем",
+      "category": "main",
+      "cooking_time_minutes": 90,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/386.jpg",
+      "steps": [
+        "Свежие вымытые грибы порезать достаточно крупно, посолить.",
+        "Обжарить на растительном масле.",
+        "Пережарить отдельно мелконарезанный репчатый лук.",
+        "Картофель помыть и нарезать тонкими кольцами.",
+        "В глиняную чашку или углубленную кастрюлю, смазанную растительным маслом, укладывать слоями жареные грибы,",
+        "Лук и ломтики картофеля.",
+        "Картофель посолить.",
+        "После того, как выложите второй слой картофеля, посолить и смазать его сметаной или майонезом.",
+        "Выложить третий слой грибов, лука и картофеля, смазать сметаной или майонезом.",
+        "Запекать в духовке 45-60 минут при температуре 220-230*С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "b0e4f990-03c5-473f-8892-a483ed694f27",
+          "original_name": "Грибы",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "6 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": "по вкусу"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "по вкусу"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "по вкусу"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "31",
+        "url": "https://www.povarenok.ru/recipes/show/31/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "0395c330-00b5-44d0-84ac-cb9e95889895",
+      "title": "Рыба в кляре",
+      "description": "Рыба в тесте, обжаренная на масле",
+      "category": "appetizers",
+      "cooking_time_minutes": 40,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/408.jpg",
+      "steps": [
+        "Рыбу нарезать кусочками, слегка посолить.",
+        "Для кляра: взбить яйца, посолить, добавить майонез",
+        "И мелко нарезанный лук.",
+        "Все перемешать, постепенно добавляя муку. По густоте кляр должен получиться, как тесто на оладьи.",
+        "Затем обмакивая каждый кусок рыбы в тесте, обжаривать на сковороде в разогретом растительном масле.",
+        "Масло в сковороду добавлять так, чтобы кусочки были покрыты, и обжаривать с каждой стороны."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "afbce820-7eb6-4cfb-822c-8e5225b3410d",
+          "original_name": "Филе рыбное",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": "по вкусу"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "по вкусу"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "33",
+        "url": "https://www.povarenok.ru/recipes/show/33/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "1e9c6e09-83ce-47e1-839e-c885817cb121",
+      "title": "Свинина с клюквой",
+      "description": "Свинина с чесноком,  шпигованная ягодами клюквы",
+      "category": "appetizers",
+      "cooking_time_minutes": 120,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/352.jpg",
+      "steps": [
+        "Мясо промыть, разрезать на куски, посолить, поперчить, прорезать ножом углубления, которые заполнить целыми ягодами клюквы и выдавленным чесноком.",
+        "Клюквы пропустить через мясорубку (мороженые ягоды обдать кипятком).",
+        "Кашицей из ягод замариновать подготовленное мясо, оставить на ночь в холодильнике.",
+        "Завернуть мясо в фольгу так, чтобы не вытекала жидкость. Поставить в духовку на 1 час при температуре 150° С.",
+        "Через час мясо вынуть, раскрыть фольгу, затем снова поставить в духовку при температуре 230° С на 45-60 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "dbb2e427-c976-437e-8200-4c4671af6a35",
+          "original_name": "Свинина",
+          "amount_text": "1.5 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "89550dfd-434c-4dc3-9ffd-f988d8ce962c",
+          "original_name": "Клюква",
+          "amount_text": "300 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "27",
+        "url": "https://www.povarenok.ru/recipes/show/27/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "6154d9c8-942f-4d1d-bf46-22509ff244e7",
+      "title": "Домашние чебуреки",
+      "description": "Вкусные чебуреки в домашних условиях",
+      "category": "baking",
+      "cooking_time_minutes": 40,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/367.jpg",
+      "steps": [
+        "Муку насыпать горкой, сделать углубление, влить молоко, яйца, соду, соль - по вкусу.",
+        "Замесить тесто.",
+        "Тесту дать 20-30 минут постоять в холодном месте. Затем тонко раскатать (до 2 мм), вырезать из него кружки величиной с небольшое блюдце.",
+        "На половину каждого кружка положить фарш, накрыть его другой половиной кружка и соединить края, предварительно смазав их взбитым сырым яйцом и еще раз придавить скалкой.",
+        "Фарш готовить так: вареное мясо вместе с луком пропустить через мясорубку.",
+        "Добавить соль, перец, перемешивая, влить 4-5 ст. ложек воды.",
+        "Жарить чебуреки в хорошо разогретом масле."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1/2 л"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "1 ч. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "f93c373b-c210-42ed-9096-a4b2373ff81d",
+          "original_name": "Сода гашеная уксусом",
+          "amount_text": "1/2 ч. л."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "f0d0b2e9-ef69-458e-bc88-107ed17386ab",
+          "original_name": "Масло подсолнечное",
+          "amount_text": "2 стак."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "edc24cbf-c4e4-405e-8179-de6717bd5769",
+          "original_name": "Мясо",
+          "amount_text": "700 г"
+        },
+        {
+          "position": 8,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 9,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 10,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "5 ст. л."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "28",
+        "url": "https://www.povarenok.ru/recipes/show/28/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "7702146e-16ca-4c44-b6a7-2abe53ea1fbc",
+      "title": "Форель соленая в масле",
+      "description": "Малосоленая красная рыба с маслом",
+      "category": "appetizers",
+      "cooking_time_minutes": 30,
+      "servings": 15,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/369.jpg",
+      "steps": [
+        "Рыбу почистить, отделить от костей, снять кожу.",
+        "Нарезать тонкими ломтиками.",
+        "Смешать соль с сахаром. Укладывать кусочки рыбы слоями, посыпая солью и смазывая маслом. Кусочки брюшка укладывать в последнюю очередь сверху и маслом не смазывать.",
+        "Оставить на 1 час при комнатной температуре, потом убрать в холодильник."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "9fd9ea41-f699-443f-ab81-675acd9b3dff",
+          "original_name": "Форель",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 ст. л."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "29",
+        "url": "https://www.povarenok.ru/recipes/show/29/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "094e4fe2-9e73-4bdc-8188-871016bbd87c",
+      "title": "Торт \"Идеал\"",
+      "description": "Быстрый и легкий торт",
+      "category": "desserts",
+      "cooking_time_minutes": 50,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/3/398.jpg",
+      "steps": [
+        "Готовить торт на паровой бане. В большую кастрюлю налить горячую воду, в нее поставить малую кастрюльку, положить в нее масло, песок и слегка взбитые яйца.",
+        "Размешать, добавить мед, посолить и добавить соду. Держать на паровой бане 10 минут, помешивая.",
+        "Всыпать муку и, помешивая, подержать 5 минут, чтобы масса хорошо прогрелась.",
+        "Затем выложить на стол и подмесить мукой, пока не остыло, и разделить на 6 равных частей.",
+        "Раскатать в тонкие коржи. Выпекать коржи минут 10 при 150°.",
+        "Сделать крем, взбив сливочное масло со сгущенкой.",
+        "Остывшим коржам придать форму, обрезав края по тарелке.",
+        "Затем смазать кремом, чтобы они пропитались оставить на несколько часов (но не в холодильнике)."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "450 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "4117b234-85c8-4b22-9b10-fff0b84d70e3",
+          "original_name": "Мед",
+          "amount_text": "1 ст. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "f93c373b-c210-42ed-9096-a4b2373ff81d",
+          "original_name": "Сода гашеная уксусом",
+          "amount_text": "1/3 ч. л."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "c8a81e74-18b1-4cdd-bfe5-f20c9be17b7e",
+          "original_name": "Молоко сгущенное",
+          "amount_text": "1 бан."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "32",
+        "url": "https://www.povarenok.ru/recipes/show/32/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "ac7875bc-b4b4-4d87-bdc7-fc13d41b5fcc",
+      "title": "Торт из молочной смеси \"Малютка\"",
+      "description": "Легкий торт с кремом можно приготовить, используя детскую сухую смесь \"Малютка\".",
+      "category": "desserts",
+      "cooking_time_minutes": 60,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/436.jpg",
+      "steps": [
+        "Яйца, сахар и «Малютку» растереть, добавить муку, соду и воду.",
+        "Из полученного теста выпечь 3-4 коржа: 10-15 минут в духовке при 200-220 градусах.",
+        "Сделать крем: сливочное масло слегка взбить.",
+        "Добавить воду и «Малютку». Все тщательно растереть.",
+        "Полученным кремом, смазать каждый корж."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "39e4d9e8-b569-459f-980a-7f84b84c765f",
+          "original_name": "Смесь молочная",
+          "amount_text": "2 стак."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "c92a5637-0ab4-4b00-8a81-c1957ddf2f69",
+          "original_name": "Сода",
+          "amount_text": "1/2 ч. л."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "3 ст. л."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "200 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "36",
+        "url": "https://www.povarenok.ru/recipes/show/36/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "06a2004b-2b71-4f49-a46b-ffeab1d35c63",
+      "title": "Курица в пиве",
+      "description": "Тушеная курица с овощами в пиве",
+      "category": "main",
+      "cooking_time_minutes": 90,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/424.jpg",
+      "steps": [
+        "Разделать курицу на куски. Замариновать с приправами и майонезом.",
+        "Оставить на 30-60 минут.",
+        "Разогреть духовку до 180-200°С. Налить в 3х-литровую банку стакан горячей воды и поставить на противне! (или поддоне) в духовку на 5-7 минут (чтобы банка разогрелась).",
+        "Вынуть банку на противне! (или поддоне) из духовки и можно укладывать в нее кусочки курицы. Укладывать лучше слоями: несколько кусочков курицы, затем слой овощей, снова курица и овощи.",
+        "Затем залить в банку пиво.",
+        "Поставить банку с курицей в духовку на 15-20 минут при температуре 180-200°С.",
+        "Затем температуру можно увеличить до 230°С и тушить еще 25-30 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "2f63d3df-65cd-4d1f-a0e6-d24a361abadf",
+          "original_name": "Курица",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "dff4e163-548b-4704-a02b-2a6acdcf9456",
+          "original_name": "Пиво светлое",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "11ea0372-fa21-4256-bee4-f917ea75ca66",
+          "original_name": "Овощи",
+          "amount_text": "0.5 кг"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "d2e84d5d-84f9-46f4-b2ff-39b55dfe9da0",
+          "original_name": "Приправа",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "1 стак."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "34",
+        "url": "https://www.povarenok.ru/recipes/show/34/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "7df01fce-1dac-46fa-8042-0170c6cd58af",
+      "title": "Салат \"Мужской каприз\"",
+      "description": "Мясной салат с маринованным луком",
+      "category": "salads",
+      "cooking_time_minutes": 40,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/443.jpg",
+      "steps": [
+        "Луковицу нарезать полукольцами и выдержать в маринаде: 1 стакан воды, 1 ст. ложка 9%-ного уксуса.",
+        "Говядину отварить и пропустить через мясорубку (НЕ заменяйте говядину жареным готовым фаршем).",
+        "Яйца и сыр натереть на терке.",
+        "Все это уложить слоями:",
+        "1-й слой - лук",
+        "2-й слой - мясо",
+        "3-й слой - яйца",
+        "4-й слой - сыр",
+        "Каждый слой промазать майонезом."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "8ac0e0a4-d16b-4453-a1ea-f12481e855ff",
+          "original_name": "Говядина",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "c1c15a53-dda2-420b-97f6-378c8af8756e",
+          "original_name": "Сыр твердый",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "37",
+        "url": "https://www.povarenok.ru/recipes/show/37/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "66c8923f-8ee7-492a-8ff2-e9d1af67a0f0",
+      "title": "Курица с лимоном",
+      "description": "Жареная курица с лимонной цедрой и маслом на картофеле",
+      "category": "main",
+      "cooking_time_minutes": 90,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/426.jpg",
+      "steps": [
+        "Лимон очистить от цедры. Цедру мелко нарезать.",
+        "Сливочное масло, цедру лимона, приправу смешать, выдавить чеснок.",
+        "Тщательно перемешать.",
+        "На грудке курицы сделать кармашек из кожи.",
+        "Наполнить массой из сливочного масла и цедры лимона.",
+        "Сверху курицу натереть солью, внутрь положить разрезанный на 4 части лимон. Уложить ее на противень.",
+        "Вокруг курицы уложить картофель, нарезанный тоненькими кружочками. Все смазать майонезом.",
+        "Запекать в духовке при температуре 220*С в течение 1 часа на 1 кг курицы."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "6 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "d2e84d5d-84f9-46f4-b2ff-39b55dfe9da0",
+          "original_name": "Приправа",
+          "amount_text": "2 ч. л."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "3 зуб."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "2f63d3df-65cd-4d1f-a0e6-d24a361abadf",
+          "original_name": "Курица",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": "1 стак."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "35",
+        "url": "https://www.povarenok.ru/recipes/show/35/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "28a24cb7-53fb-499c-a605-dbdfa2ca4238",
+      "title": "Творожное печенье с глазурью",
+      "description": "Нежное печенье из творога, покрытое шоколадной глазурью",
+      "category": "desserts",
+      "cooking_time_minutes": 60,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/4/449.jpg",
+      "steps": [
+        "Сахар и яйца взбить.",
+        "Добавить масло, сметану и соду.",
+        "Затем какао и орехи. Все тщательно перемешать.",
+        "Влить полученную жидкость в миску с мукой. Тщательно размешать.",
+        "Полученное тесто вылить на противень или в форму для запекания. Поставить в духовку. Выпекать корж от 15 до 30 минут в зависимости от толщины теста при температуре 200-220 С.",
+        "Пока выпекается корж, сделать крем.",
+        "Хорошо вымешать (взбить) до однородной массы масло, творог и сгущенку.",
+        "Готовый корж охладить и смазать творожным кремом.",
+        "Сделать глазурь, смешав молоко и растопленные шоколад, сахар, масло.",
+        "Корж с кремом сверху полить глазурью."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "c92a5637-0ab4-4b00-8a81-c1957ddf2f69",
+          "original_name": "Сода",
+          "amount_text": "1/2 ч. л."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "abe20a6d-f8f5-4db8-a58d-2ecbd867c01c",
+          "original_name": "Орехи",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "f406ccfd-7197-463e-8f4c-66d79f1d480f",
+          "original_name": "Какао-порошок",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 9,
+          "ingredient_id": "cfeb6884-d9a9-457d-b006-fd3fb89af716",
+          "original_name": "Творог",
+          "amount_text": "1 пач."
+        },
+        {
+          "position": 10,
+          "ingredient_id": "c8a81e74-18b1-4cdd-bfe5-f20c9be17b7e",
+          "original_name": "Молоко сгущенное",
+          "amount_text": "1/2 бан."
+        },
+        {
+          "position": 11,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 ч. л."
+        },
+        {
+          "position": 12,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "150 г"
+        },
+        {
+          "position": 13,
+          "ingredient_id": "249e0d97-65b5-4a5a-91e2-baa95fe9bace",
+          "original_name": "Шоколад молочный",
+          "amount_text": null
+        },
+        {
+          "position": 14,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 15,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "50 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "38",
+        "url": "https://www.povarenok.ru/recipes/show/38/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "9ea9bccb-0702-44f5-abbb-cdf19f5069e7",
+      "title": "Пирожные \"Шу\"",
+      "description": "Пирожные из заварного теста со взбитыми сливками",
+      "category": "desserts",
+      "cooking_time_minutes": 60,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/510.jpg",
+      "steps": [
+        "Воду довести до кипения, добавить сахар, соль, масло.",
+        "В кипящую воду высыпать всю муку, тесто проварить 5 минут.",
+        "Отделить желтки.",
+        "Охладить тесто до 70°C и постепенно, взбивая тесто, вводить желтки и яйца.",
+        "Готовое тесто ложкой выкладывать на слегка смазанный противень в виде маленьких булочек",
+        "и выпекать 40 минут в горячей духовке при температуре 220°С, не открывая ее.",
+        "Готовые булочки охладить и разрезать пополам по горизонтали. Середину заполнить кремом или взбитыми сливками."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "09815b11-90dd-4e35-8610-964225951d30",
+          "original_name": "Желток яичный",
+          "amount_text": "8 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "10 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "120 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": "230 мл"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "43",
+        "url": "https://www.povarenok.ru/recipes/show/43/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "09220e33-b28b-4f31-b5b3-b54c68d7afae",
+      "title": "Зразы манные с мясом",
+      "description": "Зразы из манной крупы с начинкой из мяса",
+      "category": "main",
+      "cooking_time_minutes": 30,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/540.jpg",
+      "steps": [
+        "В кипящее молоко добавить масло, соль и постепенно всыпать крупу, быстро помешивая ложкой,",
+        "и на слабом огне варить ее 5-7 минут.",
+        "Затем добавить сырые яйца, хорошо вымешать и разделить на лепешки.",
+        "Одновременно сварить мясо, дважды пропустить его через мясорубку",
+        "(или измельчить в кухонном комбайне).",
+        "По желанию добавить жареный лук.",
+        "Мясо разложить на лепешки из манки, края соединить и сформировать желаемую форму.",
+        "Обвалять в муке и обжарить на растительном масле с двух сторон."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "1 ч. л."
+        },
+        {
+          "position": 2,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "1 л"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "ea1d5ca7-c777-4801-9935-2b0bd9a53412",
+          "original_name": "Крупа манная",
+          "amount_text": "1.5 стак."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "edc24cbf-c4e4-405e-8179-de6717bd5769",
+          "original_name": "Мясо",
+          "amount_text": "0.5 кг"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "45",
+        "url": "https://www.povarenok.ru/recipes/show/45/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "cf4af8fc-09f4-4015-9503-22e3b3466ce9",
+      "title": "Дачный кабачок",
+      "description": "Кружочки кабачка, запеченные с фаршем и майонезом",
+      "category": "main",
+      "cooking_time_minutes": 60,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/542.jpg",
+      "steps": [
+        "Фарш посолить, поперчить, перемешать. По желанию добавить жаренный репчатый лук.",
+        "Кабачок очистить, порезать кольцами (1-1,5 см), вынуть сердцевину. Посолить.",
+        "Выложить на противень, смазанный растительным маслом, кружочки из кабачка. Наполнить середину фаршем.",
+        "Сверху фарш смазать майонезом. Поставить в духовку.",
+        "Запекать 25-30 минут при температуре 220° С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "a6115ac9-bd0a-4dea-9255-50bccd52c608",
+          "original_name": "Кабачок",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "ce235d5f-7f34-4870-b2e4-106894cac0c1",
+          "original_name": "Фарш мясной",
+          "amount_text": "700 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": "3 ст. л."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "46",
+        "url": "https://www.povarenok.ru/recipes/show/46/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "2407a382-7f16-4e90-85f7-4987c350eeaf",
+      "title": "Кофейное печенье с фундуком",
+      "description": "Печенье с гранулами кофе и орешками",
+      "category": "desserts",
+      "cooking_time_minutes": 45,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/576.jpg",
+      "steps": [
+        "Масло растереть с сахаром.",
+        "Добавить яйца.",
+        "В просеянную муку добавить соду, ванилин и кофе.",
+        "Обе смеси тщательно перемешать.",
+        "Добавить дробленые орехи",
+        "и все смешать.",
+        "Чайной ложкой разложить тесто на противень с фольгой (можно заменить пергаментной бумагой).",
+        "Выпекать не более 15 минут при 200*С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "ed52df7f-8f3d-4cd2-a8a1-1638d463b4ca",
+          "original_name": "Ванилин",
+          "amount_text": "2 пач."
+        },
+        {
+          "position": 2,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "a25bf713-d235-41c4-b9a9-93f999089ae2",
+          "original_name": "Кофе растворимый",
+          "amount_text": "4 ч. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "1 ст. л."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "c92a5637-0ab4-4b00-8a81-c1957ddf2f69",
+          "original_name": "Сода",
+          "amount_text": "1/4 ч. л."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "cfe67a78-c556-44d1-b34a-8ca1c5c416cc",
+          "original_name": "Фундук",
+          "amount_text": "100 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "50",
+        "url": "https://www.povarenok.ru/recipes/show/50/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "4836e5e1-73c1-46a5-8a16-b4997b6effa5",
+      "title": "Рисовый салат с курицей",
+      "description": "Рисовый салат с курицей,  ананасом,  лимонным соком и грецкими орехами",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/555.jpg",
+      "steps": [
+        "Из банки с ананасами слить сироп и дольки нарезать мелкими кусочками.",
+        "Отварить куриную грудку и рис до готовности.",
+        "Отваренный рис откинуть в дуршлаг и промыть кипяченой водой.",
+        "Отварную курицу мелко нарезать.",
+        "Все ингредиенты выложить в салатник и выдавить сок 1/2 лимона, смазать майонезом."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": "1/2 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "2a3ecc8d-3434-45ba-ba7e-dcee7f0e0737",
+          "original_name": "Рис",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "0cbf1801-d0cc-4de9-9d9a-cf163e1ee29b",
+          "original_name": "Грудка куриная",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "b8118c35-8928-4c9d-8730-03aa3445c2e3",
+          "original_name": "Ананас",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "3b60621b-2c04-4062-a545-7d53ef44338c",
+          "original_name": "Орехи грецкие",
+          "amount_text": "1/2 стак."
+        },
+        {
+          "position": 6,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "48",
+        "url": "https://www.povarenok.ru/recipes/show/48/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "8f0a2b0f-6e7a-4692-a3b7-210c8b10e8f8",
+      "title": "Салат из кальмаров с грибами",
+      "description": "Необычный салат с кальмарами и жареными грибами",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/549.jpg",
+      "steps": [
+        "Очищенные кальмары отварить в течение 5 мин., остудить, нарезать соломкой.",
+        "Шампиньоны нарезать соломкой, обжарить на растительном масле, откинуть в дуршлаг, чтобы стекло масло.",
+        "...",
+        "Лук нарезать полукольцами и обжарить на растительном масле (можно использовать масло, оставшееся от грибов), слить масло."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "1e02f86c-6e52-4137-953d-4cd086929bcb",
+          "original_name": "Шампиньоны",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "9a5cbccf-6883-4702-b70a-2a88a151a240",
+          "original_name": "Кальмар",
+          "amount_text": "1.5 кг"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "47",
+        "url": "https://www.povarenok.ru/recipes/show/47/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "9b5a1600-783c-47e4-b5b8-f3463d99f60b",
+      "title": "Салат из крабовых палочек со свеклой",
+      "description": "Крабовый салат со свеклой и копченым сыром",
+      "category": "salads",
+      "cooking_time_minutes": 20,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/5/586.jpg",
+      "steps": [
+        "Свеклу отварить.",
+        "Остудить, натереть на терке.",
+        "Добавить чеснок и майонез, смешать.",
+        "Дать настояться.",
+        "В это время крабовые палочки мелко порезать.",
+        "Сыр натереть на крупной терке.",
+        "Затем к свекле добавить крабовые палочки и сыр, тщательно перемешать.",
+        "Посыпать тертым сыром."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "095bcc8b-37ca-481e-8b65-a65f15b89cc4",
+          "original_name": "Свекла",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "f34e6172-f49e-488c-af4d-44d32f5a8824",
+          "original_name": "Крабовые палочки",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "a719dc80-4917-481c-8b47-7d794e37617a",
+          "original_name": "Сыр копченый",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "2"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "51",
+        "url": "https://www.povarenok.ru/recipes/show/51/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d1551d80-0e92-499e-8524-7984680e2edd",
+      "title": "Морковь по-корейски",
+      "description": "Острая морковка по-корейски в домашних условиях",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/6/624.jpg",
+      "steps": [
+        "Морковь натереть на длинной терке.",
+        "Добавить уксус.",
+        "Выдавить чеснок.",
+        "Добавить приправы (по вкусу).",
+        "Лук порезать тонкими полукольцами.",
+        "Обжарить на растительном масле до золотистого цвета.",
+        "Пока жарится лук, натереть на терке огурец, на такой же что и терли морковь.",
+        "Добавить к моркови, перемешать.",
+        "Добавить жаренный лук, тщательно перемешать и оставить часа на 3."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "3"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "cf724ddc-fd19-4581-b5df-453586cd80a7",
+          "original_name": "Огурец",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "d2e84d5d-84f9-46f4-b2ff-39b55dfe9da0",
+          "original_name": "Приправа",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "15ea039c-4dcf-48e3-8527-18c7cec395fb",
+          "original_name": "Петрушка",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "51f6c2cd-c2b3-46be-8bee-2690df237d9d",
+          "original_name": "Уксус",
+          "amount_text": "1 ст. л."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "53",
+        "url": "https://www.povarenok.ru/recipes/show/53/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "6d850fde-4f84-44be-bfbe-8b84fda31c73",
+      "title": "Паштет на чипсах",
+      "description": "Оргинальная подача закуски и оливок к праздничному столу",
+      "category": "appetizers",
+      "cooking_time_minutes": 20,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/6/695.jpg",
+      "steps": [
+        "Чипсы разложить в углубленную тарелку.",
+        "Чайной ложкой выложить паштет на чипсы.",
+        "На паштет уложить по 1 оливке.",
+        "В середину тарелки выложить горку из оливок. Украсить зеленью."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "10d05cbf-021e-4b15-887d-f1ba0d8af697",
+          "original_name": "Паштет",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 2,
+          "ingredient_id": "485abaea-d846-4fea-9b42-de9a88dbd902",
+          "original_name": "Чипсы",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "1ea6f09b-a4ed-4c68-a978-c2ea025963fd",
+          "original_name": "Оливки зеленые",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "4e3af894-a2df-40e1-a7a0-650cac1cd65f",
+          "original_name": "Зелень",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "60",
+        "url": "https://www.povarenok.ru/recipes/show/60/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "e58ce51b-6f04-47cb-b6e9-99511e828712",
+      "title": "Салат \"Птичье гнездо\"",
+      "description": "Оригинальный мясной салат с соленым огурцом",
+      "category": "salads",
+      "cooking_time_minutes": 45,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/7/744.jpg",
+      "steps": [
+        "Отварное мясо разделать вилкой вдоль волокон.",
+        "Выложить в круглое блюдо так, чтобы внутри осталась выемка.",
+        "Лук нарезать тонкими полукольцами, обдать кипятком.",
+        "Огурцы натереть на мелкой терке (еще лучше на терке для корейской моркови).",
+        "Яйца отварить, отделить белок от желтка так, чтобы желток остался целым.",
+        "Белок нарезать брусочками.",
+        "Сыр натереть на крупной терке.",
+        "Огурцы выложить на мясо, смазанное майонезом.",
+        "Сверху выложить ошпаренный лук.",
+        "Смазать майонезом.",
+        "Далее разложить нарезанный белок.",
+        "Обильно посыпать тертым сыром.",
+        "В середину салата положить веточки петрушки, а сверху выложить желтки.",
+        "По краям выложить веточками укропа."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "f2a0ad05-69f8-47e2-8558-bf2ce2a20ed0",
+          "original_name": "Лук красный",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "cf724ddc-fd19-4581-b5df-453586cd80a7",
+          "original_name": "Огурец",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "edc24cbf-c4e4-405e-8179-de6717bd5769",
+          "original_name": "Мясо",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "c1c15a53-dda2-420b-97f6-378c8af8756e",
+          "original_name": "Сыр твердый",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "15ea039c-4dcf-48e3-8527-18c7cec395fb",
+          "original_name": "Петрушка",
+          "amount_text": null
+        },
+        {
+          "position": 8,
+          "ingredient_id": "725be084-b08b-487b-b354-59cbfcdfb931",
+          "original_name": "Укроп",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "64",
+        "url": "https://www.povarenok.ru/recipes/show/64/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "d3a0d5e9-bbec-409c-b4f8-8d1f375fd0b2",
+      "title": "Рыжики свежие в сметане",
+      "description": "Тушеные рыжики со сметаной и луком",
+      "category": "appetizers",
+      "cooking_time_minutes": 60,
+      "servings": 2,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/7/701.jpg",
+      "steps": [
+        "Грибы вымыть, нарезать кусочками.",
+        "Запанировать в муке.",
+        "Лук очистить, нарезать полукольцами.",
+        "Поджарить на растительном масле до золотистого цвета.",
+        "Затем грибы добавить к жареному луку, посолить по вкусу.",
+        "Обжаривать 15-20 минут.",
+        "Затем добавить сметану и тушить под крышкой 40-45 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "b0e4f990-03c5-473f-8892-a483ed694f27",
+          "original_name": "Грибы",
+          "amount_text": "10 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "61",
+        "url": "https://www.povarenok.ru/recipes/show/61/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "99bc04ea-4b91-4da1-893b-10d1cf491ced",
+      "title": "Рогалики творожные",
+      "description": "Печенье творожное с начинкой",
+      "category": "desserts",
+      "cooking_time_minutes": 60,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/7/760.jpg",
+      "steps": [
+        "Сделать тесто: маргарин растопить на плите, добавить сметану, муку.",
+        "...",
+        "И соду, тщательно перемешать.",
+        "Тесто должно получится жирным и к рукам не липнуть.",
+        "Сделать начинку: сахар растереть с творогом.",
+        "Добавить муку.",
+        "И соду.",
+        "Тщательно смешать.",
+        "Тесто разделить на 4 части.",
+        "Раскатать и нарезать на 9 частей.",
+        "На каждую частичку выложить начинку.",
+        "Скатать рогалики.",
+        "Выложить на противень, смазанный маслом.",
+        "Выпекать 15-20 минут при температуре 180 С."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "e2fbdb6c-571a-4f34-8794-0083f4e4365d",
+          "original_name": "Маргарин",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "f93c373b-c210-42ed-9096-a4b2373ff81d",
+          "original_name": "Сода гашеная уксусом",
+          "amount_text": "1,5 ч. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "51f6c2cd-c2b3-46be-8bee-2690df237d9d",
+          "original_name": "Уксус",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1.5 стак."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "cfeb6884-d9a9-457d-b006-fd3fb89af716",
+          "original_name": "Творог",
+          "amount_text": "300 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "65",
+        "url": "https://www.povarenok.ru/recipes/show/65/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "1f029a8d-ac08-4bc3-bc1c-6cf817e32862",
+      "title": "Омлет в глиняной чашке",
+      "description": "Омлет в глиняной чашке,  запеченный в духовке",
+      "category": "breakfast",
+      "cooking_time_minutes": 40,
+      "servings": 5,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/6/689.jpg",
+      "steps": [
+        "В глиняной чашке взбить яйца с солью.",
+        "Добавить молоко.",
+        "Перемешать.",
+        "Поставить в разогретую духовку. Выпекать при температуре 180-200*С в течение 30-35 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "5 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "original_name": "Молоко",
+          "amount_text": "0.5 л"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "59",
+        "url": "https://www.povarenok.ru/recipes/show/59/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "942b0b5b-86cf-4e6d-ae7c-59fddce7d82f",
+      "title": "Салат \"Черепашка\"",
+      "description": "Куриный салат с ананасами и виноградом",
+      "category": "salads",
+      "cooking_time_minutes": 45,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/7/791.jpg",
+      "steps": [
+        "Ананас нарезать кубиками",
+        "Смешать с майонезом. Дать настояться минут 15-20.",
+        "Грудку отварить, разделать по волокнам.",
+        "Сыр натереть на мелкой терке.",
+        "Мясо курицы выложить горкой на плоскую тарелку.",
+        "Сверху посыпать сыром.",
+        "Далее выложить и равномерно распределить ананас в майонезе, чтобы получилась горка.",
+        "Сверху выложить виноград. Если мелкий, то целиком. Если виноград крупный, лучше нарезать половинками и вынуть косточки."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "c1c15a53-dda2-420b-97f6-378c8af8756e",
+          "original_name": "Сыр твердый",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "b8118c35-8928-4c9d-8730-03aa3445c2e3",
+          "original_name": "Ананас",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "0cbf1801-d0cc-4de9-9d9a-cf163e1ee29b",
+          "original_name": "Грудка куриная",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "ee1583cf-6515-478c-968c-2484719d5a31",
+          "original_name": "Виноград",
+          "amount_text": "300 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "67",
+        "url": "https://www.povarenok.ru/recipes/show/67/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "55912871-04e9-48d5-80aa-06fe1326d92c",
+      "title": "Сосиски в блинчике",
+      "description": "Сосиски,завернутые в блины",
+      "category": "baking",
+      "cooking_time_minutes": 20,
+      "servings": 3,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/8/804.jpg",
+      "steps": [
+        "2 яйца взбить венчиком или в миксере.",
+        "Добавить кефир.",
+        "Маргарин растопить, но не доводить до кипения.",
+        "Растопленный маргарин добавить к яйцам с кефиром, тщательно смешать.",
+        "Добавить просеянную муку, пока не получится консистенция жидкой сметаны. Соль и сахар добавить по вкусу.",
+        "Испечь блины во всю сковороду на растительном масле.",
+        "Сосиски очистить от пленки, разрезать вдоль.",
+        "Внутрь положить по ломтику сыра.",
+        "Смазать яичным желтком.",
+        "И завернуть в блины конвертиками.",
+        "Обжарить с двух сторон на растительном масле."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "5f6ce563-5328-434b-888b-e2a746e2806f",
+          "original_name": "Кефир",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e2fbdb6c-571a-4f34-8794-0083f4e4365d",
+          "original_name": "Маргарин",
+          "amount_text": "100 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": "Мука"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "61660cc8-c701-4a8a-a18f-c0e3b85e3ab9",
+          "original_name": "Сарделька",
+          "amount_text": "4"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "68",
+        "url": "https://www.povarenok.ru/recipes/show/68/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "c26a4663-d335-4116-99fe-36f155be31a4",
+      "title": "Салат с морским коктейлем",
+      "description": "Морской коктейль с овощами и сыром",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 4,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/8/869.jpg",
+      "steps": [
+        "Морской коктейль обжарить на сковороде с добавлением растительного масла (лишнюю жидкость слить).",
+        "Сыр натереть на мелкой терке.",
+        "Помидоры нарезать тонкими ломтиками.",
+        "Маслины нарезать колечками.",
+        "Выдавить чеснок.",
+        "Добавить майонез и немного соевого соуса. Смешать.",
+        "На плоскую тарелку выложить 2-3 листа салата. Один лист мелко порвать.",
+        "На листья салат уложить дольки помидора. Смазать майонезной заправкой.",
+        "Далее выложить колечки маслин.",
+        "Посыпать тертым сыром.",
+        "Сверху выложить обжаренный морской коктейль. Смазать майонезной заправкой."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "e3f91eff-919d-4afe-aa2c-aaa3c1c74096",
+          "original_name": "Листья салата",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "4d52e432-bbf4-4586-879b-8a6524caf48a",
+          "original_name": "Маслины",
+          "amount_text": "12 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "1aec4847-06af-4b3a-aed2-0ff6cc648c32",
+          "original_name": "Помидор",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "7a5221ff-08dc-4bbe-aaa1-5b6144f283dc",
+          "original_name": "Морепродукты",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "40632cd4-9b31-4003-8820-36bffa99c775",
+          "original_name": "Соевый соус",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "1 зуб."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "c1c15a53-dda2-420b-97f6-378c8af8756e",
+          "original_name": "Сыр твердый",
+          "amount_text": "150 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "73",
+        "url": "https://www.povarenok.ru/recipes/show/73/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "4aae8860-1648-43c8-b0aa-e33db27e7c38",
+      "title": "Пирог с ягодами",
+      "description": "Быстрый пирог с ягодами",
+      "category": "baking",
+      "cooking_time_minutes": 45,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/8/857.jpg",
+      "steps": [
+        "Маргарин расрететь с мукой.",
+        "Добавить разрыхлитель, перемешать.",
+        "Далее добавить сахар и ванильный сахар, тщательно перемешать.",
+        "Яйца взбить венчиком.",
+        "Добавить сметану, тщательно перемешать.",
+        "Яично-сметанную смесь добавить к сухой смеси, размешать.",
+        "Консистенция теста должна быть похожа на густую сметану.",
+        "Форму для запекания выложить фольгой.",
+        "Вылить на фольгу тесто и сверху рассыпать ягоды.",
+        "Выпекать 60 минут при 180 С. Духовку не открывать.",
+        "Получившийся пирог горячим отделить от фольги, остудить."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "fe4e44ea-5c93-401e-bf0f-7e852d217195",
+          "original_name": "Сметана",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e373f103-6902-43a9-803f-731e2ddb0fb6",
+          "original_name": "Разрыхлитель теста",
+          "amount_text": "1 пакет."
+        },
+        {
+          "position": 4,
+          "ingredient_id": "c5c651f4-0c83-4112-8b3f-279485d4e31e",
+          "original_name": "Ванильный сахар",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "150 г"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "e2fbdb6c-571a-4f34-8794-0083f4e4365d",
+          "original_name": "Маргарин",
+          "amount_text": "150 г"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 8,
+          "ingredient_id": "c16c5d7c-8313-42e2-8116-02867ffbb465",
+          "original_name": "Ягода",
+          "amount_text": "200 г"
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "72",
+        "url": "https://www.povarenok.ru/recipes/show/72/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "3b271b6c-46f9-46a0-8295-744f4aba5bf7",
+      "title": "Харчо из говядины",
+      "description": "Домашний харчо из говядины c рисом.",
+      "category": "soups",
+      "cooking_time_minutes": 60,
+      "servings": 8,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/9/943.jpg",
+      "steps": [
+        "Грудинку промыть, порезать на кусочки, залить 4 л воды.",
+        "Отварить до готовности при слабом кипении, снимая образующуюся пену и жир.",
+        "Лук порезать и обжарить на сливочном масле.",
+        "К луку добавить томатной пасты, спассеровать.",
+        "За 20 минут до готовности мяса добавить в бульон промытый рис.",
+        "Помидоры обдать кипятком.",
+        "Снять кожицу.",
+        "Мелко порезать кубиками.",
+        "Помидоры соединить с мелко рубленной зеленью, выдавленным чесноком, солью, перцем, хмели-сунели и выдавленным лимонным соком.",
+        "Добавить в бульон спассерованный лук и лавровый лист, довести до кипения.",
+        "После закипания положить в суп помидоры с приправами.",
+        "Снова довести до кипения, выключить газ и настоять под крышкой 20 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "fa1efa95-20fb-45ef-8fe7-5c9f5be2923d",
+          "original_name": "Хмели-сунели",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "06319ca0-987e-4107-8feb-ea1ebb4944c4",
+          "original_name": "Перец черный",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "06b23302-fade-49bb-99dc-2fccc34298ce",
+          "original_name": "Лист лавровый",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "15ea039c-4dcf-48e3-8527-18c7cec395fb",
+          "original_name": "Петрушка",
+          "amount_text": null
+        },
+        {
+          "position": 7,
+          "ingredient_id": "f7b2871e-bb91-453d-9bef-2b890faa8c2a",
+          "original_name": "Томатная паста",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "2a3ecc8d-3434-45ba-ba7e-dcee7f0e0737",
+          "original_name": "Рис",
+          "amount_text": "1/2 стак."
+        },
+        {
+          "position": 9,
+          "ingredient_id": "8ac0e0a4-d16b-4453-a1ea-f12481e855ff",
+          "original_name": "Говядина",
+          "amount_text": "1 кг"
+        },
+        {
+          "position": 10,
+          "ingredient_id": "1aec4847-06af-4b3a-aed2-0ff6cc648c32",
+          "original_name": "Помидор",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 11,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 12,
+          "ingredient_id": "0c5d3795-5b45-4b18-b95e-748a50229601",
+          "original_name": "Сок лимонный",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 13,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": "2 зуб."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "78",
+        "url": "https://www.povarenok.ru/recipes/show/78/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "85aa4092-d3c6-45fb-93ad-5c28a658828e",
+      "title": "Мясной салат",
+      "description": "Мясной салат с соленым огурцом и овощами.",
+      "category": "salads",
+      "cooking_time_minutes": 30,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/9/906.jpg",
+      "steps": [
+        "Вареное мясо порезать кубиками.",
+        "Обжарить на растительном масле до золотистой корочки.",
+        "Морковь натереть на мелкой терке.",
+        "Обжарить на растительном масле.",
+        "Лук тонко порезать.",
+        "Обжарить отдельно на растительном масле до золотистого цвета.",
+        "В салатник выложить обжаренное мясо.",
+        "Далее добавить порезаные кубиками соленые огурцы.",
+        "Добавить обжаренную морковку.",
+        "И лук.",
+        "Все тщательно перемещать, смазав майонезом. Дать настояться 20-30 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "8a8ae431-3ceb-4904-b162-13b5f7cdb544",
+          "original_name": "Огурец соленый",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "8ac0e0a4-d16b-4453-a1ea-f12481e855ff",
+          "original_name": "Говядина",
+          "amount_text": "400 г"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "49445e3b-5a99-43b1-92d4-82e2c8f297c3",
+          "original_name": "Майонез",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "76",
+        "url": "https://www.povarenok.ru/recipes/show/76/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "b63f123b-414d-435a-8c54-94789eacd391",
+      "title": "Суп из консервов",
+      "description": "Легкий рыбный суп из консервированной сайры.",
+      "category": "soups",
+      "cooking_time_minutes": 30,
+      "servings": 6,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/9/930.jpg",
+      "steps": [
+        "Картофель порезать кубиками.",
+        "Опустить в кипящую подсоленую воду.",
+        "Пока варится картофель подготовить лук, тонко порезав его.",
+        "Морковь натереть на мелкой терке.",
+        "Консервы размять вилкой.",
+        "Разбить яйцо и смешать белок с желтком.",
+        "За 10-15 минут до готовности картофеля в суп добавить лук.",
+        "Затем морковку.",
+        "Затем консервы. Потомить все это 10 минут на огне.",
+        "Когда суп почти готов, влить в него яйцо, при этом размешивая суп ложкой.",
+        "Посыпать зеленью, выключить огонь и накрыть крышкой. Дать настояться еще 10-15 минут."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": "по вкусу"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "3 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "65b4a643-3542-4831-9657-6a14a2ad36c2",
+          "original_name": "Сайра",
+          "amount_text": "1 бан."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "4e3af894-a2df-40e1-a7a0-650cac1cd65f",
+          "original_name": "Зелень",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "77",
+        "url": "https://www.povarenok.ru/recipes/show/77/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "bcb9b46b-2ef1-41e2-843c-84f329fa8400",
+      "title": "Песочный торт с персиками",
+      "description": "Нежный песочный торт с персиковым вкусом",
+      "category": "desserts",
+      "cooking_time_minutes": 120,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/10/1062.jpg",
+      "steps": [
+        "Натереть цедру лимона.",
+        "Яйца взбить добела с помощью миксера или венчика.",
+        "Добавить сахар.",
+        "Затем прибавить цедру.",
+        "Затем - масло. Все тащтельно перемешать.",
+        "Соединить с мукой и разрыхлителем.",
+        "Вымесить гладкое и пластичное тесто.",
+        "Противень застелить фольгой (пергаментной бумагой), равномерно распределить на нем тесто.",
+        "Запекать в разогретой до 200 С духовке около 45 минут.",
+        "Готовый корж остудить. Необходимо круглой формой (например, форма для кекса) вырезать из коржа круг.",
+        "Остатки коржа порубить мелкими кубиками.",
+        "Желатин замочить на 20 минут.",
+        "2/3 всех персиков измельчить в блендере вместе с нектаром.",
+        "В миксере взбить половину сливок с 1 пакетиком ванилина и крахмалом в густую пену.",
+        "Желатин довести до кипения и растворить. Соединить его с персиковым пюре, взбитыми сливками.",
+        "Добавить кубики нарезанного коржа, перемешать. Выложить все в круглую форум (лучше всего в ту, которой вырезали круг из коржа, к примеру, в форму для кекса). Оставить застывать примерно 3 часа. Через 3 часа форму с заствшей желатиновой массой опустить в горячую воду.",
+        "Затем быстро перевернуть на круглый корж. Основа торта готова.",
+        "В миксере взбить остатки сливок с ванилином.",
+        "Смазать торт сливками.",
+        "Украсить дольками персиков.",
+        "Сверху посыпать орехами."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "250 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "200 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "d14f80ec-fd8f-4302-bcc4-a1bddfa9ebaf",
+          "original_name": "Крахмал",
+          "amount_text": "2 ст. л."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "e373f103-6902-43a9-803f-731e2ddb0fb6",
+          "original_name": "Разрыхлитель теста",
+          "amount_text": "1 ч. л."
+        },
+        {
+          "position": 8,
+          "ingredient_id": "d8870c62-89df-49e3-b5cb-6224375dd768",
+          "original_name": "Желатин",
+          "amount_text": "3"
+        },
+        {
+          "position": 9,
+          "ingredient_id": "51e9ac97-e7d5-4485-83ff-276d19ec5235",
+          "original_name": "Персик",
+          "amount_text": "800 г"
+        },
+        {
+          "position": 10,
+          "ingredient_id": "dd13af6f-c80d-4f9d-bfb1-042666361466",
+          "original_name": "Нектар",
+          "amount_text": "1 стак."
+        },
+        {
+          "position": 11,
+          "ingredient_id": "9201b4c7-dc69-4fc2-af02-7534b6614e8d",
+          "original_name": "Сливки",
+          "amount_text": "500 г"
+        },
+        {
+          "position": 12,
+          "ingredient_id": "c5c651f4-0c83-4112-8b3f-279485d4e31e",
+          "original_name": "Ванильный сахар",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 13,
+          "ingredient_id": "cfe67a78-c556-44d1-b34a-8ca1c5c416cc",
+          "original_name": "Фундук",
+          "amount_text": "1/2 стак."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "83",
+        "url": "https://www.povarenok.ru/recipes/show/83/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "13164e41-83f7-4c29-a038-b33c428ca93e",
+      "title": "Двухслойный чай",
+      "description": "Давно пользуюсь этим рецептом.\r\nПопробуйте, приготовить такой чай - это быстро, просто, дешево, красиво и всегда производит впечатление на гостей.",
+      "category": "drinks",
+      "cooking_time_minutes": 7,
+      "servings": 2,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/11/1125.jpg",
+      "steps": [
+        "Соберем все необходимые ингредиенты и вскипятим чайник.",
+        "Обязательное условие - чай нужно подавать в прозрачной посуде.",
+        "Заварим крепкий чай, пока он заваривается, разведем в стакане кипятка 6 чайных ложек сахара (по 3 ложки на порцию)",
+        "Разливаем подсахаренный кипяток по чашкам, кладем в каждую по дольке лимона и через ситечко (чтобы не попали чаинки) осторожно наливаем сверху крепкую заварку.",
+        "Жидкости, имеющие разную плотность, не смешиваются. Можно вспомнить в этой связи знаменитый коктейль \"Кровавая Мэри\".",
+        "И вот наш двухслойный чай готов.",
+        "Приятного аппетита!"
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "bb50acf5-d901-444a-8273-1d9f79dced2d",
+          "original_name": "Чай черный",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "820782be-576d-4f86-adda-adddf875b4cc",
+          "original_name": "Лимон",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "116",
+        "url": "https://www.povarenok.ru/recipes/show/116/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "b8df91cd-75f5-4eda-8c5f-9dc9f06a1f13",
+      "title": "Кексы песочные с изюмом",
+      "description": "Маленькие, рассыпчатые, на один укус.",
+      "category": "baking",
+      "cooking_time_minutes": 150,
+      "servings": 10,
+      "image_url": "https://www.povarenok.ru/images/recipes/0/11/1128.jpg",
+      "steps": [
+        "Отковыряли 4 желтка. Заранее на столе дожидалось сливочное масло в количестве 150 гр и грелось-размягчалось. Но не до состояния воды, ни в коем случае! Уже мягкое, но ещё упругое - это его идеальное состояние для приготовления теста сабле.",
+        "Масло взбила до воздушности с четвертью стакана смеси простого и ванильного сахара. Добавила по одному желтки в размягчённое масло, взбила быстро вместе до консистенции крема, и всыпала 2 стакана муки для пирожных (1.5 ст. муки обычной и 0.5 стакана кукурузного крахмала), которую предварительно просеяла с 1 ч. л. разрыхлителя и щепоткой соли.",
+        "Горсточка рубленого миндаля и граммов 120 изюма, короткий замес - вот и тесто готово!",
+        "Отправила в морозилку.",
+        "Можно разложить по формочкам (предварительно очччччень хорошо смазанных маслом) и морозить прямо в формах.",
+        "Через полчаса достать (если в формах, если куском - через час) дать немного отойти от разморозки и испечь до золотистости при 180*С.",
+        "Не вытаскивать кексы в горячем виде!",
+        "Дать полностью остыть и только тогда снимать.",
+        "Обращаться с ним нежно! Рассыпается в руках, если слишком сжать. Можно посыпать пудрой.",
+        "Но он тает во рту и совершенно невозможно перестать его есть, пока вазочка совершенно не опустеет."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "09815b11-90dd-4e35-8610-964225951d30",
+          "original_name": "Желток яичный",
+          "amount_text": "4 шт"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "fce2a2de-4bcf-4042-a140-57800a80083c",
+          "original_name": "Масло сливочное",
+          "amount_text": "150 г"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "af958cf1-ab1e-47ae-82ce-cb4cf009792e",
+          "original_name": "Миндаль",
+          "amount_text": "120 г"
+        },
+        {
+          "position": 4,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1/4 стак."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 6,
+          "ingredient_id": "d14f80ec-fd8f-4302-bcc4-a1bddfa9ebaf",
+          "original_name": "Крахмал",
+          "amount_text": "0.5 стак."
+        },
+        {
+          "position": 7,
+          "ingredient_id": "e373f103-6902-43a9-803f-731e2ddb0fb6",
+          "original_name": "Разрыхлитель теста",
+          "amount_text": "1 ч. л."
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "124",
+        "url": "https://www.povarenok.ru/recipes/show/124/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "53114e95-7fbd-407b-b23e-52961da09d0f",
+      "title": "Сырники",
+      "description": "Сладкие сырнички для взрослых и деток",
+      "category": "breakfast",
+      "cooking_time_minutes": 20,
+      "servings": 1,
+      "image_url": "https://www.povarenok.ru/images/recipes/23/2356/235643.jpg",
+      "steps": [
+        "1. Смешать 1 пачку 5%творога с 1 яйцом и 1 ст. ложкой сахара.(если делаем белковые сырники, берем только белок, они легче и пышнее, но с желтком вкуснее)",
+        "2. Добавляем 1 столовую ложку муки (в белковые я не добавляю почти, так, 1 ч.л.)",
+        "3. Мажем руки маслом растительным и делаем \"лепешечки\", получается 5 сырничков.",
+        "4. Обжариваем с 1 стороны, переворачиваем, накрываем крышкой и допекаем.",
+        "5. Кушаем (вкусно - со сметанкой, взбитой с добавлением чУУУточки сахарной пудры...)",
+        "Дочка ест \"зайку\""
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "cfeb6884-d9a9-457d-b006-fd3fb89af716",
+          "original_name": "Творог",
+          "amount_text": "250 г"
+        },
+        {
+          "position": 2,
+          "ingredient_id": "986e7924-2732-40c3-a78f-ee88cd353610",
+          "original_name": "Яйцо куриное",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 3,
+          "ingredient_id": "2c08d3ff-ad72-4484-b515-98014f0e7e0a",
+          "original_name": "Мука пшеничная",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "77739118-3e83-401a-b3c2-e1917446cd51",
+          "original_name": "Сахар",
+          "amount_text": "1 ст. л."
+        },
+        {
+          "position": 5,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "139",
+        "url": "https://www.povarenok.ru/recipes/show/139/",
+        "license": "Apache-2.0"
+      }
+    },
+    {
+      "id": "60c63be3-1e7a-43a5-84a5-856aa911b460",
+      "title": "Борщ \"Дачный\"",
+      "description": "Борщ вегетарианский \"Дачный\"\r\nКапусту в борщ я не кладу вообще. Не люблю вареную капусту. Если готовим мясной борщ, то предварительно варится бульон, вынимается мясо, отделяется от костей, режется мелкими кусочками и кладется в готовый борщ вместе со специями",
+      "category": "soups",
+      "cooking_time_minutes": 60,
+      "servings": 4,
+      "image_url": "https://www.povarenok.ru/data/cache/2013mar/03/55/95176_42790-710x550x.jpg",
+      "steps": [
+        "Приготовление дачного борща начинается с похода на огород. Итак, сорвите 2 морковки (довольно большие), 1 среднюю свеклу, 2 корня петрушки корневой, пучок петрушки листовой и 2-3 помидорчика. Картошки может и не быть на участке, лука тоже, поэтому их придется привезти с собой. Ну, а если готовим в городе, то просто покупаем все это. Ставим на огонь кастрюльку с водой, морковь и свеклу натираем на терке, пассеруем на растительном масле (чтобы не пригорало, я доливаю чуток воды).",
+        "2. 2-3 картофелины чистим, режем кубиками, корень петрушки - полосками. Закидываем в кастрюльку с водой, когда вскипит - солим.",
+        "3. Когда пассеровка почти готова, добавляем помидорчики без кожицы. Можно положить ложку томат-пасты или кетчупа. Вылавливаем из кастрюли корни петрушки, мелко их рубим, возвращаем. Томим пассеровку еще минут 5, выкладываем в кастрюлю.",
+        "4. На освободившейся сковороде обжариваем лук до золотистой корочки.",
+        "5. Режем зелень, добавляем в борщ, туда же - лук. Доводим до вкуса солью и лимонной кислотой (добавляем понемногу и пробуем, как вкусно стало, все). Кладем 2 листика лаврушки и перец-горошек (штучек 5). Варится все это еще 10 минут.",
+        "6. Подаем в БОЛЬШОЙ тарелке, с рубленным чесноком и сметаной."
+      ],
+      "ingredients": [
+        {
+          "position": 1,
+          "ingredient_id": "8451a8da-1054-421c-836a-0af333de7753",
+          "original_name": "Соль",
+          "amount_text": null
+        },
+        {
+          "position": 2,
+          "ingredient_id": "f45faa74-1789-454b-b16a-c18d029ec67c",
+          "original_name": "Чеснок",
+          "amount_text": null
+        },
+        {
+          "position": 3,
+          "ingredient_id": "cc7f07d4-10c3-40f9-985d-2af92995da5a",
+          "original_name": "Масло растительное",
+          "amount_text": null
+        },
+        {
+          "position": 4,
+          "ingredient_id": "4e3af894-a2df-40e1-a7a0-650cac1cd65f",
+          "original_name": "Зелень",
+          "amount_text": null
+        },
+        {
+          "position": 5,
+          "ingredient_id": "26103430-3139-41fd-8847-37c4ec6bf9a0",
+          "original_name": "Лук репчатый",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 6,
+          "ingredient_id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "original_name": "Картофель",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 7,
+          "ingredient_id": "1aec4847-06af-4b3a-aed2-0ff6cc648c32",
+          "original_name": "Помидор",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 8,
+          "ingredient_id": "15ea039c-4dcf-48e3-8527-18c7cec395fb",
+          "original_name": "Петрушка",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 9,
+          "ingredient_id": "095bcc8b-37ca-481e-8b65-a65f15b89cc4",
+          "original_name": "Свекла",
+          "amount_text": "1 шт"
+        },
+        {
+          "position": 10,
+          "ingredient_id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "original_name": "Морковь",
+          "amount_text": "2 шт"
+        },
+        {
+          "position": 11,
+          "ingredient_id": "2f28318d-66a4-4543-a2b1-3dc48e09d2ec",
+          "original_name": "Вода",
+          "amount_text": null
+        }
+      ],
+      "source": {
+        "dataset": "d0rj/povarenok_recipes_detail",
+        "record_id": "144",
+        "url": "https://www.povarenok.ru/recipes/show/144/",
+        "license": "Apache-2.0"
+      }
+    }
+  ]
+}

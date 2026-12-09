@@ -1,0 +1,48 @@
+{
+  "dataset": "d0rj/povarenok_recipes_detail",
+  "revision": "86f48150a1abe0387cc0af1502a538a64e5c446a",
+  "prepared_at": "2026-12-09T19:37:20.476337+00:00",
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/d0rj/povarenok_recipes_detail/resolve/86f48150a1abe0387cc0af1502a538a64e5c446a/data/train-00000-of-00002-d1fbf0221320b7a4.parquet",
+      "sha256": "8a50b497d6c652c52e4ecbc8b09678ca53b1dba29829ab6fcab7ca3dfa1d452c",
+      "bytes": 91688188
+    },
+    {
+      "url": "https://huggingface.co/datasets/d0rj/povarenok_recipes_detail/resolve/86f48150a1abe0387cc0af1502a538a64e5c446a/data/train-00001-of-00002-8ce75ff1e8c43597.parquet",
+      "sha256": "14fb1955c34d94cb2e637396bf470eeb69e14e5704cf6eef7f7e9b655080d1af",
+      "bytes": 108326199
+    }
+  ],
+  "recipes": 154158,
+  "without_steps": 34619,
+  "without_ingredients": 3,
+  "without_time": 50789,
+  "without_servings": 66236,
+  "max_step_length": 2377,
+  "relative_service_images_omitted": 930,
+  "ingredients": 1097,
+  "aliases": 36,
+  "categories": {
+    "airgrill": 220,
+    "appetizers": 17007,
+    "baking": 32849,
+    "breakfast": 2251,
+    "dairy": 330,
+    "decorations": 635,
+    "desserts": 22777,
+    "drinks": 2909,
+    "main": 42081,
+    "marinades": 98,
+    "multicooker": 2307,
+    "preserves": 4140,
+    "salads": 17717,
+    "sauces": 1654,
+    "soups": 6822,
+    "steamer": 361
+  },
+  "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9",
+  "recipes_sha256": "410cfb6b11b6ad1342e6ea1757c469dfd6c11dd1e1f43fdfc087f7eb60fb27fe",
+  "omitted_records": 0,
+  "note": "All source records retained, including absent steps/ingredients. No recipe content generated. Images are remote source URLs only."
+}

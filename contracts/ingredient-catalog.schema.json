@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ingredient catalog v1",
+  "description": "Общий неизменяемый файл приложения и модели. Версия = sha256 точных байтов файла; в сам файл хеш не включается. Пример не является готовым датасетом.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1"
+    },
+    "normalization_version": {
+      "type": "string",
+      "const": "ru-v1"
+    },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "normalized_name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "aliases": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120
+            },
+            "uniqueItems": true,
+            "maxItems": 30
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "normalized_name",
+          "aliases"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schema_version",
+    "normalization_version",
+    "ingredients"
+  ]
+}

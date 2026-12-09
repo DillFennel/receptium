@@ -1,0 +1,47 @@
+{
+  "name": "recipe-finder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "data:build": "node scripts/build-data.ts",
+    "data:import": "node scripts/import-data.ts",
+    "data:full:prepare": "PYTHONPATH=.local/dataset-python python3 scripts/prepare-full-dataset.py",
+    "data:full:check": "node scripts/import-full-dataset.ts --check",
+    "data:full:import": "node --env-file-if-exists=.env scripts/import-full-dataset.ts",
+    "data:check": "node scripts/check-data.ts",
+    "mock:model": "node mocks/model/server.ts",
+    "mock:demo": "node scripts/demo-resolver.ts",
+    "mock:fixtures": "node scripts/build-mock-fixtures.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "dev": "node --env-file-if-exists=.env scripts/dev.ts",
+    "dev:web": "next dev --webpack --hostname 127.0.0.1",
+    "build": "next build --webpack",
+    "start": "node --env-file-if-exists=.env scripts/start.ts",
+    "backup": "node --env-file-if-exists=.env scripts/backup.ts",
+    "test:e2e": "playwright test",
+    "postbuild": "node scripts/prepare-standalone.ts",
+    "test:performance": "node scripts/check-performance.ts",
+    "format": "prettier --write src scripts tests next.config.ts playwright.config.ts package.json tsconfig.json",
+    "format:check": "prettier --check src scripts tests next.config.ts playwright.config.ts package.json tsconfig.json"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/node": "24.10.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3"
+  }
+}

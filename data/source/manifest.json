@@ -1,0 +1,158 @@
+{
+  "dataset": "d0rj/povarenok_recipes_detail",
+  "dataset_url": "https://huggingface.co/datasets/d0rj/povarenok_recipes_detail",
+  "observed_repository_revision": "86f48150a1abe0387cc0af1502a538a64e5c446a",
+  "downloaded_on": "2026-12-06",
+  "retrieval_url": "https://datasets-server.huggingface.co/rows?dataset=d0rj%2Fpovarenok_recipes_detail&config=default&split=train&offset=0&length=100",
+  "retrieval_note": "Rows API is not revision-pinned. Local snapshot hash is the reproducibility boundary; repository revision is observed metadata.",
+  "upstream_response_sha256": "ec0627bd12b7593d8dd4621996d986552664f5b01feea5150582f4af057b9c46",
+  "snapshot_file": "povarenok.sample.json",
+  "snapshot_sha256": "9ff3bf5629e8b68e722d2af6144511c493c414e3a4a78a39bed532bec6b59482",
+  "declared_license": "Apache-2.0",
+  "inspected_rows": 100,
+  "selected_rows": 50,
+  "category_counts": {
+    "appetizers": 8,
+    "main": 12,
+    "salads": 10,
+    "baking": 5,
+    "desserts": 8,
+    "drinks": 2,
+    "breakfast": 2,
+    "soups": 3
+  },
+  "structurally_rejected": [
+    {
+      "row_index": 58,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 59,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 60,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 61,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 62,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 64,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 65,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 66,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 67,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 68,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 69,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 70,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 71,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 72,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 74,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 76,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 77,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 78,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 80,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 81,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 82,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 83,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 84,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 86,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 88,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 93,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 96,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 98,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    },
+    {
+      "row_index": 99,
+      "reason": "missing_steps_or_ingredients_or_truncated"
+    }
+  ],
+  "projection_columns": [
+    "title",
+    "page_url",
+    "main_image_url",
+    "description",
+    "kroshki",
+    "ingredients",
+    "cooking_time",
+    "portions_count",
+    "cooking_steps"
+  ],
+  "modifications": [
+    "Selected 50 structurally complete records by category quotas; selection is not representative.",
+    "Kept only recipe fields used by the app; original selected field values preserved.",
+    "Canonical ingredient names and aliases are curated separately; source ingredient text is retained."
+  ]
+}

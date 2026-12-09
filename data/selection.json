@@ -1,0 +1,255 @@
+{
+  "schema_version": "1",
+  "recipes": [
+    {
+      "source_record_id": "9",
+      "id": "97976e94-c995-4a1b-ad39-b5977e6572e9",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "8",
+      "id": "0d0e4e2c-1847-4d94-ab02-4e4d4304dc5e",
+      "category": "main"
+    },
+    {
+      "source_record_id": "7",
+      "id": "d2e09306-1340-4ae6-8503-4bb0f4566c90",
+      "category": "main"
+    },
+    {
+      "source_record_id": "6",
+      "id": "d1091158-ddad-43cd-af29-73a05b827c97",
+      "category": "main"
+    },
+    {
+      "source_record_id": "11",
+      "id": "9e092475-f7b8-4d9b-b7f9-a820444995f2",
+      "category": "main"
+    },
+    {
+      "source_record_id": "10",
+      "id": "d0daedfa-cfa8-4fc8-aa82-ce6711b76daf",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "12",
+      "id": "e660c52c-86c1-43aa-bbe9-aa2fa15369b9",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "17",
+      "id": "857a323a-2649-4790-8f53-68fca488bf22",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "14",
+      "id": "451575ea-9da3-4122-b2f8-694504dc5d46",
+      "category": "main"
+    },
+    {
+      "source_record_id": "21",
+      "id": "f8a81014-8a90-4f1e-9351-07b27397f23d",
+      "category": "main"
+    },
+    {
+      "source_record_id": "13",
+      "id": "7bf89edb-51b5-49be-888d-90d91261f73f",
+      "category": "main"
+    },
+    {
+      "source_record_id": "19",
+      "id": "17780e11-5fd9-4664-964b-001ec26293bd",
+      "category": "baking"
+    },
+    {
+      "source_record_id": "22",
+      "id": "3e9a77b4-d528-474f-bc4d-c494cf970654",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "20",
+      "id": "5d31d8ac-a982-482a-aa04-366e0c07175d",
+      "category": "drinks"
+    },
+    {
+      "source_record_id": "31",
+      "id": "13066755-70e6-4712-add9-e68067171059",
+      "category": "main"
+    },
+    {
+      "source_record_id": "33",
+      "id": "0395c330-00b5-44d0-84ac-cb9e95889895",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "27",
+      "id": "1e9c6e09-83ce-47e1-839e-c885817cb121",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "28",
+      "id": "6154d9c8-942f-4d1d-bf46-22509ff244e7",
+      "category": "baking"
+    },
+    {
+      "source_record_id": "29",
+      "id": "7702146e-16ca-4c44-b6a7-2abe53ea1fbc",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "32",
+      "id": "094e4fe2-9e73-4bdc-8188-871016bbd87c",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "36",
+      "id": "ac7875bc-b4b4-4d87-bdc7-fc13d41b5fcc",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "34",
+      "id": "06a2004b-2b71-4f49-a46b-ffeab1d35c63",
+      "category": "main"
+    },
+    {
+      "source_record_id": "37",
+      "id": "7df01fce-1dac-46fa-8042-0170c6cd58af",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "35",
+      "id": "66c8923f-8ee7-492a-8ff2-e9d1af67a0f0",
+      "category": "main"
+    },
+    {
+      "source_record_id": "38",
+      "id": "28a24cb7-53fb-499c-a605-dbdfa2ca4238",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "43",
+      "id": "9ea9bccb-0702-44f5-abbb-cdf19f5069e7",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "45",
+      "id": "09220e33-b28b-4f31-b5b3-b54c68d7afae",
+      "category": "main"
+    },
+    {
+      "source_record_id": "46",
+      "id": "cf4af8fc-09f4-4015-9503-22e3b3466ce9",
+      "category": "main"
+    },
+    {
+      "source_record_id": "50",
+      "id": "2407a382-7f16-4e90-85f7-4987c350eeaf",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "48",
+      "id": "4836e5e1-73c1-46a5-8a16-b4997b6effa5",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "47",
+      "id": "8f0a2b0f-6e7a-4692-a3b7-210c8b10e8f8",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "51",
+      "id": "9b5a1600-783c-47e4-b5b8-f3463d99f60b",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "53",
+      "id": "d1551d80-0e92-499e-8524-7984680e2edd",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "60",
+      "id": "6d850fde-4f84-44be-bfbe-8b84fda31c73",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "64",
+      "id": "e58ce51b-6f04-47cb-b6e9-99511e828712",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "61",
+      "id": "d3a0d5e9-bbec-409c-b4f8-8d1f375fd0b2",
+      "category": "appetizers"
+    },
+    {
+      "source_record_id": "65",
+      "id": "99bc04ea-4b91-4da1-893b-10d1cf491ced",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "59",
+      "id": "1f029a8d-ac08-4bc3-bc1c-6cf817e32862",
+      "category": "breakfast"
+    },
+    {
+      "source_record_id": "67",
+      "id": "942b0b5b-86cf-4e6d-ae7c-59fddce7d82f",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "68",
+      "id": "55912871-04e9-48d5-80aa-06fe1326d92c",
+      "category": "baking"
+    },
+    {
+      "source_record_id": "73",
+      "id": "c26a4663-d335-4116-99fe-36f155be31a4",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "72",
+      "id": "4aae8860-1648-43c8-b0aa-e33db27e7c38",
+      "category": "baking"
+    },
+    {
+      "source_record_id": "78",
+      "id": "3b271b6c-46f9-46a0-8295-744f4aba5bf7",
+      "category": "soups"
+    },
+    {
+      "source_record_id": "76",
+      "id": "85aa4092-d3c6-45fb-93ad-5c28a658828e",
+      "category": "salads"
+    },
+    {
+      "source_record_id": "77",
+      "id": "b63f123b-414d-435a-8c54-94789eacd391",
+      "category": "soups"
+    },
+    {
+      "source_record_id": "83",
+      "id": "bcb9b46b-2ef1-41e2-843c-84f329fa8400",
+      "category": "desserts"
+    },
+    {
+      "source_record_id": "116",
+      "id": "13164e41-83f7-4c29-a038-b33c428ca93e",
+      "category": "drinks"
+    },
+    {
+      "source_record_id": "124",
+      "id": "b8df91cd-75f5-4eda-8c5f-9dc9f06a1f13",
+      "category": "baking"
+    },
+    {
+      "source_record_id": "139",
+      "id": "53114e95-7fbd-407b-b23e-52961da09d0f",
+      "category": "breakfast"
+    },
+    {
+      "source_record_id": "144",
+      "id": "60c63be3-1e7a-43a5-84a5-856aa911b460",
+      "category": "soups"
+    }
+  ]
+}

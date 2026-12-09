@@ -1,0 +1,127 @@
+[
+  {
+    "text": "Есть яйца и лук, без молока",
+    "model_response": {
+      "include": [
+        "Яйца",
+        "Лук"
+      ],
+      "exclude": [
+        "Молоко"
+      ]
+    },
+    "app_response": {
+      "include": [
+        {
+          "id": "06ef6e54-e267-5cfb-98b2-fa8fb82f29fc",
+          "name": "Яйца"
+        },
+        {
+          "id": "9ae92680-e160-53c7-a492-06ea2ea8cde2",
+          "name": "Лук"
+        }
+      ],
+      "exclude": [
+        {
+          "id": "de30ec90-cbf4-4794-98f8-7f6ec0697a1d",
+          "name": "Молоко"
+        }
+      ],
+      "unresolved": [],
+      "conflicts": [],
+      "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9"
+    }
+  },
+  {
+    "text": "Есть помидоры, картошка и морковь",
+    "model_response": {
+      "include": [
+        "Томат",
+        "Картофель",
+        "Морковь"
+      ],
+      "exclude": []
+    },
+    "app_response": {
+      "include": [
+        {
+          "id": "1aec4847-06af-4b3a-aed2-0ff6cc648c32",
+          "name": "Томат"
+        },
+        {
+          "id": "53a147dc-a3a0-4b87-9cdf-efa593ef4efb",
+          "name": "Картофель"
+        },
+        {
+          "id": "e3790326-ae31-4506-ac56-cebb0edbe5a7",
+          "name": "Морковь"
+        }
+      ],
+      "exclude": [],
+      "unresolved": [],
+      "conflicts": [],
+      "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9"
+    }
+  },
+  {
+    "text": "Хочу что-нибудь без масла",
+    "model_response": {
+      "include": [],
+      "exclude": []
+    },
+    "app_response": {
+      "include": [],
+      "exclude": [],
+      "unresolved": [],
+      "conflicts": [],
+      "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9"
+    }
+  },
+  {
+    "text": "Подскажи вкусное блюдо",
+    "model_response": {
+      "include": [],
+      "exclude": []
+    },
+    "app_response": {
+      "include": [],
+      "exclude": [],
+      "unresolved": [],
+      "conflicts": [],
+      "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9"
+    }
+  },
+  {
+    "text": "Есть рис. Без риса",
+    "model_response": {
+      "include": [
+        "Рис"
+      ],
+      "exclude": [
+        "Рис"
+      ]
+    },
+    "app_response": {
+      "include": [
+        {
+          "id": "2a3ecc8d-3434-45ba-ba7e-dcee7f0e0737",
+          "name": "Рис"
+        }
+      ],
+      "exclude": [
+        {
+          "id": "2a3ecc8d-3434-45ba-ba7e-dcee7f0e0737",
+          "name": "Рис"
+        }
+      ],
+      "unresolved": [],
+      "conflicts": [
+        {
+          "id": "2a3ecc8d-3434-45ba-ba7e-dcee7f0e0737",
+          "name": "Рис"
+        }
+      ],
+      "catalog_version": "sha256:e1fc5afc878e3fb0e8df1f55c0dc5557b2d0d1fea85fbf22bfd754c524bb24a9"
+    }
+  }
+]
