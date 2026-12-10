@@ -3,7 +3,6 @@ import {
   existsSync,
   openSync,
   readSync,
-  readFileSync,
 } from "node:fs";
 import { StringDecoder } from "node:string_decoder";
 import { createHash } from "node:crypto";

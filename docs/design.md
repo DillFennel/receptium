@@ -1,4 +1,4 @@
-# Реализация приложения «По продуктам»
+# Реализация приложения «Рецептиум»
 
 Источник: курсовая работа в Google Docs, версия от 09.12.2026 15:53 UTC:
 https://docs.google.com/document/d/10Mp5KfuJ1EY3ZZ3J-3iRUbKNdSq-Ky17/edit

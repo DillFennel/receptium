@@ -3,7 +3,6 @@ import { normalizeIngredient } from "../domain/normalize.ts";
 import {
   MAX_PRODUCTS,
   MAX_TEXT_LENGTH,
-  type IngredientRef,
   type ParsedQuery,
 } from "../domain/application.ts";
 import { ApiError } from "../lib/errors.ts";

@@ -2,7 +2,6 @@ import { test, expect } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 test("text → confirmation → required ingredient → recipe → favorites and editable review", async ({
   page,
-  context,
 }, info) => {
   mkdirSync("artifacts", { recursive: true });
   await page.goto("/");
