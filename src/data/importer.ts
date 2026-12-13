@@ -1,31 +1,50 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-import type { IngredientCatalog } from "../domain/catalog.ts";
-import type { Recipe } from "../domain/types.ts";
-import { normalizeIngredient } from "../domain/normalize.ts";
+import type { DatabaseSync } from "node:sqlite";
+import type { IngredientCatalog } from "./catalog.ts";
+import type { Recipe } from "./types.ts";
 import { projectPath } from "../lib/files.ts";
-import { validateRecipes } from "./seed.ts";
-import { mergeIngredientLines } from "./ingredient-lines.ts";
-import { migrateDatabase } from "./migrations.ts";
+import { prepareRecipe } from "./prepare-recipe.ts";
 
 export function initializeDatabase(db: DatabaseSync) {
   db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=3000;");
+  const version = db.prepare("PRAGMA user_version").get()?.user_version;
   const tables = db
     .prepare(
-      "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'",
+      "SELECT name FROM sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%'",
     )
-    .all()
-    .map((row) => row.name);
-  if (!tables.length)
+    .all();
+  if (version === 0 && !tables.length) {
     db.exec(readFileSync(projectPath("database/schema.sql"), "utf8"));
-  else if (
-    ["ingredients", "recipes", "recipe_ingredients", "favorites"].some(
-      (t) => !tables.includes(t),
-    )
-  )
-    throw new Error("Database is not a recipe-finder database");
-  migrateDatabase(db);
+    return;
+  }
+  const names = new Set(tables.map((table) => table.name));
+  const required = [
+    "ingredients",
+    "recipes",
+    "recipe_ingredients",
+    "favorites",
+    "reviews",
+  ];
+  if (version !== 3 || required.some((name) => !names.has(name)))
+    throw new Error("Нужна база рецептов версии 3 или пустая база.");
 }
+
+// Раньше часть рецептов получала случайные UUID. Сохраняем их в старых
+// базах только при переходе на UUIDv5, рассчитанный для той же записи.
+function matchesSourceId(recipe: Recipe) {
+  const { dataset, record_id } = recipe.source;
+  const urlNamespace = Buffer.from("6ba7b8119dad11d180b400c04fd430c8", "hex");
+  const uuid = createHash("sha1")
+    .update(urlNamespace)
+    .update(`${dataset}/recipes/${record_id}`)
+    .digest()
+    .subarray(0, 16);
+  uuid[6] = (uuid[6] & 0x0f) | 0x50;
+  uuid[8] = (uuid[8] & 0x3f) | 0x80;
+  return uuid.toString("hex") === recipe.id.replaceAll("-", "");
+}
+
 export function importRecipes(
   db: DatabaseSync,
   catalog: IngredientCatalog,
@@ -37,8 +56,7 @@ export function importRecipes(
     throw new Error(
       "New catalog omits existing ingredient IDs; prepare a complete catalog release",
     );
-  const columns = [
-    "id",
+  const fields = [
     "title",
     "normalized_title",
     "description",
@@ -52,20 +70,21 @@ export function importRecipes(
     "source_url",
     "source_license",
   ];
-  const insert = db.prepare(
-    `INSERT INTO recipes(${columns.join(",")}) VALUES(${columns.map(() => "?").join(",")})`,
-  );
-  const update = db.prepare(
-    `UPDATE recipes SET ${columns
-      .slice(1)
-      .map((c) => `${c}=?`)
-      .join(",")}, updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now') WHERE id=?`,
-  );
+  const params = fields.map((name) => ":" + name).join(", ");
+  const columns = fields.join(", ");
+  const saveRecipe = db.prepare(`
+    INSERT INTO recipes(id, ${columns}) VALUES(:id, ${params})
+    ON CONFLICT(source_dataset, source_record_id) DO UPDATE SET
+      (${columns}) = (${params}), updated_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')`);
   const findSource = db.prepare(
     "SELECT * FROM recipes WHERE source_dataset=? AND source_record_id=?",
   );
   const getLines = db.prepare(
     "SELECT position,ingredient_id,original_name,amount_text FROM recipe_ingredients WHERE recipe_id=? ORDER BY position",
+  );
+  getLines.setReturnArrays(true);
+  const deleteLines = db.prepare(
+    "DELETE FROM recipe_ingredients WHERE recipe_id=?",
   );
   const insertLine = db.prepare(
     "INSERT INTO recipe_ingredients(recipe_id,position,ingredient_id,original_name,amount_text) VALUES(?,?,?,?,?)",
@@ -93,74 +112,41 @@ export function importRecipes(
         i.normalized_name,
         JSON.stringify(i.aliases),
       );
-    for (const r of recipes) {
-      validateRecipes([r], catalog);
-      const sourceKey = JSON.stringify([r.source.dataset, r.source.record_id]);
-      if (ids.has(r.id) || sources.has(sourceKey))
-        throw new Error("Duplicate recipe or source ID");
-      ids.add(r.id);
-      sources.add(sourceKey);
-      const values = [
-        r.id,
-        r.title,
-        normalizeIngredient(r.title),
-        r.description,
-        r.category,
-        r.cooking_time_minutes,
-        r.servings,
-        r.image_url,
-        JSON.stringify(r.steps),
-        r.source.dataset,
-        r.source.record_id,
-        r.source.url,
-        r.source.license,
-      ];
-      const old = findSource.get(r.source.dataset, r.source.record_id);
-      if (old && old.id !== r.id)
-        throw new Error(
-          `Source ID is already mapped to a different recipe UUID: ${r.source.record_id}`,
-        );
-      const sameFields =
-        old && columns.every((column, index) => old[column] === values[index]);
-      const oldLines = old
-        ? getLines
-            .all(r.id)
-            .map((line) => [
-              line.position,
-              line.ingredient_id,
-              line.original_name,
-              line.amount_text,
-            ])
-        : [];
-      const mergedLines = mergeIngredientLines(r.ingredients);
-      const newLines = mergedLines.map((line) => [
-        line.position,
-        line.ingredient_id,
-        line.original_name,
-        line.amount_text,
+    for (const recipe of recipes) {
+      const { row, lines } = prepareRecipe(recipe, catalog);
+      const sourceKey = JSON.stringify([
+        row.source_dataset,
+        row.source_record_id,
       ]);
-      if (sameFields && JSON.stringify(oldLines) === JSON.stringify(newLines)) {
+      if (ids.has(row.id) || sources.has(sourceKey))
+        throw new Error("Duplicate recipe or source ID");
+      ids.add(row.id);
+      sources.add(sourceKey);
+
+      const old = findSource.get(row.source_dataset, row.source_record_id);
+      if (old && old.id !== row.id) {
+        if (String(old.id)[14] !== "4" || !matchesSourceId(recipe))
+          throw new Error(
+            `Source ID is already mapped to a different recipe UUID: ${row.source_record_id}`,
+          );
+        row.id = String(old.id);
+      }
+      if (
+        old &&
+        Object.entries(row).every(([name, value]) => old[name] === value) &&
+        JSON.stringify(getLines.all(row.id)) === JSON.stringify(lines)
+      ) {
         report.unchanged++;
         continue;
       }
-      if (old) {
-        update.run(...values.slice(1), r.id);
-        report.updated++;
-      } else {
-        insert.run(...values);
-        report.inserted++;
-      }
-      db.prepare("DELETE FROM recipe_ingredients WHERE recipe_id=?").run(r.id);
-      for (const line of mergedLines)
-        insertLine.run(
-          r.id,
-          line.position,
-          line.ingredient_id,
-          line.original_name,
-          line.amount_text,
-        );
+
+      saveRecipe.run(row);
+      if (old) deleteLines.run(row.id);
+      for (const line of lines) insertLine.run(row.id, ...line);
+      if (old) report.updated++;
+      else report.inserted++;
     }
-    if (db.prepare("PRAGMA foreign_key_check").all().length)
+    if (db.prepare("PRAGMA foreign_key_check").get())
       throw new Error("Foreign key check failed");
     db.exec("COMMIT");
     return report;

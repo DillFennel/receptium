@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
 import type { Catalog, Ingredient } from "./types.ts";
-import { normalizeIngredient } from "./normalize.ts";
+import { normalizeIngredient, type IngredientRef } from "../lib/recipes.ts";
 import { projectPath, sha256 } from "../lib/files.ts";
 import { catalogValidator } from "../lib/contracts.ts";
 
 export class IngredientCatalog {
   version: string;
   data: Catalog;
+  readonly options: IngredientRef[];
   byId = new Map<string, Ingredient>();
   exact = new Map<string, Ingredient>();
   constructor(bytes: Buffer | string) {
@@ -28,6 +29,9 @@ export class IngredientCatalog {
         this.exact.set(key, ingredient);
       }
     }
+    this.options = this.data.ingredients
+      .map(({ id, name }) => ({ id, name }))
+      .sort((a, b) => a.name.localeCompare(b.name, "ru"));
   }
 }
 export function loadCatalog(

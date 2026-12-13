@@ -55,15 +55,15 @@ for index, (name, expected) in enumerate(FILES):
         raise ValueError(f"Source checksum mismatch: {path}")
     sources.append({"url": url, "sha256": expected, "bytes": path.stat().st_size})
 
-registry = json.loads((ROOT / "data/ingredient-registry.json").read_text())
-by_name = {}
-for item in registry["ingredients"]:
-    for name in [item["normalized_name"], *item["aliases"], *item["source_names"]]:
+catalog = json.loads((ROOT / "data/ingredient-catalog.json").read_text(encoding="utf-8"))
+ingredient_ids = {}
+for item in catalog["ingredients"]:
+    for name in [item["normalized_name"], *item["aliases"]]:
         key = normalize(name)
-        if key in by_name and by_name[key]["id"] != item["id"]:
+        if key in ingredient_ids and ingredient_ids[key] != item["id"]:
             raise ValueError(f"Ingredient collision: {key}")
-        by_name[key] = item
-selection = {r["source_record_id"]: r for r in json.loads((ROOT / "data/selection.json").read_text())["recipes"]}
+        ingredient_ids[key] = item["id"]
+
 categories = {
     "Горячие блюда": "main", "Выпечка": "baking", "Десерты": "desserts", "Салаты": "salads",
     "Закуски": "appetizers", "Бульоны и супы": "soups", "Заготовки": "preserves", "Напитки": "drinks",
@@ -74,7 +74,6 @@ categories = {
 stats = collections.Counter()
 category_counts = collections.Counter()
 ids = set()
-sample = {}
 
 
 def positive(value, pattern):
@@ -95,25 +94,30 @@ with (stage / "recipes.jsonl").open("w", encoding="utf-8") as out:
                 if record_id in ids:
                     raise ValueError(f"Duplicate source ID: {record_id}")
                 ids.add(record_id)
-                existing = selection.get(record_id)
-                category = existing["category"] if existing else categories[row["kroshki"][0]]
-                if not existing and any(c in row["kroshki"] for c in ["Блюда из яиц", "Сырники"]):
+                category = categories[row["kroshki"][0]]
+                if any(c in row["kroshki"] for c in ["Блюда из яиц", "Сырники"]):
                     category = "breakfast"
                 ingredients = []
                 for position, line in enumerate(row["ingredients"], 1):
                     key = normalize(line["name"])
                     if not key:
                         raise ValueError(f"Empty ingredient: {record_id}")
-                    if key not in by_name:
-                        item = {"id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/ingredients/{key}")), "name": line["name"].strip(), "normalized_name": key, "aliases": [], "source_names": [key]}
-                        registry["ingredients"].append(item)
-                        by_name[key] = item
-                    item = by_name[key]
-                    if key not in item["source_names"]:
-                        item["source_names"].append(key)
-                    ingredients.append({"position": position, "ingredient_id": item["id"], "original_name": line["name"].strip(), "amount_text": (line["count"] or "").strip() or None})
+                    if key not in ingredient_ids:
+                        ingredient_ids[key] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/ingredients/{key}"))
+                        catalog["ingredients"].append({
+                            "id": ingredient_ids[key],
+                            "name": line["name"].strip(),
+                            "normalized_name": key,
+                            "aliases": [],
+                        })
+                    ingredients.append({
+                        "position": position,
+                        "ingredient_id": ingredient_ids[key],
+                        "original_name": line["name"].strip(),
+                        "amount_text": (line["count"] or "").strip() or None,
+                    })
                 recipe = {
-                    "id": existing["id"] if existing else str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/recipes/{record_id}")),
+                    "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/recipes/{record_id}")),
                     "title": row["title"].strip(), "description": (row["description"] or "").strip(), "category": category,
                     "cooking_time_minutes": positive(row["cooking_time"], r"(\d+) минут(?:а|ы)?"),
                     "servings": positive(row["portions_count"], r"(\d+)"), "image_url": row["main_image_url"],
@@ -133,21 +137,13 @@ with (stage / "recipes.jsonl").open("w", encoding="utf-8") as out:
                 stats["without_servings"] += recipe["servings"] is None
                 stats["max_step_length"] = max(stats["max_step_length"], max(map(len, recipe["steps"]), default=0))
                 category_counts[category] += 1
-                if existing:
-                    sample[record_id] = recipe
         print(f"Prepared {stats['recipes']} recipes", flush=True)
 
-if len(sample) != len(selection):
-    raise ValueError("Full source omits existing sample IDs")
-for item in registry["ingredients"]:
-    item["source_names"].sort()
+for item in catalog["ingredients"]:
     item["aliases"].sort()
-registry["ingredients"].sort(key=lambda i: i["id"])
-catalog = {"schema_version": "1", "normalization_version": "ru-v1", "ingredients": [{k: v for k, v in i.items() if k != "source_names"} for i in registry["ingredients"]]}
-dump(stage / "ingredient-registry.json", registry)
+catalog["ingredients"].sort(key=lambda i: i["id"])
 dump(stage / "ingredient-catalog.json", catalog)
 catalog_version = "sha256:" + sha(stage / "ingredient-catalog.json")
-dump(stage / "sample.json", {"schema_version": "1", "catalog_version": catalog_version, "recipes": [sample[key] for key in selection]})
 report = {"dataset": DATASET, "revision": REVISION, "prepared_at": datetime.now(timezone.utc).isoformat(), "sources": sources, **stats, "ingredients": len(catalog["ingredients"]), "aliases": sum(len(i["aliases"]) for i in catalog["ingredients"]), "categories": dict(sorted(category_counts.items())), "catalog_version": catalog_version, "recipes_sha256": sha(stage / "recipes.jsonl"), "omitted_records": 0, "note": "All source records retained, including absent steps/ingredients. No recipe content generated. Images are remote source URLs only."}
 dump(stage / "manifest.json", report)
 print(json.dumps(report, ensure_ascii=False, indent=2))

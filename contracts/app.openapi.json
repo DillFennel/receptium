@@ -1206,7 +1206,7 @@
           "name"
         ]
       },
-      "SeedRecipeCard": {
+      "SeedRecipe": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
@@ -1218,6 +1218,10 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 10000
           },
           "category": {
             "type": "string",
@@ -1247,6 +1251,13 @@
             ],
             "minimum": 1
           },
+          "servings": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
           "image_url": {
             "type": [
               "string",
@@ -1255,84 +1266,48 @@
             "format": "uri",
             "maxLength": 2048
           },
-          "ingredient_count": {
-            "type": "integer",
-            "minimum": 0
-          }
-        },
-        "required": [
-          "id",
-          "title",
-          "category",
-          "cooking_time_minutes",
-          "image_url",
-          "ingredient_count"
-        ]
-      },
-      "SeedRecipeIngredientLine": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "position": {
-            "type": "integer",
-            "minimum": 1
-          },
-          "ingredient": {
-            "$ref": "#/components/schemas/Ingredient"
-          },
-          "original_name": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 200
-          },
-          "amount_text": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 200
-          }
-        },
-        "required": [
-          "position",
-          "ingredient",
-          "original_name",
-          "amount_text"
-        ]
-      },
-      "SeedRecipeDetail": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "summary": {
-            "$ref": "#/components/schemas/SeedRecipeCard"
-          },
-          "description": {
-            "type": "string",
-            "maxLength": 10000
-          },
-          "servings": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1
-          },
           "steps": {
             "type": "array",
             "items": {
               "type": "string",
               "minLength": 1,
               "maxLength": 10000
-            },
-            "minItems": 0
+            }
           },
           "ingredients": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/SeedRecipeIngredientLine"
-            },
-            "minItems": 0
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "position": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "ingredient_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "original_name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                "amount_text": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "maxLength": 200
+                }
+              },
+              "required": [
+                "position",
+                "ingredient_id",
+                "original_name",
+                "amount_text"
+              ]
+            }
           },
           "source": {
             "type": "object",
@@ -1365,20 +1340,19 @@
               "url",
               "license"
             ]
-          },
-          "updated_at": {
-            "type": "string",
-            "format": "date-time"
           }
         },
         "required": [
-          "summary",
+          "id",
+          "title",
           "description",
+          "category",
+          "cooking_time_minutes",
           "servings",
+          "image_url",
           "steps",
           "ingredients",
-          "source",
-          "updated_at"
+          "source"
         ]
       },
       "Review": {

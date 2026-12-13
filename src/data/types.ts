@@ -9,9 +9,6 @@ export interface Catalog {
   normalization_version: "ru-v1";
   ingredients: Ingredient[];
 }
-export interface RegistryIngredient extends Ingredient {
-  source_names: string[];
-}
 export interface Recipe {
   id: string;
   title: string;

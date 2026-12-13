@@ -1,113 +1,47 @@
 "use client";
-import { useCallback, useEffect, useRef, useState } from "react";
-import { api } from "../client/api.ts";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import {
   CATEGORIES,
-  emptyFilters,
-  filtersToParams,
+  searchUrl,
+  type SearchMode,
   type IngredientRef,
   type RecipePage,
   type SearchFilters,
-} from "../domain/application.ts";
-import { IngredientGroups, IngredientPicker } from "./ingredient-picker.tsx";
+} from "../lib/recipes.ts";
+import { IngredientPicker } from "./ingredient-picker.tsx";
+import { Pagination } from "./pagination.tsx";
 import { RecipeCard } from "./recipe-card.tsx";
 
 export function RecipeBrowser({
-  initial,
-  initialFilters,
+  data,
+  applied,
   ingredients,
   mode,
 }: {
-  initial: RecipePage;
-  initialFilters: SearchFilters;
+  data: RecipePage;
+  applied: SearchFilters;
   ingredients: IngredientRef[];
-  mode: "catalog" | "results" | "favorites";
+  mode: SearchMode;
 }) {
-  const [data, setData] = useState(initial),
-    [filters, setFilters] = useState(initialFilters),
-    [applied, setApplied] = useState(initialFilters);
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState(""),
-    [open, setOpen] = useState<"include" | "exclude" | null>(null);
-  const controller = useRef<AbortController | null>(null),
-    requestNumber = useRef(0),
-    appliedRef = useRef(applied);
-  appliedRef.current = applied;
-  const load = useCallback(async (next: SearchFilters, updateUrl = true) => {
-    controller.current?.abort();
-    const abort = new AbortController();
-    controller.current = abort;
-    const request = ++requestNumber.current;
-    setBusy(true);
-    setError("");
-    try {
-      let requested = next;
-      let result = await api<RecipePage>(
-        "/recipes?" + filtersToParams(requested),
-        { signal: abort.signal },
-      );
-      if (result.total_pages > 0 && requested.page > result.total_pages) {
-        requested = { ...requested, page: result.total_pages };
-        result = await api<RecipePage>(
-          "/recipes?" + filtersToParams(requested),
-          { signal: abort.signal },
-        );
-      }
-      if (request !== requestNumber.current) return;
-      setData(result);
-      setApplied(requested);
-      setFilters(requested);
-      if (updateUrl)
-        window.history.pushState(
-          null,
-          "",
-          window.location.pathname + "?" + filtersToParams(requested),
-        );
-    } catch (e) {
-      if (!abort.signal.aborted) setError((e as Error).message);
-    } finally {
-      if (request === requestNumber.current) setBusy(false);
-    }
-  }, []);
-  useEffect(() => {
-    setData(initial);
-    setFilters(initialFilters);
-    setApplied(initialFilters);
-    void load(initialFilters, false);
-    return () => {
-      controller.current?.abort();
-    };
-  }, [initial, initialFilters, load]);
-  useEffect(() => {
-    const reload = () => {
-      void load(appliedRef.current, false);
-    };
-    const back = () => {
-      const p = new URLSearchParams(location.search);
-      const next = { ...emptyFilters(), favorites_only: mode === "favorites" };
-      for (const key of ["include", "exclude", "required"] as const)
-        next[key] = (p.get(key) || "").split(",").filter(Boolean);
-      next.q = p.get("q") ?? "";
-      next.category = p.get("category") ?? "";
-      next.max_time = p.has("max_time") ? Number(p.get("max_time")) : null;
-      next.sort = p.get("sort") === "missing" ? "missing" : "overlap";
-      next.page = Number(p.get("page") ?? 1);
-      next.page_size = Number(p.get("page_size") ?? 12);
-      void load(next, false);
-    };
-    window.addEventListener("favorite-change", reload);
-    window.addEventListener("popstate", back);
-    return () => {
-      window.removeEventListener("favorite-change", reload);
-      window.removeEventListener("popstate", back);
-    };
-  }, [load, mode]);
+  const router = useRouter();
+  const [busy, startTransition] = useTransition();
+  // В форме можно менять фильтры, пока список показывает предыдущий результат.
+  const [filters, setFilters] = useState(applied);
+
+  function applyFilters(next: SearchFilters) {
+    setFilters(next);
+    startTransition(() => {
+      router.push(searchUrl(mode, next), { scroll: false });
+    });
+  }
+
   const filterForm = (desktop = false) => (
     <form
       className="filter-form"
       onSubmit={(e) => {
         e.preventDefault();
-        void load({ ...filters, page: 1 });
+        applyFilters({ ...filters, page: 1 });
       }}
     >
       <label>
@@ -129,7 +63,9 @@ export function RecipeBrowser({
                 type="button"
                 aria-pressed={applied.category === id}
                 disabled={busy}
-                onClick={() => void load({ ...filters, category: id, page: 1 })}
+                onClick={() =>
+                  applyFilters({ ...filters, category: id, page: 1 })
+                }
               >
                 {name}
               </button>
@@ -194,15 +130,14 @@ export function RecipeBrowser({
         type="button"
         className="quiet-button"
         onClick={() => {
-          const next = {
+          applyFilters({
             ...filters,
             q: "",
             category: "",
             max_time: null,
-            sort: "overlap" as const,
+            sort: "overlap",
             page: 1,
-          };
-          void load(next);
+          });
         }}
       >
         Сбросить фильтры
@@ -220,16 +155,15 @@ export function RecipeBrowser({
               исключено
             </span>
           </summary>
-          <IngredientGroups
+          <IngredientPicker
             ingredients={ingredients}
             selection={filters}
             onChange={(value) => setFilters({ ...filters, ...value })}
-            onOpen={setOpen}
           />
           <button
             type="button"
             className="button secondary"
-            onClick={() => void load({ ...filters, page: 1 })}
+            onClick={() => applyFilters({ ...filters, page: 1 })}
             disabled={busy}
           >
             Обновить подбор
@@ -256,14 +190,6 @@ export function RecipeBrowser({
                 : ""}
             </span>
           </div>
-          {error && (
-            <div role="alert" className="message error">
-              {error}{" "}
-              <button type="button" onClick={() => void load(filters)}>
-                Повторить
-              </button>
-            </div>
-          )}
           <div aria-busy={busy} className={busy ? "results-loading" : ""}>
             {data.items.length ? (
               <div className="recipe-grid">
@@ -294,38 +220,15 @@ export function RecipeBrowser({
               </div>
             )}
           </div>
-          {data.total_pages > 1 && (
-            <nav className="pagination" aria-label="Страницы рецептов">
-              <button
-                type="button"
-                className="button secondary"
-                disabled={busy || data.page <= 1}
-                onClick={() => void load({ ...applied, page: data.page - 1 })}
-              >
-                ← Назад
-              </button>
-              <span>
-                {data.page} / {data.total_pages}
-              </span>
-              <button
-                type="button"
-                className="button secondary"
-                disabled={busy || data.page >= data.total_pages}
-                onClick={() => void load({ ...applied, page: data.page + 1 })}
-              >
-                Далее →
-              </button>
-            </nav>
-          )}
+          <Pagination
+            label="Страницы рецептов"
+            page={data.page}
+            total={data.total_pages}
+            busy={busy}
+            onChange={(page) => applyFilters({ ...applied, page })}
+          />
         </div>
       </div>
-      <IngredientPicker
-        open={open}
-        onClose={() => setOpen(null)}
-        ingredients={ingredients}
-        selection={filters}
-        onChange={(value) => setFilters({ ...filters, ...value })}
-      />
     </>
   );
 }

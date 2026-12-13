@@ -19,14 +19,19 @@ export const CATEGORIES = {
 export type Category = keyof typeof CATEGORIES;
 export const MAX_PRODUCTS = 30;
 export const MAX_TEXT_LENGTH = 4000;
+
 export interface IngredientRef {
   id: string;
   name: string;
 }
-export interface SearchFilters {
+
+export interface IngredientSelection {
   include: string[];
   exclude: string[];
   required: string[];
+}
+
+export interface SearchFilters extends IngredientSelection {
   q: string;
   category: string;
   max_time: number | null;
@@ -35,6 +40,7 @@ export interface SearchFilters {
   page: number;
   page_size: number;
 }
+
 export interface RecipeSummary {
   id: string;
   title: string;
@@ -52,19 +58,24 @@ export interface RecipeSummary {
   missing_count: number | null;
   score: number | null;
 }
-export interface RecipePage {
-  items: RecipeSummary[];
+
+interface Page<T> {
+  items: T[];
   total: number;
   page: number;
   page_size: number;
   total_pages: number;
 }
+
+export type RecipePage = Page<RecipeSummary>;
+
 export interface Review {
   rating: number;
   text: string | null;
   created_at: string;
   updated_at: string;
 }
+
 export interface RecipeDetail extends RecipeSummary {
   servings: number | null;
   steps: string[];
@@ -76,14 +87,9 @@ export interface RecipeDetail extends RecipeSummary {
   }[];
   source: { url: string; dataset: string; record_id: string; license: string };
   own_review: Review | null;
-  reviews: {
-    items: Review[];
-    total: number;
-    page: number;
-    page_size: number;
-    total_pages: number;
-  };
+  reviews: Page<Review>;
 }
+
 export interface ParsedQuery {
   include: IngredientRef[];
   exclude: IngredientRef[];
@@ -91,6 +97,17 @@ export interface ParsedQuery {
   conflicts: IngredientRef[];
   catalog_version: string;
 }
+
+/** ru-v1; deliberately no stemming, substitutions or removal of punctuation. */
+export function normalizeIngredient(text: string): string {
+  return text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replaceAll("ё", "е")
+    .replace(/\p{White_Space}+/gu, " ")
+    .replace(/^ +| +$/g, "");
+}
+
 export const emptyFilters = (): SearchFilters => ({
   include: [],
   exclude: [],
@@ -103,7 +120,15 @@ export const emptyFilters = (): SearchFilters => ({
   page: 1,
   page_size: 12,
 });
-export function filtersToParams(filters: SearchFilters): URLSearchParams {
+
+const searchPaths = {
+  catalog: "/recipes",
+  favorites: "/favorites",
+  results: "/recipes/search",
+};
+export type SearchMode = keyof typeof searchPaths;
+
+export function searchUrl(mode: SearchMode, filters: SearchFilters): string {
   const params = new URLSearchParams();
   for (const key of ["include", "exclude", "required"] as const)
     if (filters[key].length) params.set(key, filters[key].join(","));
@@ -112,9 +137,10 @@ export function filtersToParams(filters: SearchFilters): URLSearchParams {
   if (filters.max_time !== null)
     params.set("max_time", String(filters.max_time));
   if (filters.sort !== "overlap") params.set("sort", filters.sort);
-  if (filters.favorites_only) params.set("favorites_only", "true");
+  if (mode !== "favorites" && filters.favorites_only)
+    params.set("favorites_only", "true");
   if (filters.page > 1) params.set("page", String(filters.page));
   if (filters.page_size !== 12)
     params.set("page_size", String(filters.page_size));
-  return params;
+  return searchPaths[mode] + (params.size ? "?" + params : "");
 }

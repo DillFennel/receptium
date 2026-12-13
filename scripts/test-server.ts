@@ -1,12 +1,16 @@
-import { mkdtempSync, rmSync } from "node:fs";
+import { cpSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { spawn } from "node:child_process";
 const directory = mkdtempSync(join(tmpdir(), "recipe-e2e-"));
+cpSync("tests/fixtures", join(directory, "data"), { recursive: true });
+for (const path of ["data/ingredient-catalog.json", "contracts", "database"])
+  cpSync(path, join(directory, path), { recursive: true });
+
 const env: NodeJS.ProcessEnv = {
   ...process.env,
   NODE_ENV: "production",
-  RECIPE_DATASET: "sample",
+  RECIPE_ROOT: directory,
   DATABASE_PATH: join(directory, "recipes.sqlite"),
   SESSION_SECRET: "local-e2e-secret-not-for-deployment-0000",
   APP_ORIGIN: "http://127.0.0.1:3100",
@@ -14,7 +18,6 @@ const env: NodeJS.ProcessEnv = {
   MODEL_MOCK_PORT: "8100",
   MODEL_MOCK_HOST: "127.0.0.1",
 };
-env.RECIPE_ROOT = process.cwd();
 env.PORT = "3100";
 env.HOSTNAME = "127.0.0.1";
 const mock = spawn(process.execPath, ["mocks/model/server.ts"], {

@@ -1,27 +1,29 @@
+// Это информация о проекте для TS
+// Тут настройки проверки и обработки кода
 {
   "compilerOptions": {
-    "target": "ES2023",
-    "lib": ["ES2023", "DOM"],
-    "module": "esnext",
+    "target": "ES2023", // версия JavaScript
+    "lib": ["ES2023", "DOM", "DOM.AsyncIterable"], // JS, браузер и чтение потоков через for await
+    "module": "esnext", // импорт через import и export, а не require
     "moduleResolution": "bundler",
     "allowImportingTsExtensions": true,
-    "noEmit": true,
-    "strict": true,
+    "noEmit": true, // TS не делает .js файлы
+    "strict": true, // строгая проверка типов
     "skipLibCheck": true,
     "types": ["node"],
-    "jsx": "react-jsx",
+    "jsx": "react-jsx", // писать как HTML
     "esModuleInterop": true,
-    "isolatedModules": true,
+    "isolatedModules": true, // проверяет что каждый файл можно преобразовать в JS
     "resolveJsonModule": true,
-    "incremental": true,
+    "incremental": true, // запоминать результат предыдущей проверки
     "plugins": [
       {
-        "name": "next"
+        "name": "next" // подключаем плагин Next.js
       }
     ],
     "allowJs": true
   },
-  "include": [
+  "include": [ // Что включается в проект и проверяется
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
@@ -33,5 +35,5 @@
     "playwright.config.ts",
     ".next/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules"] // исключаем из include
 }

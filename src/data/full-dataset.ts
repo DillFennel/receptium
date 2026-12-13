@@ -1,17 +1,11 @@
-import {
-  closeSync,
-  existsSync,
-  openSync,
-  readSync,
-} from "node:fs";
+import { closeSync, existsSync, openSync, readSync } from "node:fs";
 import { StringDecoder } from "node:string_decoder";
 import { createHash } from "node:crypto";
-import type { Recipe } from "../domain/types.ts";
+import type { Recipe } from "./types.ts";
 import { projectPath, readJson } from "../lib/files.ts";
-import type { IngredientCatalog } from "../domain/catalog.ts";
+import type { IngredientCatalog } from "./catalog.ts";
 import type { DatabaseSync } from "node:sqlite";
 import { importRecipes, initializeDatabase } from "./importer.ts";
-import { loadSeed } from "./seed.ts";
 
 export function* readRecipeLines(path: string): Generator<Recipe> {
   const fd = openSync(path, "r"),
@@ -58,11 +52,10 @@ export interface FullManifest {
 }
 export function ensureRecipeData(db: DatabaseSync, catalog: IngredientCatalog) {
   initializeDatabase(db);
-  const path = projectPath("data/full/manifest.json");
-  if (!existsSync(path) || process.env.RECIPE_DATASET === "sample") {
-    importRecipes(db, catalog, loadSeed(catalog));
-    return;
-  }
+  const path = projectPath("data/manifest.json");
+  const missingData =
+    "Full recipe dataset missing. Run npm run data:prepare and npm run data:import.";
+  if (!existsSync(path)) throw new Error(missingData);
   const release = readJson<FullManifest>(path);
   if (catalog.version !== release.catalog_version)
     throw new Error("Full dataset/catalog version mismatch");
@@ -86,7 +79,8 @@ export function ensureRecipeData(db: DatabaseSync, catalog: IngredientCatalog) {
       );
     });
   if (count === release.recipes && sameCatalog) return;
-  const recipesPath = projectPath("data/full/recipes.jsonl");
+  const recipesPath = projectPath("data/recipes.jsonl");
+  if (!existsSync(recipesPath)) throw new Error(missingData);
   if (fileHash(recipesPath) !== release.recipes_sha256)
     throw new Error("Full dataset checksum mismatch");
   importRecipes(db, catalog, readRecipeLines(recipesPath));

@@ -2,15 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { loadCatalog } from "../src/domain/catalog.ts";
-import { loadSeed } from "../src/data/seed.ts";
+import { catalog, recipes } from "./fixtures.ts";
 import { importRecipes } from "../src/data/importer.ts";
-import { RecipeRepository } from "../src/server/repository.ts";
-import { parseFilters } from "../src/server/validation.ts";
-import { emptyFilters } from "../src/domain/application.ts";
-import type { Recipe } from "../src/domain/types.ts";
-const catalog = loadCatalog(),
-  base = loadSeed(catalog)[0];
+import { RecipeRepository } from "../src/server/database.ts";
+import { parseFilters } from "../src/server/api.ts";
+import { emptyFilters } from "../src/lib/recipes.ts";
+import type { Recipe } from "../src/data/types.ts";
+
+const base = recipes[0];
 const [a, b, c, x, y] = catalog.data.ingredients.slice(0, 5).map((i) => i.id);
 function recipe(name: string, ids: string[], time: number | null = 20): Recipe {
   return {

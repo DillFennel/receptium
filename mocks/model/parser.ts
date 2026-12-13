@@ -1,5 +1,5 @@
-import type { IngredientCatalog } from "../../src/domain/catalog.ts";
-import { normalizeIngredient } from "../../src/domain/normalize.ts";
+import type { IngredientCatalog } from "../../src/data/catalog.ts";
+import { normalizeIngredient } from "../../src/lib/recipes.ts";
 
 /** Deterministic development mock. It is not a trained model or an accuracy claim. */
 export function mockParse(

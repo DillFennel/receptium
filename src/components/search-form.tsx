@@ -1,62 +1,62 @@
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { api } from "../client/api.ts";
+import { api } from "../lib/api-client.ts";
 import {
   emptyFilters,
-  filtersToParams,
+  searchUrl,
+  MAX_PRODUCTS,
   MAX_TEXT_LENGTH,
+  type IngredientSelection,
   type IngredientRef,
   type ParsedQuery,
-} from "../domain/application.ts";
-import {
-  IngredientGroups,
-  IngredientPicker,
-  type Selection,
-} from "./ingredient-picker.tsx";
+} from "../lib/recipes.ts";
+import { IngredientPicker } from "./ingredient-picker.tsx";
+
+const storageKey = "recipe-search-v2";
+
+function readSelection(
+  saved: IngredientSelection,
+  ingredients: IngredientRef[],
+) {
+  const ids = new Set(ingredients.map((ingredient) => ingredient.id));
+  function knownIds(list: string[], limit: number): string[] {
+    if (!Array.isArray(list)) return [];
+    return list.filter((id) => ids.has(id)).slice(0, limit);
+  }
+
+  const include = knownIds(saved.include, MAX_PRODUCTS);
+  const exclude = knownIds(saved.exclude, MAX_PRODUCTS - include.length);
+  const required = Array.isArray(saved.required)
+    ? saved.required.filter((id) => include.includes(id))
+    : [];
+  return { include, exclude, required };
+}
 
 export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
   const router = useRouter();
   const [text, setText] = useState(""),
-    [selection, setSelection] = useState<Selection>({
+    [selection, setSelection] = useState<IngredientSelection>({
       include: [],
       exclude: [],
       required: [],
     });
   const [unresolved, setUnresolved] = useState<ParsedQuery["unresolved"]>([]);
-  const [open, setOpen] = useState<"include" | "exclude" | null>(null),
-    [busy, setBusy] = useState(false),
+  const [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [ready, setReady] = useState(false);
   useEffect(() => {
     try {
-      const raw = localStorage.getItem("recipe-search-v2");
+      const raw = localStorage.getItem(storageKey);
       if (raw) {
-        const saved = JSON.parse(raw),
-          ids = new Set(ingredients.map((i) => i.id));
-        const include = Array.isArray(saved.include)
-          ? saved.include
-              .filter((id: unknown) => typeof id === "string" && ids.has(id))
-              .slice(0, 30)
-          : [];
-        const exclude = Array.isArray(saved.exclude)
-          ? saved.exclude
-              .filter((id: unknown) => typeof id === "string" && ids.has(id))
-              .slice(0, 30 - include.length)
-          : [];
+        const saved = JSON.parse(raw);
+        setSelection(readSelection(saved, ingredients));
         setText(
           typeof saved.text === "string"
             ? saved.text.slice(0, MAX_TEXT_LENGTH)
             : "",
         );
-        setSelection({
-          include,
-          exclude,
-          required: Array.isArray(saved.required)
-            ? saved.required.filter((id: string) => include.includes(id))
-            : [],
-        });
         if (Array.isArray(saved.unresolved))
           setUnresolved(
             saved.unresolved
@@ -66,7 +66,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
                   ["include", "exclude"].includes(v.group) &&
                   typeof v.name === "string",
               )
-              .slice(0, 30),
+              .slice(0, MAX_PRODUCTS),
           );
       }
     } catch {}
@@ -76,7 +76,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
     if (ready)
       try {
         localStorage.setItem(
-          "recipe-search-v2",
+          storageKey,
           JSON.stringify({ text, ...selection, unresolved }),
         );
       } catch {}
@@ -86,9 +86,8 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
     setError("");
     setNotice("");
     try {
-      const result = await api<ParsedQuery>("/ai/parse-query", {
-        method: "POST",
-        body: JSON.stringify({ text }),
+      const result = await api<ParsedQuery>("/ai/parse-query", "POST", {
+        text,
       });
       setSelection({
         include: result.include.map((i) => i.id),
@@ -123,7 +122,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
       return;
     }
     const filters = { ...emptyFilters(), ...selection };
-    router.push("/recipes/search?" + filtersToParams(filters));
+    router.push(searchUrl("results", filters));
   }
   return (
     <div className="search-workspace">
@@ -208,16 +207,13 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
       <div className="kitchen-photo" aria-hidden="true" />
       <section className="selection-section" id="products" tabIndex={-1}>
         <div className="section-step">
-          <div>
-            <h2>Ваши продукты</h2>
-            <p>Отметьте продукты, которые точно должны быть в рецепте.</p>
-          </div>
+          <h2>Ваши продукты</h2>
+          <p>Отметьте продукты, которые точно должны быть в рецепте.</p>
         </div>
-        <IngredientGroups
+        <IngredientPicker
           ingredients={ingredients}
           selection={selection}
           onChange={setSelection}
-          onOpen={setOpen}
         />
         <div className="search-bottom">
           <button
@@ -244,13 +240,6 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
           )}
         </div>
       </section>
-      <IngredientPicker
-        ingredients={ingredients}
-        selection={selection}
-        onChange={setSelection}
-        open={open}
-        onClose={() => setOpen(null)}
-      />
     </div>
   );
 }

@@ -1,40 +1,32 @@
+// Одновременные первые записи должны использовать одну и ту же сессию.
 let sessionReady: Promise<void> | null = null;
-export async function ensureSession(): Promise<void> {
-  if (!sessionReady)
-    sessionReady = fetch("/api/v1/ingredients", {
-      cache: "no-store",
-      credentials: "same-origin",
-    })
-      .then(async (r) => {
-        if (!r.ok)
-          throw new Error("Не удалось подготовить сеанс. Повторите попытку.");
-      })
-      .catch(() => {
-        sessionReady = null;
-        throw new Error(
-          "Не удалось подготовить сеанс. Проверьте соединение и повторите попытку.",
-        );
-      });
-  return sessionReady;
+async function ensureSession() {
+  const response = await fetch("/api/v1/ingredients", { cache: "no-store" });
+  if (!response.ok) throw new Error("Не удалось подготовить сеанс.");
 }
+
 export async function api<T>(
   path: string,
-  options: RequestInit = {},
+  method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
+  data?: unknown,
 ): Promise<T> {
-  if (options.method && options.method !== "GET") await ensureSession();
+  if (method !== "GET") {
+    sessionReady ??= ensureSession().catch(() => {
+      sessionReady = null;
+      throw new Error("Не удалось подготовить сеанс. Повторите попытку.");
+    });
+    await sessionReady;
+  }
+
   let response: Response;
   try {
     response = await fetch("/api/v1" + path, {
-      ...options,
+      method,
       cache: "no-store",
-      credentials: "same-origin",
-      headers: {
-        ...(options.body ? { "Content-Type": "application/json" } : {}),
-        ...options.headers,
-      },
+      headers: data === undefined ? {} : { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
     });
-  } catch (error) {
-    if (options.signal?.aborted) throw error;
+  } catch {
     throw new Error(
       "Нет соединения с сервером. Введённые данные сохранены — повторите попытку.",
     );

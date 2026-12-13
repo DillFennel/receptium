@@ -1,14 +1,14 @@
 import type { DatabaseSync } from "node:sqlite";
-import { normalizeIngredient } from "../domain/normalize.ts";
-import type {
-  Category,
-  IngredientRef,
-  RecipeDetail,
-  RecipePage,
-  RecipeSummary,
-  Review,
-  SearchFilters,
-} from "../domain/application.ts";
+import {
+  normalizeIngredient,
+  type Category,
+  type IngredientRef,
+  type RecipeDetail,
+  type RecipePage,
+  type RecipeSummary,
+  type Review,
+  type SearchFilters,
+} from "../lib/recipes.ts";
 import { ApiError } from "../lib/errors.ts";
 
 type Row = Record<string, unknown>;
@@ -20,6 +20,15 @@ const asReview = (r: Row): Review => ({
   created_at: String(r.created_at),
   updated_at: String(r.updated_at),
 });
+
+const ingredientCount =
+  "(SELECT COUNT(*) FROM recipe_ingredients ri WHERE ri.recipe_id=r.id)";
+// Карточка и страница рецепта показывают одни и те же оценки и закладку.
+const recipeFields = `r.*, ${ingredientCount} AS ingredient_count,
+  (SELECT AVG(rating) FROM reviews WHERE recipe_id=r.id) AS rating,
+  (SELECT COUNT(*) FROM reviews WHERE recipe_id=r.id) AS rating_count,
+  EXISTS(SELECT 1 FROM favorites WHERE recipe_id=r.id AND session_hash=?) AS is_favorite`;
+
 export class RecipeRepository {
   db: DatabaseSync;
   constructor(db: DatabaseSync) {
@@ -49,15 +58,13 @@ export class RecipeRepository {
     };
   }
   search(f: SearchFilters, sessionHash: string | null): RecipePage {
-    // Aggregate only recipes containing available ingredients. The plain catalog
-    // uses the title/category indexes without scanning all ingredient rows.
+    // Совпадения считаем только при поиске по продуктам.
     const cte = f.include.length
       ? `WITH matches AS (SELECT recipe_id,COUNT(*) AS matched_count FROM recipe_ingredients
         WHERE ingredient_id IN (SELECT value FROM json_each(?)) GROUP BY recipe_id) `
       : "";
-    const params: (string | number)[] = f.include.length
-      ? [JSON.stringify(f.include)]
-      : [];
+    const matchParams = f.include.length ? [JSON.stringify(f.include)] : [];
+    const params: (string | number)[] = [];
     const conditions: string[] = [];
     const q = normalizeIngredient(f.q);
     if (q) {
@@ -76,7 +83,7 @@ export class RecipeRepository {
       conditions.push(`NOT EXISTS(SELECT 1 FROM recipe_ingredients ri
         WHERE ri.recipe_id=r.id AND ri.ingredient_id IN (SELECT value FROM json_each(?)))`);
       params.push(JSON.stringify(f.exclude));
-      // An unknown composition cannot be treated as free of excluded ingredients.
+      // Без состава нельзя гарантировать отсутствие исключённых продуктов.
       conditions.push(
         "EXISTS(SELECT 1 FROM recipe_ingredients ri WHERE ri.recipe_id=r.id)",
       );
@@ -98,11 +105,10 @@ export class RecipeRepository {
       (f.include.length ? "JOIN matches c ON c.recipe_id=r.id " : "") +
       (conditions.length ? "WHERE " + conditions.join(" AND ") : "");
     const total = Number(
-      this.db.prepare(cte + "SELECT COUNT(*) AS n" + where).get(...params)?.n ??
-        0,
+      this.db
+        .prepare(cte + "SELECT COUNT(*) AS n" + where)
+        .get(...matchParams, ...params)?.n ?? 0,
     );
-    const ingredientCount =
-      "(SELECT COUNT(*) FROM recipe_ingredients ri WHERE ri.recipe_id=r.id)";
     const score = "CAST(c.matched_count AS REAL)/" + ingredientCount;
     const missing = "(" + ingredientCount + "-c.matched_count)";
     const order = f.include.length
@@ -113,18 +119,12 @@ export class RecipeRepository {
       : "r.normalized_title ASC,r.id ASC";
     const rows = this.db
       .prepare(
-        cte +
-          `SELECT r.*,${ingredientCount} AS ingredient_count,
-      (SELECT AVG(rating) FROM reviews WHERE recipe_id=r.id) AS rating,
-      (SELECT COUNT(*) FROM reviews WHERE recipe_id=r.id) AS rating_count,
-      EXISTS(SELECT 1 FROM favorites WHERE recipe_id=r.id AND session_hash=?) AS is_favorite` +
-          where +
-          ` ORDER BY ${order} LIMIT ? OFFSET ?`,
+        `${cte}SELECT ${recipeFields}${where} ORDER BY ${order} LIMIT ? OFFSET ?`,
       )
       .all(
-        ...params.slice(0, f.include.length ? 1 : 0),
+        ...matchParams,
         sessionHash ?? "",
-        ...params.slice(f.include.length ? 1 : 0),
+        ...params,
         f.page_size,
         (f.page - 1) * f.page_size,
       );
@@ -168,14 +168,7 @@ export class RecipeRepository {
     pageSize = 10,
   ): RecipeDetail {
     const row = this.db
-      .prepare(
-        `SELECT r.*,
-      (SELECT COUNT(*) FROM recipe_ingredients WHERE recipe_id=r.id) AS ingredient_count,
-      (SELECT AVG(rating) FROM reviews WHERE recipe_id=r.id) AS rating,
-      (SELECT COUNT(*) FROM reviews WHERE recipe_id=r.id) AS rating_count,
-      EXISTS(SELECT 1 FROM favorites WHERE recipe_id=r.id AND session_hash=?) AS is_favorite
-      FROM recipes r WHERE r.id=?`,
-      )
+      .prepare(`SELECT ${recipeFields} FROM recipes r WHERE r.id=?`)
       .get(sessionHash ?? "", id);
     if (!row) throw new ApiError(404, "RECIPE_NOT_FOUND", "Рецепт не найден.");
     const ingredients = this.db

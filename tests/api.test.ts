@@ -1,17 +1,14 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { loadCatalog } from "../src/domain/catalog.ts";
-import { loadSeed } from "../src/data/seed.ts";
+import { catalog, recipes } from "./fixtures.ts";
 import { importRecipes } from "../src/data/importer.ts";
-import { RecipeRepository } from "../src/server/repository.ts";
-import { QueryParser } from "../src/server/query-parser.ts";
-import { Sessions } from "../src/server/session.ts";
-import { RateLimiter } from "../src/server/rate-limit.ts";
+import { RecipeRepository } from "../src/server/database.ts";
+import { QueryParser } from "../src/server/model.ts";
+import { RateLimiter, Sessions } from "../src/server/services.ts";
 import { handleApi } from "../src/server/api.ts";
 import { contractValidator } from "../src/lib/contracts.ts";
-const catalog = loadCatalog(),
-  recipes = loadSeed(catalog);
+
 test("anonymous sessions isolate favorites/review editing while sharing aggregate rating and public text", async () => {
   const db = new DatabaseSync(":memory:");
   importRecipes(db, catalog, recipes);

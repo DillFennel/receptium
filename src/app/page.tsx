@@ -1,15 +1,26 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchForm } from "../components/search-form.tsx";
-import { pageServices } from "../server/page-data.ts";
-import { CATEGORIES } from "../domain/application.ts";
+import { getServices } from "../server/services.ts";
+import { CATEGORIES } from "../lib/recipes.ts";
+
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Подбор рецептов" };
-export default async function Home() {
-  const { ingredients } = await pageServices();
+
+const featuredCategories = [
+  ["breakfast", "🍳"],
+  ["salads", "🥗"],
+  ["soups", "🍲"],
+  ["main", "🍝"],
+  ["baking", "🥐"],
+  ["desserts", "🍰"],
+] as const;
+
+export default function Home() {
+  const { catalog } = getServices();
   return (
     <>
-      <SearchForm ingredients={ingredients} />
+      <SearchForm ingredients={catalog.options} />
       <section className="browse-kitchen" aria-labelledby="browse-title">
         <div className="browse-heading">
           <h2 id="browse-title">Рецепты по категориям</h2>
@@ -18,20 +29,11 @@ export default async function Home() {
           </Link>
         </div>
         <ul className="category-links">
-          {(
-            [
-              "breakfast",
-              "salads",
-              "soups",
-              "main",
-              "baking",
-              "desserts",
-            ] as const
-          ).map((category, index) => (
+          {featuredCategories.map(([category, emoji]) => (
             <li key={category}>
               <Link href={`/recipes?category=${category}`}>
                 <span className="category-emoji" aria-hidden="true">
-                  {["🍳", "🥗", "🍲", "🍝", "🥐", "🍰"][index]}
+                  {emoji}
                 </span>
                 <span>{CATEGORIES[category]}</span>
                 <span className="category-arrow" aria-hidden="true">

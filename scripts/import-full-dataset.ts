@@ -1,7 +1,7 @@
 import { copyFileSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync, backup } from "node:sqlite";
-import { loadCatalog } from "../src/domain/catalog.ts";
+import { loadCatalog } from "../src/data/catalog.ts";
 import { importRecipes } from "../src/data/importer.ts";
 import {
   fileHash,
@@ -60,17 +60,15 @@ try {
     throw new Error("Database integrity failure");
   db.exec("ANALYZE; PRAGMA optimize; PRAGMA wal_checkpoint(TRUNCATE);");
   if (!dryRun) {
-    mkdirSync(projectPath("data/full"), { recursive: true });
+    mkdirSync(projectPath("data"), { recursive: true });
     // Run with web/model stopped: publish the same dictionary and release to both.
-    for (const [source, target] of [
-      ["recipes.jsonl", "full/recipes.jsonl"],
-      ["ingredient-registry.json", "ingredient-registry.json"],
-      ["ingredient-catalog.json", "ingredient-catalog.json"],
-      ["sample.json", "recipes.json"],
-      ["manifest.json", "full/manifest.json"],
+    for (const file of [
+      "recipes.jsonl",
+      "ingredient-catalog.json",
+      "manifest.json",
     ]) {
-      const destination = projectPath("data", target);
-      copyFileSync(stage + "/" + source, destination + ".tmp");
+      const destination = projectPath("data", file);
+      copyFileSync(stage + "/" + file, destination + ".tmp");
       renameSync(destination + ".tmp", destination);
     }
     writeFileSync(

@@ -1,71 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { api } from "../client/api.ts";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { api } from "../lib/api-client.ts";
 import {
   CATEGORIES,
   type RecipeDetail as Detail,
-} from "../domain/application.ts";
+  type Review,
+} from "../lib/recipes.ts";
+import { Pagination } from "./pagination.tsx";
 import { FavoriteButton, FoodImage } from "./recipe-card.tsx";
-const date = (value: string) =>
-  new Intl.DateTimeFormat("ru-RU", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Europe/Moscow",
-  }).format(new Date(value));
 
-export function RecipeDetail({ initial }: { initial: Detail }) {
-  const [data, setData] = useState(initial),
-    [rating, setRating] = useState(initial.own_review?.rating ?? 0),
-    [text, setText] = useState(initial.own_review?.text ?? "");
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState(""),
-    [notice, setNotice] = useState("");
-  useEffect(() => {
-    setData(initial);
-    setRating(initial.own_review?.rating ?? 0);
-    setText(initial.own_review?.text ?? "");
-  }, [initial]);
-  async function reload(page = 1) {
-    const next = await api<Detail>(
-      "/recipes/" + data.id + "?reviews_page=" + page,
-    );
-    setData(next);
-    return next;
-  }
-  async function save(remove = false) {
-    setBusy(true);
-    setError("");
-    setNotice("");
-    try {
-      await api("/recipes/" + data.id + "/review", {
-        method: remove ? "DELETE" : "PUT",
-        ...(remove ? {} : { body: JSON.stringify({ rating, text }) }),
-      });
-      const next = await reload(1);
-      setRating(next.own_review?.rating ?? 0);
-      setText(next.own_review?.text ?? "");
-      setNotice(
-        remove ? "Оценка и отзыв удалены." : "Спасибо! Ваша оценка сохранена.",
-      );
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
-  async function changePage(page: number) {
-    setBusy(true);
-    setError("");
-    try {
-      await reload(page);
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
-  }
+const date = new Intl.DateTimeFormat("ru-RU", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Europe/Moscow",
+});
+
+export function RecipeDetail({ data }: { data: Detail }) {
   return (
     <article className="recipe-detail">
       <Link className="back-link" href="/recipes">
@@ -90,7 +43,7 @@ export function RecipeDetail({ initial }: { initial: Detail }) {
               {data.rating_count} оценок
             </span>
           </div>
-          <FavoriteButton id={data.id} initial={data.is_favorite} full />
+          <FavoriteButton id={data.id} saved={data.is_favorite} full />
         </div>
         <div className="detail-photo">
           <FoodImage src={data.image_url} title={data.title} />
@@ -145,151 +98,184 @@ export function RecipeDetail({ initial }: { initial: Detail }) {
           </p>
         </section>
       </div>
-      <section className="reviews-section">
-        <div className="reviews-heading">
-          <div>
-            <p className="eyebrow">Как получилось у вас?</p>
-            <h2>Оценки и отзывы</h2>
-          </div>
-          <div className="rating-total">
-            <strong>
-              {data.rating === null
-                ? "Нет оценок"
-                : "★ " + data.rating.toFixed(1)}
-            </strong>
-            <span>{data.rating_count} голосов</span>
-          </div>
-        </div>
-        <div className="reviews-layout">
-          <form
-            className="review-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              void save();
-            }}
-          >
-            <h3>
-              {data.own_review ? "Ваша оценка" : "Поделитесь впечатлением"}
-            </h3>
-            <fieldset disabled={busy}>
-              <legend>Оценка блюда</legend>
-              <div className="star-picker">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <button
-                    type="button"
-                    key={n}
-                    className={n <= rating ? "selected" : ""}
-                    aria-label={"Оценить на " + n}
-                    aria-pressed={rating === n}
-                    onClick={() => setRating(n)}
-                  >
-                    ★
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-            <label htmlFor="review-text">
-              Отзыв <span className="muted">необязательно</span>
-            </label>
-            <textarea
-              id="review-text"
-              rows={4}
-              maxLength={1000}
-              value={text}
-              onChange={(e) => setText(e.target.value)}
-              placeholder="Что понравилось? Что бы вы добавили?"
-            />
-            <div className="review-counter">{[...text].length} / 1000</div>
-            <button
-              className="button primary"
-              type="submit"
-              disabled={busy || !rating}
-            >
-              {busy
-                ? "Сохраняем…"
-                : data.own_review
-                  ? "Обновить оценку"
-                  : "Оставить оценку"}
-            </button>
-            {data.own_review && (
-              <button
-                type="button"
-                className="quiet-button danger"
-                disabled={busy}
-                onClick={() => void save(true)}
-              >
-                Удалить оценку и отзыв
-              </button>
-            )}
-            <p className="small muted">
-              Оценка сохраняется для этого браузера. После очистки cookie доступ
-              к её изменению будет утрачен.
-            </p>
-            {error && (
-              <p role="alert" className="message error">
-                {error}
-              </p>
-            )}
-            {notice && (
-              <p role="status" className="message success">
-                {notice}
-              </p>
-            )}
-          </form>
-          <div className="reviews-list" aria-live="polite">
-            {data.reviews.items.length ? (
-              data.reviews.items.map((review, i) => (
-                <article className="review" key={review.created_at + ":" + i}>
-                  <div className="review-meta">
-                    <strong>Посетитель</strong>
-                    <time dateTime={review.created_at}>
-                      {date(review.created_at)}
-                    </time>
-                  </div>
-                  <span
-                    className="review-stars"
-                    aria-label={"Оценка " + review.rating + " из 5"}
-                  >
-                    {"★".repeat(review.rating)}
-                    {"☆".repeat(5 - review.rating)}
-                  </span>
-                  <p>{review.text}</p>
-                </article>
-              ))
-            ) : (
-              <div className="empty-reviews">
-                <h3>Первый отзыв может быть вашим</h3>
-                <p>Оценки без комментария учитываются в общем рейтинге.</p>
-              </div>
-            )}
-            {data.reviews.total_pages > 1 && (
-              <div className="pagination">
-                <button
-                  type="button"
-                  className="button secondary"
-                  disabled={busy || data.reviews.page <= 1}
-                  onClick={() => void changePage(data.reviews.page - 1)}
-                >
-                  Назад
-                </button>
-                <span>
-                  {data.reviews.page} / {data.reviews.total_pages}
-                </span>
-                <button
-                  type="button"
-                  className="button secondary"
-                  disabled={
-                    busy || data.reviews.page >= data.reviews.total_pages
-                  }
-                  onClick={() => void changePage(data.reviews.page + 1)}
-                >
-                  Далее
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </section>
+      <Reviews data={data} />
     </article>
+  );
+}
+
+function Reviews({ data }: { data: Detail }) {
+  const router = useRouter();
+  const [busy, startTransition] = useTransition();
+  const [draft, setDraft] = useState({
+    rating: data.own_review?.rating ?? 0,
+    text: data.own_review?.text ?? "",
+  });
+  const [message, setMessage] = useState<{
+    type: "error" | "success";
+    text: string;
+  }>();
+  const [reviewPage, setReviewPage] = useState<Detail["reviews"]>();
+  const reviews = reviewPage ?? data.reviews;
+  const path = "/recipes/" + data.id;
+
+  function save(remove = false) {
+    setMessage(undefined);
+    startTransition(async () => {
+      try {
+        const saved = remove
+          ? await api<void>(path + "/review", "DELETE")
+          : await api<Review>(path + "/review", "PUT", draft);
+        setDraft({ rating: saved?.rating ?? 0, text: saved?.text ?? "" });
+        setReviewPage(undefined);
+        router.refresh();
+        setMessage({
+          type: "success",
+          text: remove
+            ? "Оценка и отзыв удалены."
+            : "Спасибо! Ваша оценка сохранена.",
+        });
+      } catch (e) {
+        setMessage({ type: "error", text: (e as Error).message });
+      }
+    });
+  }
+
+  function changePage(page: number) {
+    setMessage(undefined);
+    startTransition(async () => {
+      try {
+        const next = await api<Detail>(path + "?reviews_page=" + page);
+        setReviewPage(next.reviews);
+      } catch (e) {
+        setMessage({ type: "error", text: (e as Error).message });
+      }
+    });
+  }
+
+  return (
+    <section className="reviews-section">
+      <div className="reviews-heading">
+        <div>
+          <p className="eyebrow">Как получилось у вас?</p>
+          <h2>Оценки и отзывы</h2>
+        </div>
+        <div className="rating-total">
+          <strong>
+            {data.rating === null
+              ? "Нет оценок"
+              : "★ " + data.rating.toFixed(1)}
+          </strong>
+          <span>{data.rating_count} голосов</span>
+        </div>
+      </div>
+      <div className="reviews-layout">
+        <form
+          className="review-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            save();
+          }}
+        >
+          <h3>{data.own_review ? "Ваша оценка" : "Поделитесь впечатлением"}</h3>
+          <fieldset disabled={busy}>
+            <legend>Оценка блюда</legend>
+            <div className="star-picker">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <button
+                  type="button"
+                  key={n}
+                  className={n <= draft.rating ? "selected" : ""}
+                  aria-label={"Оценить на " + n}
+                  aria-pressed={draft.rating === n}
+                  onClick={() => setDraft({ ...draft, rating: n })}
+                >
+                  ★
+                </button>
+              ))}
+            </div>
+          </fieldset>
+          <label htmlFor="review-text">
+            Отзыв <span className="muted">необязательно</span>
+          </label>
+          <textarea
+            id="review-text"
+            rows={4}
+            maxLength={1000}
+            value={draft.text}
+            disabled={busy}
+            onChange={(e) => setDraft({ ...draft, text: e.target.value })}
+            placeholder="Что понравилось? Что бы вы добавили?"
+          />
+          <div className="review-counter">{[...draft.text].length} / 1000</div>
+          <button
+            className="button primary"
+            type="submit"
+            disabled={busy || !draft.rating}
+          >
+            {busy
+              ? "Сохраняем…"
+              : data.own_review
+                ? "Обновить оценку"
+                : "Оставить оценку"}
+          </button>
+          {data.own_review && (
+            <button
+              type="button"
+              className="quiet-button danger"
+              disabled={busy}
+              onClick={() => save(true)}
+            >
+              Удалить оценку и отзыв
+            </button>
+          )}
+          <p className="small muted">
+            Оценка сохраняется для этого браузера. После очистки cookie доступ к
+            её изменению будет утрачен.
+          </p>
+          {message && (
+            <p
+              role={message.type === "error" ? "alert" : "status"}
+              className={`message ${message.type}`}
+            >
+              {message.text}
+            </p>
+          )}
+        </form>
+        <div className="reviews-list" aria-live="polite">
+          {reviews.items.length ? (
+            reviews.items.map((review, i) => (
+              <article className="review" key={review.created_at + ":" + i}>
+                <div className="review-meta">
+                  <strong>Посетитель</strong>
+                  <time dateTime={review.created_at}>
+                    {date.format(new Date(review.created_at))}
+                  </time>
+                </div>
+                <span
+                  className="review-stars"
+                  aria-label={"Оценка " + review.rating + " из 5"}
+                >
+                  {"★".repeat(review.rating)}
+                  {"☆".repeat(5 - review.rating)}
+                </span>
+                <p>{review.text}</p>
+              </article>
+            ))
+          ) : (
+            <div className="empty-reviews">
+              <h3>Первый отзыв может быть вашим</h3>
+              <p>Оценки без комментария учитываются в общем рейтинге.</p>
+            </div>
+          )}
+          <Pagination
+            label="Страницы отзывов"
+            page={reviews.page}
+            total={reviews.total_pages}
+            busy={busy}
+            onChange={changePage}
+          />
+        </div>
+      </div>
+    </section>
   );
 }

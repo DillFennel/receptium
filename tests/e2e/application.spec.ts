@@ -145,6 +145,27 @@ test("model failure preserves text and manual selection remains usable; mobile p
   ).toBe(true);
 });
 
+test("removing the last favorite on a page returns to the previous page", async ({
+  page,
+}) => {
+  await page.goto("/recipes?page_size=2");
+  const cards = page.locator(".recipe-card");
+  for (const card of [cards.first(), cards.last()]) {
+    await card.getByRole("button", { name: "Добавить в избранное" }).click();
+    await expect(
+      card.getByRole("button", { name: "Удалить из избранного" }),
+    ).toBeVisible();
+  }
+  await page.goto("/favorites?page_size=1");
+  const firstTitle = await cards.locator("h3").innerText();
+  await page.getByRole("button", { name: /Далее/ }).click();
+  await expect(page.getByText("Страница 2 из 2")).toBeVisible();
+  await page.getByRole("button", { name: "Удалить из избранного" }).click();
+  await expect(page.getByText("Страница 1 из 1")).toBeVisible();
+  await expect(cards.locator("h3")).toHaveText(firstTitle);
+  await expect(page).toHaveURL(/\/favorites\?page_size=1$/);
+});
+
 test("catalog and recipe work with JavaScript disabled: content is server rendered", async ({
   browser,
 }) => {

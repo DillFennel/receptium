@@ -1,41 +1,33 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { CATEGORIES, type RecipeSummary } from "../domain/application.ts";
-import { api } from "../client/api.ts";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { CATEGORIES, type RecipeSummary } from "../lib/recipes.ts";
+import { api } from "../lib/api-client.ts";
 
 export function FavoriteButton({
   id,
-  initial,
+  saved,
   full = false,
-  onChange,
 }: {
   id: string;
-  initial: boolean;
+  saved: boolean;
   full?: boolean;
-  onChange?: (value: boolean) => void;
 }) {
-  const [saved, setSaved] = useState(initial),
-    [busy, setBusy] = useState(false),
-    [error, setError] = useState("");
-  useEffect(() => setSaved(initial), [initial]);
-  async function toggle() {
-    setBusy(true);
+  const router = useRouter();
+  const [busy, startTransition] = useTransition();
+  const [error, setError] = useState("");
+
+  function toggle() {
     setError("");
-    try {
-      await api("/recipes/" + id + "/favorite", {
-        method: saved ? "DELETE" : "PUT",
-      });
-      setSaved(!saved);
-      onChange?.(!saved);
-      window.dispatchEvent(
-        new CustomEvent("favorite-change", { detail: { id, saved: !saved } }),
-      );
-    } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
-    }
+    startTransition(async () => {
+      try {
+        await api("/recipes/" + id + "/favorite", saved ? "DELETE" : "PUT");
+        router.refresh();
+      } catch (e) {
+        setError((e as Error).message);
+      }
+    });
   }
   return (
     <span className={full ? "favorite-full" : "favorite-wrap"}>
@@ -91,14 +83,16 @@ export function FoodImage({
     </div>
   );
 }
+
 export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
+  const href = "/recipes/" + recipe.id;
   return (
     <article className="recipe-card">
       <div className="recipe-image">
-        <Link href={"/recipes/" + recipe.id} tabIndex={-1} aria-hidden="true">
+        <Link href={href} tabIndex={-1} aria-hidden="true">
           <FoodImage src={recipe.image_url} title="" />
         </Link>
-        <FavoriteButton id={recipe.id} initial={recipe.is_favorite} />
+        <FavoriteButton id={recipe.id} saved={recipe.is_favorite} />
         <span className="category-badge">{CATEGORIES[recipe.category]}</span>
       </div>
       <div className="recipe-card-body">
@@ -115,7 +109,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
           </span>
         </div>
         <h3>
-          <Link href={"/recipes/" + recipe.id}>{recipe.title}</Link>
+          <Link href={href}>{recipe.title}</Link>
         </h3>
         {recipe.score !== null ? (
           <div className="match-info">
@@ -148,7 +142,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
             {recipe.description || "Посмотрите состав и пошаговый рецепт."}
           </p>
         )}
-        <Link className="text-link" href={"/recipes/" + recipe.id}>
+        <Link className="text-link" href={href}>
           Открыть рецепт <span aria-hidden="true">↗</span>
         </Link>
       </div>

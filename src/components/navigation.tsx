@@ -1,13 +1,9 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect } from "react";
-import { ensureSession } from "../client/api.ts";
+
 export function Navigation() {
   const path = usePathname();
-  useEffect(() => {
-    void ensureSession().catch(() => {});
-  }, []);
   const active =
     path === "/" || path === "/recipes/search"
       ? "find"

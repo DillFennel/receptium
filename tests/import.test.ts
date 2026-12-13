@@ -2,16 +2,14 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
-import { loadCatalog, IngredientCatalog } from "../src/domain/catalog.ts";
-import { loadSeed } from "../src/data/seed.ts";
-import { importRecipes, initializeDatabase } from "../src/data/importer.ts";
+import { IngredientCatalog } from "../src/data/catalog.ts";
+import { catalog, recipes } from "./fixtures.ts";
+import { importRecipes } from "../src/data/importer.ts";
 
-const catalog = loadCatalog(),
-  recipes = loadSeed(catalog);
 test("repeat import preserves recipe identity, timestamps and favorites; changes keep saved recipes", () => {
   const db = new DatabaseSync(":memory:");
   try {
-    assert.equal(importRecipes(db, catalog, recipes).inserted, 50);
+    assert.equal(importRecipes(db, catalog, recipes).inserted, recipes.length);
     const id = recipes[0].id;
     db.prepare("INSERT INTO favorites(session_hash,recipe_id) VALUES(?,?)").run(
       "a".repeat(64),
@@ -21,16 +19,22 @@ test("repeat import preserves recipe identity, timestamps and favorites; changes
       "INSERT INTO reviews(session_hash,recipe_id,rating,text) VALUES(?,?,?,?)",
     ).run("a".repeat(64), id, 5, "Отзыв сохраняется");
     const before = db.prepare("SELECT * FROM recipes WHERE id=?").get(id);
-    assert.equal(importRecipes(db, catalog, recipes).unchanged, 50);
+    assert.equal(importRecipes(db, catalog, recipes).unchanged, recipes.length);
     assert.deepEqual(
       db.prepare("SELECT * FROM recipes WHERE id=?").get(id),
       before,
     );
     const changed = structuredClone(recipes);
+    // ID, который data:prepare вычисляет для записи №9 из источника.
+    changed[0].id = "b0bfe3eb-7160-5c19-9590-9da840587547";
     changed[0].title += " — уточнение";
     const report = importRecipes(db, catalog, changed);
     assert.equal(report.updated, 1);
-    assert.equal(report.unchanged, 49);
+    assert.equal(report.unchanged, recipes.length - 1);
+    assert.equal(
+      db.prepare("SELECT title FROM recipes WHERE id=?").get(id)?.title,
+      changed[0].title,
+    );
     assert.equal(
       db.prepare("SELECT recipe_id FROM favorites").get()?.recipe_id,
       id,
@@ -39,7 +43,10 @@ test("repeat import preserves recipe identity, timestamps and favorites; changes
       db.prepare("SELECT text FROM reviews").get()?.text,
       "Отзыв сохраняется",
     );
-    assert.equal(db.prepare("SELECT count(*) AS n FROM recipes").get()?.n, 50);
+    assert.equal(
+      db.prepare("SELECT count(*) AS n FROM recipes").get()?.n,
+      recipes.length,
+    );
   } finally {
     db.close();
   }
@@ -78,55 +85,24 @@ test("a shared alias cannot silently merge different ingredients", () => {
   );
 });
 
-test("v1 migration merges repeated ingredient rows without losing favorites or original amounts", () => {
+test("import refuses an unsupported database without changing saved recipes", () => {
   const db = new DatabaseSync(":memory:");
   try {
     importRecipes(db, catalog, recipes);
-    const recipe = recipes.find(
-      (r) =>
-        new Set(r.ingredients.map((i) => i.ingredient_id)).size <
-        r.ingredients.length,
-    )!;
+    const id = recipes[0].id;
     db.prepare("INSERT INTO favorites(session_hash,recipe_id) VALUES(?,?)").run(
       "c".repeat(64),
-      recipe.id,
+      id,
     );
-    db.exec("DROP TABLE recipe_ingredients");
-    db.exec(`CREATE TABLE recipe_ingredients (
-      recipe_id TEXT NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
-      position INTEGER NOT NULL, ingredient_id TEXT NOT NULL REFERENCES ingredients(id),
-      original_name TEXT NOT NULL, amount_text TEXT, PRIMARY KEY(recipe_id,position)
-    ) STRICT; PRAGMA user_version=1;`);
-    const insert = db.prepare(
-      "INSERT INTO recipe_ingredients VALUES(?,?,?,?,?)",
-    );
-    for (const r of recipes)
-      for (const l of r.ingredients)
-        insert.run(
-          r.id,
-          l.position,
-          l.ingredient_id,
-          l.original_name,
-          l.amount_text,
-        );
-    initializeDatabase(db);
-    const columns = db.prepare("PRAGMA table_info(recipe_ingredients)").all();
-    assert.equal(columns.find((c) => c.name === "ingredient_id")?.pk, 2);
-    assert.equal(columns.find((c) => c.name === "position")?.pk, 0);
-    assert.equal(
-      db
-        .prepare(
-          "SELECT count(*) AS n FROM recipe_ingredients WHERE recipe_id=?",
-        )
-        .get(recipe.id)?.n,
-      new Set(recipe.ingredients.map((i) => i.ingredient_id)).size,
-    );
+    db.exec("PRAGMA user_version=2");
+    const changes = db.prepare("SELECT total_changes() AS n").get()?.n;
+    assert.throws(() => importRecipes(db, catalog, recipes), /версии 3/);
+    assert.equal(db.prepare("SELECT total_changes() AS n").get()?.n, changes);
     assert.equal(
       db.prepare("SELECT recipe_id FROM favorites").get()?.recipe_id,
-      recipe.id,
+      id,
     );
-    assert.equal(importRecipes(db, catalog, recipes).unchanged, recipes.length);
-    assert.equal(db.prepare("PRAGMA foreign_key_check").all().length, 0);
+    assert.equal(db.prepare("PRAGMA user_version").get()?.user_version, 2);
   } finally {
     db.close();
   }
