@@ -1,50 +1,48 @@
-// Одновременные первые записи должны использовать одну и ту же сессию.
-let sessionReady: Promise<void> | null = null;
-async function ensureSession() {
-  const response = await fetch("/api/v1/ingredients", { cache: "no-store" });
-  if (!response.ok) throw new Error("Не удалось подготовить сеанс.");
-}
+// Как фронтенд обращается к бекенду
+
+// Запросы на запись в одной вкладке выполняются по очереди
+let pendingWrite: Promise<Response | null> | null = null;
+
+// Nginx может вернуть ошибку без сообщения
+const errorMessages: Record<number, string> = {
+  413: "Запрос слишком длинный. Сократите текст.",
+  429: "Слишком много запросов. Попробуйте через минуту.",
+};
 
 export async function api<T>(
   path: string,
   method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
   data?: unknown,
 ): Promise<T> {
-  if (method !== "GET") {
-    sessionReady ??= ensureSession().catch(() => {
-      sessionReady = null;
-      throw new Error("Не удалось подготовить сеанс. Повторите попытку.");
-    });
-    await sessionReady;
-  }
+  const isWrite = method !== "GET";
+  // Ждем пока предыдуший зпрос на запись не закончится
+  while (isWrite && pendingWrite) await pendingWrite;
 
-  let response: Response;
-  try {
-    response = await fetch("/api/v1" + path, {
-      method,
-      cache: "no-store",
-      headers: data === undefined ? {} : { "Content-Type": "application/json" },
-      body: JSON.stringify(data),
-    });
-  } catch {
+  const request = fetch("/api/v1" + path, {
+    method,
+    cache: "no-store",
+    headers: data === undefined ? {} : { "Content-Type": "application/json" },
+    body: JSON.stringify(data),
+  }).catch(() => null); // при сетевой ошибке - null
+
+  if (isWrite) pendingWrite = request; // сохраняем запрос в Promise
+  const response = await request; // Ждем ответа от сервера
+  if (isWrite) pendingWrite = null; // Убираем запрос из Promise
+
+  if (!response) {
     throw new Error(
       "Нет соединения с сервером. Введённые данные сохранены — повторите попытку.",
     );
   }
+  // Запрос вернул пустоту
   if (response.status === 204) return undefined as T;
-  let body;
-  try {
-    body = await response.json();
-  } catch {
-    throw new Error(
-      response.status === 429
-        ? "Слишком много запросов. Попробуйте через минуту."
-        : response.status === 413
-          ? "Запрос слишком длинный. Сократите текст."
-          : "Сервер временно недоступен. Повторите попытку.",
-    );
-  }
-  if (!response.ok)
-    throw new Error(body.error?.message ?? "Не удалось выполнить запрос.");
-  return body.data as T;
+
+  const body = await response.json().catch(() => null);
+  if (response.ok && body) return body.data as T;
+
+  throw new Error(
+    body?.error?.message ??
+      errorMessages[response.status] ??
+      "Сервер временно недоступен. Повторите попытку.",
+  );
 }
