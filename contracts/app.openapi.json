@@ -2,8 +2,8 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Рецептиум — API приложения",
-    "version": "2.0.0",
-    "description": "По разделам 2.2–2.5 документа от 09.12.2026. Сессия определяется HttpOnly cookie. Перед первой записью клиент завершает GET /ingredients. Все ответы с персональными данными: private, no-store. Лимит тела 16 KiB, суммарно до 30 include/exclude. Изменения требуют same-origin."
+    "version": "3.0.0",
+    "description": "По разделам 2.2–2.5 документа от 09.12.2026. Сервер выдаёт HttpOnly cookie при первой записи (POST, PUT или DELETE). GET только читает существующую сессию. Ответы с персональными данными имеют заголовок Cache-Control со значением private, no-store. Лимит тела 16 KiB, суммарно до 30 include/exclude. Изменения требуют same-origin."
   },
   "servers": [
     {
@@ -76,16 +76,6 @@
               }
             }
           },
-          "429": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
@@ -132,7 +122,7 @@
     "/ai/parse-query": {
       "post": {
         "operationId": "parseQuery",
-        "summary": "Полный текст → include/exclude; names сопоставляются сервером",
+        "summary": "Сервер находит ингредиенты по тексту. Обязательные продукты пользователь отмечает вручную.",
         "responses": {
           "200": {
             "description": "Успешный ответ",
@@ -322,16 +312,6 @@
               }
             }
           },
-          "429": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
@@ -371,16 +351,6 @@
                 }
               }
             }
-          },
-          "409": {
-            "description": "Словарь обновился",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
           }
         },
         "parameters": [
@@ -410,7 +380,7 @@
               },
               "maxItems": 30
             },
-            "description": "Ни один продукт не должен входить в рецепт.",
+            "description": "Исключённые продукты не входят в рецепт. Сервер убирает их из include и required.",
             "style": "form",
             "explode": false
           },
@@ -425,18 +395,18 @@
               },
               "maxItems": 30
             },
-            "description": "Подмножество include: ВСЕ продукты должны входить в рецепт.",
+            "description": "Все обязательные продукты должны входить в include и в рецепт. Исключения имеют приоритет.",
             "style": "form",
             "explode": false
           },
           {
-            "name": "q",
+            "name": "query",
             "in": "query",
             "schema": {
               "type": "string",
               "maxLength": 200
             },
-            "description": "Поиск по названию; % и _ — обычные символы."
+            "description": "Поиск по названию. Символы % и _ воспринимаются буквально."
           },
           {
             "name": "category",
@@ -515,14 +485,6 @@
               "default": 12
             },
             "description": "Размер страницы"
-          },
-          {
-            "name": "catalog_version",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            },
-            "description": "Необязательная проверка версии словаря; несовпадение — 409"
           }
         ]
       }
@@ -530,7 +492,7 @@
     "/recipes/{id}": {
       "get": {
         "operationId": "getRecipe",
-        "summary": "Рецепт, рейтинг, свой отзыв и страница публичных отзывов",
+        "summary": "Рецепт, рейтинг, свой отзыв и публичные отзывы",
         "responses": {
           "200": {
             "description": "Успешный ответ",
@@ -592,16 +554,6 @@
               }
             }
           },
-          "429": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
@@ -652,28 +604,6 @@
               "type": "string",
               "format": "uuid"
             }
-          },
-          {
-            "name": "reviews_page",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 100000,
-              "default": 1
-            },
-            "description": "Страница текстовых отзывов"
-          },
-          {
-            "name": "reviews_page_size",
-            "in": "query",
-            "schema": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 50,
-              "default": 10
-            },
-            "description": "Размер страницы отзывов"
           }
         ]
       }
@@ -734,16 +664,6 @@
             }
           },
           "422": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
               "application/json": {
@@ -863,16 +783,6 @@
               }
             }
           },
-          "429": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
@@ -983,16 +893,6 @@
             }
           },
           "422": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
-          "429": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
               "application/json": {
@@ -1122,16 +1022,6 @@
               }
             }
           },
-          "429": {
-            "description": "Ошибка; см. error.code и error.message",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Error"
-                }
-              }
-            }
-          },
           "500": {
             "description": "Ошибка; см. error.code и error.message",
             "content": {
@@ -1190,20 +1080,43 @@
   "components": {
     "schemas": {
       "Ingredient": {
+        "$ref": "./ingredient-catalog.schema.json#/items"
+      },
+      "RecipeIngredient": {
         "type": "object",
         "additionalProperties": false,
         "properties": {
           "id": {
-            "type": "string",
-            "format": "uuid"
+            "$ref": "./ingredient-catalog.schema.json#/items/properties/id"
           },
           "name": {
-            "type": "string"
+            "$ref": "./ingredient-catalog.schema.json#/items/properties/name"
+          },
+          "normalized_name": {
+            "$ref": "./ingredient-catalog.schema.json#/items/properties/normalized_name"
+          },
+          "aliases": {
+            "$ref": "./ingredient-catalog.schema.json#/items/properties/aliases"
+          },
+          "position": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "amount": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 200
           }
         },
         "required": [
           "id",
-          "name"
+          "name",
+          "normalized_name",
+          "aliases",
+          "position",
+          "amount"
         ]
       },
       "SeedRecipe": {
@@ -1280,32 +1193,16 @@
               "type": "object",
               "additionalProperties": false,
               "properties": {
-                "position": {
-                  "type": "integer",
-                  "minimum": 1
+                "id": {
+                  "$ref": "./ingredient-catalog.schema.json#/items/properties/id"
                 },
-                "ingredient_id": {
-                  "type": "string",
-                  "format": "uuid"
-                },
-                "original_name": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 200
-                },
-                "amount_text": {
-                  "type": [
-                    "string",
-                    "null"
-                  ],
-                  "maxLength": 200
+                "amount": {
+                  "$ref": "#/components/schemas/RecipeIngredient/properties/amount"
                 }
               },
               "required": [
-                "position",
-                "ingredient_id",
-                "original_name",
-                "amount_text"
+                "id",
+                "amount"
               ]
             }
           },
@@ -1465,28 +1362,6 @@
             "items": {
               "$ref": "#/components/schemas/Ingredient"
             }
-          },
-          "matched_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 0
-          },
-          "missing_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 0
-          },
-          "score": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 1
           }
         },
         "required": [
@@ -1501,10 +1376,7 @@
           "rating_count",
           "is_favorite",
           "matched",
-          "missing",
-          "matched_count",
-          "missing_count",
-          "score"
+          "missing"
         ]
       },
       "RecipePage": {
@@ -1622,28 +1494,6 @@
               "$ref": "#/components/schemas/Ingredient"
             }
           },
-          "matched_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 0
-          },
-          "missing_count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 0
-          },
-          "score": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "minimum": 0,
-            "maximum": 1
-          },
           "servings": {
             "type": [
               "integer",
@@ -1660,32 +1510,7 @@
           "ingredients": {
             "type": "array",
             "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "ingredient": {
-                  "$ref": "#/components/schemas/Ingredient"
-                },
-                "position": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "original_name": {
-                  "type": "string"
-                },
-                "amount_text": {
-                  "type": [
-                    "string",
-                    "null"
-                  ]
-                }
-              },
-              "required": [
-                "ingredient",
-                "position",
-                "original_name",
-                "amount_text"
-              ]
+              "$ref": "#/components/schemas/RecipeIngredient"
             }
           },
           "source": {
@@ -1731,40 +1556,10 @@
             ]
           },
           "reviews": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "items": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/Review"
-                }
-              },
-              "total": {
-                "type": "integer",
-                "minimum": 0
-              },
-              "page": {
-                "type": "integer",
-                "minimum": 1
-              },
-              "page_size": {
-                "type": "integer",
-                "minimum": 1,
-                "maximum": 50
-              },
-              "total_pages": {
-                "type": "integer",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "items",
-              "total",
-              "page",
-              "page_size",
-              "total_pages"
-            ]
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Review"
+            }
           }
         },
         "required": [
@@ -1780,9 +1575,6 @@
           "is_favorite",
           "matched",
           "missing",
-          "matched_count",
-          "missing_count",
-          "score",
           "servings",
           "steps",
           "ingredients",
@@ -1805,8 +1597,9 @@
           "text"
         ]
       },
-      "ParsedQuery": {
+      "IngredientSelection": {
         "type": "object",
+        "description": "Если продукт попал в несколько списков, exclude имеет приоритет над include и required.",
         "additionalProperties": false,
         "properties": {
           "include": {
@@ -1821,44 +1614,18 @@
               "$ref": "#/components/schemas/Ingredient"
             }
           },
-          "unresolved": {
+          "required": {
             "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "group": {
-                  "enum": [
-                    "include",
-                    "exclude"
-                  ]
-                },
-                "name": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "group",
-                "name"
-              ]
-            }
-          },
-          "conflicts": {
-            "type": "array",
+            "description": "Сразу после разбора запроса список пуст.",
             "items": {
               "$ref": "#/components/schemas/Ingredient"
             }
-          },
-          "catalog_version": {
-            "type": "string"
           }
         },
         "required": [
           "include",
           "exclude",
-          "unresolved",
-          "conflicts",
-          "catalog_version"
+          "required"
         ]
       },
       "ReviewRequest": {
@@ -1899,20 +1666,12 @@
               },
               "message": {
                 "type": "string"
-              },
-              "details": {
-                "type": "object"
               }
             }
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "error",
-          "request_id"
+          "error"
         ]
       },
       "IngredientListResponse": {
@@ -1928,24 +1687,15 @@
                 "items": {
                   "$ref": "#/components/schemas/Ingredient"
                 }
-              },
-              "catalog_version": {
-                "type": "string"
               }
             },
             "required": [
-              "items",
-              "catalog_version"
+              "items"
             ]
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       },
       "RecipeListResponse": {
@@ -1954,15 +1704,10 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/RecipePage"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       },
       "RecipeDetailResponse": {
@@ -1971,15 +1716,10 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/RecipeDetail"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       },
       "ParseResponse": {
@@ -1987,16 +1727,11 @@
         "additionalProperties": false,
         "properties": {
           "data": {
-            "$ref": "#/components/schemas/ParsedQuery"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
+            "$ref": "#/components/schemas/IngredientSelection"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       },
       "FavoriteResponse": {
@@ -2014,15 +1749,10 @@
             "required": [
               "is_favorite"
             ]
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       },
       "ReviewResponse": {
@@ -2031,15 +1761,10 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/Review"
-          },
-          "request_id": {
-            "type": "string",
-            "format": "uuid"
           }
         },
         "required": [
-          "data",
-          "request_id"
+          "data"
         ]
       }
     }

@@ -1,26 +1,32 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { DatabaseSync } from "node:sqlite";
-import { catalog, recipes } from "./fixtures.ts";
-import { importRecipes } from "../src/data/importer.ts";
+import { importSample, recipes } from "./fixtures.ts";
 import { RecipeRepository } from "../src/server/database.ts";
-import { QueryParser } from "../src/server/model.ts";
-import { RateLimiter, Sessions } from "../src/server/services.ts";
+import { createQueryParser } from "../src/server/model.ts";
+import {
+  createModelLimit,
+  createSessionReader,
+} from "../src/server/services.ts";
 import { handleApi } from "../src/server/api.ts";
 import { contractValidator } from "../src/lib/contracts.ts";
+import { emptySelection } from "../src/lib/types.ts";
+
+function testServices(db: DatabaseSync) {
+  importSample(db);
+  const repo = new RecipeRepository(db);
+  return {
+    repo,
+    parseQuery: createQueryParser(repo, "http://127.0.0.1:1"),
+    getSession: createSessionReader("test-secret-only".repeat(4)),
+    checkModelLimit: createModelLimit(),
+    origin: "http://localhost:3000",
+  };
+}
 
 test("anonymous sessions isolate favorites/review editing while sharing aggregate rating and public text", async () => {
   const db = new DatabaseSync(":memory:");
-  importRecipes(db, catalog, recipes);
-  const services = {
-    catalog,
-    repo: new RecipeRepository(db),
-    parser: new QueryParser(catalog, { modelUrl: "http://127.0.0.1:1" }),
-    sessions: new Sessions("test-secret-only".repeat(4)),
-    limiter: new RateLimiter(),
-    origin: "http://localhost:3000",
-    trustProxy: false,
-  };
+  const services = testServices(db);
   const call = (
     method: string,
     path: string,
@@ -51,18 +57,20 @@ test("anonymous sessions isolate favorites/review editing while sharing aggregat
       (await call("GET", "/recipes")).headers.has("set-cookie"),
       false,
     );
-    const first = await call("GET", "/ingredients"),
-      second = await call("GET", "/ingredients");
+    const ingredients = await call("GET", "/ingredients");
+    assert.equal(ingredients.headers.has("set-cookie"), false);
+    await json(ingredients, "IngredientListResponse");
+    const id = recipes[0].id;
+    const first = await call("PUT", "/recipes/" + id + "/favorite"),
+      second = await call("PUT", "/recipes/" + id + "/review", "", {
+        rating: 3,
+      });
     const ca = first.headers.get("set-cookie")!.split(";")[0],
       cb = second.headers.get("set-cookie")!.split(";")[0];
     assert.notEqual(ca, cb);
     assert.match(first.headers.get("set-cookie")!, /HttpOnly/);
-    await json(first, "IngredientListResponse");
-    const id = recipes[0].id;
-    await json(
-      await call("PUT", "/recipes/" + id + "/favorite", ca),
-      "FavoriteResponse",
-    );
+    await json(first, "FavoriteResponse");
+    await json(second, "ReviewResponse");
     await call("PUT", "/recipes/" + id + "/favorite", ca);
     assert.equal(
       (
@@ -89,16 +97,15 @@ test("anonymous sessions isolate favorites/review editing while sharing aggregat
       }),
       "ReviewResponse",
     );
-    await call("PUT", "/recipes/" + id + "/review", cb, { rating: 3 });
     let detail = await json(
       await call("GET", "/recipes/" + id, ca),
       "RecipeDetailResponse",
     );
     assert.equal(detail.rating, 4);
     assert.equal(detail.rating_count, 2);
-    assert.equal(detail.reviews.total, 1);
+    assert.equal(detail.reviews.length, 1);
     assert.equal(detail.own_review.rating, 5);
-    assert.equal(detail.reviews.items[0].text, "<script>test</script>");
+    assert.equal(detail.reviews[0].text, "<script>test</script>");
     assert.equal(JSON.stringify(detail).includes("session_hash"), false);
     await call("PUT", "/recipes/" + id + "/review", ca, {
       rating: 1,
@@ -110,7 +117,7 @@ test("anonymous sessions isolate favorites/review editing while sharing aggregat
     );
     assert.equal(detail.rating, 2);
     assert.equal(detail.rating_count, 2);
-    assert.equal(detail.reviews.total, 0);
+    assert.equal(detail.reviews.length, 0);
     await call("DELETE", "/recipes/" + id + "/review", cb);
     detail = await json(
       await call("GET", "/recipes/" + id, ca),
@@ -174,36 +181,21 @@ test("anonymous sessions isolate favorites/review editing while sharing aggregat
       503,
     );
     assert.equal((await call("GET", "/recipes", ca)).status, 200);
-    importRecipes(db, catalog, recipes);
+    importSample(db);
     assert.equal(
-      services.repo.detail(id, services.sessions.read(ca)!.hash).own_review
-        ?.rating,
+      services.repo.detail(id, services.getSession(ca).hash).own_review?.rating,
       1,
     );
   } finally {
     db.close();
   }
 });
-test("AI rate limit is independent of ordinary catalog reads", async () => {
+test("direct AI requests are limited per session and do not block catalog reads", async () => {
   const db = new DatabaseSync(":memory:");
-  importRecipes(db, catalog, recipes);
-  const limiter = new RateLimiter(),
-    sessions = new Sessions("rate-test".repeat(8)),
-    session = sessions.ensure(null),
-    cookie = session.setCookie!.split(";")[0];
-  const services = {
-    catalog,
-    repo: new RecipeRepository(db),
-    parser: new QueryParser(catalog, { modelUrl: "http://127.0.0.1:1" }),
-    sessions,
-    limiter,
-    origin: "http://localhost:3000",
-    trustProxy: false,
-  };
-  try {
-    for (let i = 0; i < 10; i++)
-      limiter.check("ai:session:" + session.hash, 10);
-    const response = await handleApi(
+  const services = testServices(db);
+  services.parseQuery = async () => emptySelection();
+  const parse = (cookie = "") =>
+    handleApi(
       new Request(services.origin + "/api/v1/ai/parse-query", {
         method: "POST",
         headers: {
@@ -215,8 +207,16 @@ test("AI rate limit is independent of ordinary catalog reads", async () => {
       }),
       services,
     );
+  try {
+    const first = await parse();
+    const cookie = first.headers.get("set-cookie")!.split(";")[0];
+    for (let i = 1; i < 10; i++)
+      assert.equal((await parse(cookie)).status, 200);
+    const response = await parse(cookie);
     assert.equal(response.status, 429);
     assert.equal(response.headers.get("retry-after"), "60");
+    // У другого посетителя свой лимит даже при запуске без Nginx.
+    for (let i = 0; i < 11; i++) assert.equal((await parse()).status, 200);
     assert.equal(
       (
         await handleApi(

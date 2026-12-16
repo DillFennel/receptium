@@ -4,126 +4,98 @@ import { useRouter } from "next/navigation";
 import { api } from "../lib/api-client.ts";
 import {
   emptyFilters,
+  emptySelection,
+  ingredientIds,
+  cleanSelection,
   searchUrl,
-  MAX_PRODUCTS,
   MAX_TEXT_LENGTH,
   type IngredientSelection,
-  type IngredientRef,
-  type ParsedQuery,
-} from "../lib/recipes.ts";
+  type Ingredient,
+} from "../lib/types.ts";
 import { IngredientPicker } from "./ingredient-picker.tsx";
 
 const storageKey = "recipe-search-v2";
 
-function readSelection(
-  saved: IngredientSelection,
-  ingredients: IngredientRef[],
-) {
-  const ids = new Set(ingredients.map((ingredient) => ingredient.id));
-  function knownIds(list: string[], limit: number): string[] {
-    if (!Array.isArray(list)) return [];
-    return list.filter((id) => ids.has(id)).slice(0, limit);
-  }
+type Draft = {
+  text: string;
+  selection: IngredientSelection;
+  notice?: string;
+  error?: string;
+};
 
-  const include = knownIds(saved.include, MAX_PRODUCTS);
-  const exclude = knownIds(saved.exclude, MAX_PRODUCTS - include.length);
-  const required = Array.isArray(saved.required)
-    ? saved.required.filter((id) => include.includes(id))
-    : [];
-  return { include, exclude, required };
+function restoreDraft(ingredients: Ingredient[]): Draft {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
+  // В браузере сохраняем только ID, названия берём из текущего словаря.
+  function restore(ids: string[]) {
+    return ingredients.filter((item) => ids?.includes(item.id));
+  }
+  return {
+    text:
+      typeof saved.text === "string"
+        ? saved.text.slice(0, MAX_TEXT_LENGTH)
+        : "",
+    selection: cleanSelection({
+      include: restore(saved.include),
+      exclude: restore(saved.exclude),
+      required: restore(saved.required),
+    }),
+  };
 }
 
-export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
+export function SearchForm({ ingredients }: { ingredients: Ingredient[] }) {
   const router = useRouter();
-  const [text, setText] = useState(""),
-    [selection, setSelection] = useState<IngredientSelection>({
-      include: [],
-      exclude: [],
-      required: [],
-    });
-  const [unresolved, setUnresolved] = useState<ParsedQuery["unresolved"]>([]);
-  const [busy, setBusy] = useState(false),
-    [error, setError] = useState(""),
-    [notice, setNotice] = useState(""),
-    [ready, setReady] = useState(false);
+  const [draft, setDraft] = useState<Draft>();
+  const [busy, setBusy] = useState(false);
+  const { text, selection } = draft ?? {
+    text: "",
+    selection: emptySelection(),
+  };
+
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(storageKey);
-      if (raw) {
-        const saved = JSON.parse(raw);
-        setSelection(readSelection(saved, ingredients));
-        setText(
-          typeof saved.text === "string"
-            ? saved.text.slice(0, MAX_TEXT_LENGTH)
-            : "",
-        );
-        if (Array.isArray(saved.unresolved))
-          setUnresolved(
-            saved.unresolved
-              .filter(
-                (v: ParsedQuery["unresolved"][number]) =>
-                  v &&
-                  ["include", "exclude"].includes(v.group) &&
-                  typeof v.name === "string",
-              )
-              .slice(0, MAX_PRODUCTS),
-          );
-      }
+      setDraft(restoreDraft(ingredients));
     } catch {}
-    setReady(true);
   }, [ingredients]);
+
   useEffect(() => {
-    if (ready)
-      try {
-        localStorage.setItem(
-          storageKey,
-          JSON.stringify({ text, ...selection, unresolved }),
-        );
-      } catch {}
-  }, [text, selection, unresolved, ready]);
+    if (!draft) return;
+    const { text, selection } = draft;
+    try {
+      localStorage.setItem(
+        storageKey,
+        JSON.stringify({
+          text,
+          include: ingredientIds(selection.include),
+          exclude: ingredientIds(selection.exclude),
+          required: ingredientIds(selection.required),
+        }),
+      );
+    } catch {}
+  }, [draft]);
+
   async function parse() {
     setBusy(true);
-    setError("");
-    setNotice("");
+    let next: Draft;
     try {
-      const result = await api<ParsedQuery>("/ai/parse-query", "POST", {
+      const result = await api<IngredientSelection>("/ai/parse-query", "POST", {
         text,
       });
-      setSelection({
-        include: result.include.map((i) => i.id),
-        exclude: result.exclude.map((i) => i.id),
-        required: [],
-      });
-      setUnresolved(result.unresolved);
-      setNotice(
+      const notice =
         result.include.length || result.exclude.length
           ? "Проверьте продукты и отметьте обязательные. Затем можно искать рецепты."
-          : "Не удалось выделить продукты. Уточните текст или выберите их из списка.",
-      );
-      if (result.conflicts.length)
-        setError(
-          "Некоторые продукты одновременно включены и исключены. Удалите лишние отметки.",
-        );
+          : "Не удалось выделить продукты. Уточните текст или выберите их из списка.";
+      next = { text, selection: result, notice };
     } catch (e) {
-      setError((e as Error).message);
-    } finally {
-      setBusy(false);
+      next = { text, selection, error: (e as Error).message };
     }
+    // Пока модель отвечала, пользователь мог изменить текст или выбрать продукты.
+    setDraft((current) => (current === draft ? next : current));
+    setBusy(false);
   }
   function search() {
-    if (unresolved.length) {
-      setError(
-        "Уточните нераспознанные продукты: добавьте нужный вариант из списка и уберите предупреждение.",
-      );
-      return;
-    }
-    if (selection.include.some((id) => selection.exclude.includes(id))) {
-      setError("Продукт одновременно выбран и исключён. Уточните списки.");
-      return;
-    }
-    const filters = { ...emptyFilters(), ...selection };
-    router.push(searchUrl("results", filters));
+    router.push(searchUrl("results", { ...emptyFilters(), ...selection }));
   }
+
   return (
     <div className="search-workspace">
       <section className="text-query">
@@ -146,7 +118,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
           rows={3}
           maxLength={MAX_TEXT_LENGTH}
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => setDraft({ text: e.target.value, selection })}
           placeholder="Например: есть яйца, лук и рис. Хочу что-нибудь без молока."
         />
         <div className="query-actions">
@@ -156,52 +128,19 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
             disabled={busy || !text.trim()}
             onClick={parse}
           >
-            {busy ? (
-              <>
-                <span className="spinner" />
-                Разбираем запрос…
-              </>
-            ) : (
-              "Разобрать запрос"
-            )}
+            {busy ? "Разбираем запрос…" : "Разобрать запрос"}
           </button>
           <a className="manual-link" href="#products">
             Выбрать вручную <span aria-hidden="true">↓</span>
           </a>
         </div>
-        {error && (
-          <p role="alert" className="message error">
-            {error}
+        {(draft?.error || draft?.notice) && (
+          <p
+            role={draft.error ? "alert" : "status"}
+            className={draft.error ? "message error" : "message success"}
+          >
+            {draft.error || draft.notice}
           </p>
-        )}
-        {notice && (
-          <p role="status" className="message success">
-            {notice}
-          </p>
-        )}
-        {!!unresolved.length && (
-          <div className="message warning">
-            <strong>Нужно уточнить</strong>
-            {unresolved.map((u, index) => (
-              <div className="unresolved" key={index}>
-                <span>
-                  {u.name} —{" "}
-                  {u.group === "include" ? "есть в наличии" : "исключить"}
-                </span>
-                <button
-                  type="button"
-                  onClick={() =>
-                    setUnresolved(unresolved.filter((_, i) => i !== index))
-                  }
-                >
-                  Убрать предупреждение
-                </button>
-              </div>
-            ))}
-            <p>
-              Выберите нужный продукт из словаря или уберите его из запроса.
-            </p>
-          </div>
         )}
       </section>
       <div className="kitchen-photo" aria-hidden="true" />
@@ -213,7 +152,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
         <IngredientPicker
           ingredients={ingredients}
           selection={selection}
-          onChange={setSelection}
+          onChange={(selection) => setDraft({ text, selection })}
         />
         <div className="search-bottom">
           <button
@@ -228,12 +167,7 @@ export function SearchForm({ ingredients }: { ingredients: IngredientRef[] }) {
             <button
               type="button"
               className="quiet-button"
-              onClick={() => {
-                setSelection({ include: [], exclude: [], required: [] });
-                setUnresolved([]);
-                setError("");
-                setNotice("");
-              }}
+              onClick={() => setDraft({ text, selection: emptySelection() })}
             >
               Очистить продукты
             </button>

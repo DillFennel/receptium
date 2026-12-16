@@ -22,7 +22,7 @@ export const CATEGORIES = {
 
 export type Category = keyof typeof CATEGORIES;
 
-export const searchPaths = {
+const searchPaths = {
   catalog: "/recipes",
   favorites: "/favorites",
   results: "/recipes/search",
@@ -33,15 +33,6 @@ export type SearchMode = keyof typeof searchPaths;
 export const MAX_PRODUCTS = 30; // include + exclude <= MAX_PRODUCTS
 export const MAX_TEXT_LENGTH = 4000; // максимальный размер сырого текста от пользователя
 
-// Страница для пагинации
-interface Page<T> {
-  items: T[]; // массив элементов на текущей странице (ReceiptHead[] или Review[])
-  total: number; // кол-во элементов в items
-  page: number; // номер страницы
-  page_size: number; // максимум элементов на странице
-  total_pages: number; // всего страниц
-}
-
 // Ингредиент
 export interface Ingredient {
   id: string;
@@ -51,19 +42,23 @@ export interface Ingredient {
 }
 
 // Ингредиент в рецепте
-export interface RecipeIngredient extends Ingredient {
+interface RecipeIngredient extends Ingredient {
   position: number;
   amount: string | null;
 }
 
-// Краткая информация о рецепте
-export interface ReceiptHead {
+// Общие поля рецепта в файле и в карточке.
+interface RecipeInfo {
   id: string;
   title: string;
   category: Category;
   description: string;
   cooking_time_minutes: number | null;
   image_url: string | null;
+}
+
+// Краткая информация о рецепте
+export interface ReceiptHead extends RecipeInfo {
   ingredient_count: number;
   rating: number | null;
   rating_count: number;
@@ -73,7 +68,13 @@ export interface ReceiptHead {
 }
 
 // Страница карточек рецептов
-export type RecipePage = Page<ReceiptHead>;
+export interface RecipePage {
+  items: ReceiptHead[]; // рецепты на текущей странице
+  total: number; // кол-во рецептов на всех страницах
+  page: number; // номер страницы
+  page_size: number; // максимум рецептов на странице
+  total_pages: number; // всего страниц
+}
 
 // Отзыв
 export interface Review {
@@ -83,14 +84,19 @@ export interface Review {
   updated_at: string;
 }
 
-// Детальная информация о рецепте
-export interface ReceiptFull extends ReceiptHead {
+// Одна строка из recipes.jsonl
+export interface SeedRecipe extends RecipeInfo {
   servings: number | null; // количество порций
   steps: string[]; // шаги приготовления
-  ingredients: RecipeIngredient[];
+  ingredients: { id: string; amount: string | null }[];
   source: { dataset: string; record_id: string; url: string; license: string };
+}
+
+// Детальная информация о рецепте
+export interface ReceiptFull extends ReceiptHead, SeedRecipe {
+  ingredients: RecipeIngredient[];
   own_review: Review | null;
-  reviews: Page<Review>;
+  reviews: Review[];
 }
 
 // Выбор ингридиентов пользователем
@@ -128,16 +134,33 @@ export const emptySelection = (): IngredientSelection => ({
   required: [],
 });
 
+// Для URL и сохранения в браузере достаточно ID.
+export function ingredientIds(items: Ingredient[]) {
+  return items.map((item) => item.id);
+}
+
 // Проверка, есть ли ингридиент в списке
 export function hasIngredient(list: Ingredient[], ingredient: Ingredient) {
   return list.some((item) => item.id === ingredient.id);
 }
 
 // Чистит include и required от пересечений с exclude
-export function removeExcluded(selection: IngredientSelection) {
-  const allowed = (item: Ingredient) => !hasIngredient(selection.exclude, item);
-  selection.include = selection.include.filter(allowed);
-  selection.required = selection.required.filter(allowed);
+export function removeExcluded(items: Ingredient[], exclude: Ingredient[]) {
+  return items.filter((item) => !hasIngredient(exclude, item));
+}
+
+// В форме обязательными могут быть только выбранные продукты.
+export function cleanSelection(selection: IngredientSelection) {
+  const exclude = selection.exclude.slice(0, MAX_PRODUCTS);
+  const include = removeExcluded(selection.include, exclude).slice(
+    0,
+    MAX_PRODUCTS - exclude.length,
+  );
+  return {
+    include,
+    exclude,
+    required: selection.required.filter((item) => hasIngredient(include, item)),
+  };
 }
 
 // Создает пустые фильтры
@@ -157,15 +180,13 @@ export function searchUrl(mode: SearchMode, filters: SearchFilters): string {
   const params = new URLSearchParams();
   for (const key of ["include", "exclude", "required"] as const)
     if (filters[key].length)
-      params.set(
-        key,
-        filters[key].map((ingredient) => ingredient.id).join(","),
-      );
+      params.set(key, ingredientIds(filters[key]).join(","));
   if (filters.query) params.set("query", filters.query);
   if (filters.category) params.set("category", filters.category);
   if (filters.max_time !== null)
     params.set("max_time", String(filters.max_time));
-  if (filters.sort !== "overlap") params.set("sort", filters.sort);
+  if (filters.include.length && filters.sort !== "overlap")
+    params.set("sort", filters.sort);
   if (mode !== "favorites" && filters.favorites_only)
     params.set("favorites_only", "true");
   if (filters.page > 1) params.set("page", String(filters.page));
@@ -178,26 +199,12 @@ export function searchUrl(mode: SearchMode, filters: SearchFilters): string {
 export class ApiError extends Error {
   status: number;
   code: string;
-  details?: Record<string, unknown>;
-  constructor(
-    status: number,
-    code: string,
-    message: string,
-    details?: Record<string, unknown>,
-  ) {
+  constructor(status: number, code: string, message: string) {
     super(message);
     this.status = status;
     this.code = code;
-    this.details = details;
   }
-  toResponseBody(requestId: string) {
-    return {
-      error: {
-        code: this.code,
-        message: this.message,
-        ...(this.details ? { details: this.details } : {}),
-      },
-      request_id: requestId,
-    };
+  toResponseBody() {
+    return { error: { code: this.code, message: this.message } };
   }
 }

@@ -1,15 +1,11 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { searchUrl, type SearchMode } from "../lib/recipes.ts";
-import { RecipeBrowser } from "./recipe-browser.tsx";
-import {
-  pageServices,
-  searchParamsToURL,
-  type SearchParams,
-} from "../server/services.ts";
+import { ApiError, searchUrl, type SearchMode } from "../lib/types.ts";
+import { RecipeBrowser } from "../components/recipe-browser.tsx";
+import { pageServices } from "../server/services.ts";
 import { parseFilters } from "../server/api.ts";
-import { ApiError } from "../lib/errors.ts";
 
+type SearchParams = Record<string, string | string[] | undefined>;
 export type SearchPageProps = { searchParams: Promise<SearchParams> };
 
 const headings = {
@@ -30,13 +26,11 @@ export async function SearchPage({
   mode,
 }: SearchPageProps & { mode: SearchMode }) {
   const { title, description } = headings[mode];
-  const { repo, catalog, sessionHash } = await pageServices();
-  const query = searchParamsToURL(await searchParams);
-  if (mode === "favorites") query.set("favorites_only", "true");
-
+  const { repo, sessionHash } = await pageServices();
   let filters;
   try {
-    filters = parseFilters(query, catalog);
+    filters = parseFilters(Object.entries(await searchParams), repo);
+    if (mode === "favorites") filters.favorites_only = true;
   } catch (error) {
     if (!(error instanceof ApiError)) throw error;
     return (
@@ -68,10 +62,10 @@ export async function SearchPage({
         )}
       </header>
       <RecipeBrowser
-        key={query.toString()}
+        key={searchUrl(mode, filters)}
         data={data}
         applied={filters}
-        ingredients={mode === "results" ? catalog.options : []}
+        ingredients={mode === "results" ? repo.listIngredients() : []}
         mode={mode}
       />
     </>

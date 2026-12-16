@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { CATEGORIES, type RecipeSummary } from "../lib/recipes.ts";
+import { CATEGORIES, type ReceiptHead } from "../lib/types.ts";
 import { api } from "../lib/api-client.ts";
 
 export function FavoriteButton({
@@ -84,8 +84,11 @@ export function FoodImage({
   );
 }
 
-export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
+export function RecipeCard({ recipe }: { recipe: ReceiptHead }) {
   const href = "/recipes/" + recipe.id;
+  const matchPercent = recipe.ingredient_count
+    ? (recipe.matched.length / recipe.ingredient_count) * 100
+    : 0;
   return (
     <article className="recipe-card">
       <div className="recipe-image">
@@ -111,16 +114,16 @@ export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
         <h3>
           <Link href={href}>{recipe.title}</Link>
         </h3>
-        {recipe.score !== null ? (
+        {matchPercent > 0 ? (
           <div className="match-info">
             <div className="match-label">
-              <strong>{Math.round(recipe.score * 100)}% совпадение</strong>
+              <strong>{Math.round(matchPercent)}% совпадение</strong>
               <span>
-                {recipe.matched_count} из {recipe.ingredient_count}
+                {recipe.matched.length} из {recipe.ingredient_count}
               </span>
             </div>
             <div className="match-track" aria-hidden="true">
-              <span style={{ width: recipe.score * 100 + "%" }} />
+              <span style={{ width: matchPercent + "%" }} />
             </div>
             <p>
               <span className="muted">Есть:</span>{" "}
@@ -129,7 +132,7 @@ export function RecipeCard({ recipe }: { recipe: RecipeSummary }) {
             <p className={recipe.missing.length ? "missing" : "all-ready"}>
               {recipe.missing.length ? (
                 <>
-                  <strong>Докупить {recipe.missing_count}:</strong>{" "}
+                  <strong>Докупить {recipe.missing.length}:</strong>{" "}
                   {recipe.missing.map((i) => i.name).join(", ")}
                 </>
               ) : (

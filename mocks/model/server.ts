@@ -15,7 +15,7 @@ const host = process.env.MODEL_MOCK_HOST ?? '127.0.0.1';
 const catalog = loadCatalog();
 const server = createMockModel(catalog, { mode: mode as MockMode, delayMs });
 server.listen(port, host, () =>
-    console.log(`MOCK ONLY — ${mode}; http://${host}:${port}; ${catalog.version}`));
+    console.log(`MOCK ONLY — ${mode}; http://${host}:${port}`));
 for (const signal of ['SIGINT','SIGTERM']) {
     process.on(signal, () => { server.close(); server.closeAllConnections(); });
 }

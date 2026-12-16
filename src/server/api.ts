@@ -1,268 +1,203 @@
-import { randomUUID } from "node:crypto";
 import type { Services } from "./services.ts";
-import type { IngredientCatalog } from "../data/catalog.ts";
+import type { RecipeRepository } from "./database.ts";
 import {
+  ApiError,
   CATEGORIES,
   MAX_PRODUCTS,
   emptyFilters,
+  hasIngredient,
+  removeExcluded,
   type SearchFilters,
-} from "../lib/recipes.ts";
-import { contractValidator } from "../lib/contracts.ts";
-import { ApiError } from "../lib/errors.ts";
+} from "../lib/types.ts";
+import {
+  checkRequestSize,
+  contractValidator,
+  invalid,
+  readJsonBody,
+} from "../lib/contracts.ts";
 
-export async function handleApi(
-  request: Request,
-  services: Services,
-): Promise<Response> {
-  const requestId = randomUUID(),
-    url = new URL(request.url);
+export async function handleApi(request: Request, services: Services) {
   const headers = new Headers({
     "Cache-Control": "private, no-store",
-    "X-Request-ID": requestId,
     "X-Content-Type-Options": "nosniff",
   });
-  const respond = (data: unknown, status = 200) =>
-    status === 204
-      ? new Response(null, { status, headers })
-      : Response.json({ data, request_id: requestId }, { status, headers });
+  const ok = (data: unknown) => Response.json({ data }, { headers });
+  const empty = () => new Response(null, { status: 204, headers });
+
   try {
-    const { catalog, repo, parser, sessions, limiter } = services;
-    const route = url.pathname.replace(/^\/api\/v1/, "");
-    const clientIp = services.trustProxy
-      ? (request.headers.get("x-real-ip") ?? "unknown")
-      : "direct";
+    const { repo, parseQuery, getSession, checkModelLimit } = services;
+    const { method } = request;
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/^\/api\/v1/, "");
+    const params = url.searchParams;
     if (url.href.length > 8192)
       throw new ApiError(414, "URI_TOO_LONG", "Слишком длинный адрес запроса");
-    if (request.method !== "GET") {
-      const origin = request.headers.get("origin"),
-        site = request.headers.get("sec-fetch-site");
-      if (
-        (origin && origin !== services.origin) ||
-        (!origin && site && site !== "same-origin")
-      )
-        throw new ApiError(403, "ORIGIN_NOT_ALLOWED", "Запрос не прошел");
-    }
-    // Создаём сессию только при загрузке словаря и записи данных.
-    const cookie = request.headers.get("cookie");
-    const session =
-      route === "/ingredients" || request.method !== "GET"
-        ? sessions.ensure(cookie)
-        : (sessions.read(cookie) ?? { hash: "" });
-    if (session.setCookie) headers.set("Set-Cookie", session.setCookie);
-    if (request.method === "GET" && route === "/ingredients") {
-      if (url.search)
-        throw new ApiError(
-          422,
-          "VALIDATION_ERROR",
-          "Список ингредиентов не принимает параметры.",
-        );
-      return respond({
-        catalog_version: catalog.version,
-        items: catalog.options,
-      });
-    }
-    if (request.method === "POST" && route === "/ai/parse-query") {
-      limiter.check("ai:session:" + session.hash, 10);
-      limiter.check("ai:ip:" + clientIp, 20);
-      return respond(await parser.parse(await readJson(request), requestId));
-    }
-    if (request.method === "GET" && route === "/recipes")
-      return respond(
-        repo.search(parseFilters(url.searchParams, catalog), session.hash),
-      );
-    const match = route.match(
-      /^\/recipes\/([0-9a-f-]{36})(?:\/(favorite|review))?$/i,
+
+    // Создаём сессию только при записи данных.
+    const write = ["POST", "PUT", "DELETE"].includes(method);
+    if (write) checkOrigin(request.headers, services.origin);
+    const { hash, setCookie } = getSession(
+      request.headers.get("cookie"),
+      write,
     );
-    if (match) {
-      const [, id, action] = match;
-      if (request.method === "GET" && !action) {
-        const { page, pageSize } = parseReviewPagination(url.searchParams);
-        return respond(repo.detail(id, session.hash, page, pageSize));
-      }
-      if (
-        (action === "favorite" || action === "review") &&
-        ["PUT", "DELETE"].includes(request.method)
-      ) {
-        limiter.check("write:" + session.hash, 30);
-        limiter.check("write:ip:" + clientIp, 120);
-        if (action === "favorite") {
-          const data = repo.setFavorite(
-            id,
-            session.hash,
-            request.method === "PUT",
-          );
-          return respond(data, request.method === "DELETE" ? 204 : 200);
-        }
-        if (request.method === "DELETE") {
-          repo.deleteReview(id, session.hash);
-          return respond(null, 204);
-        }
-        return respond(
-          repo.saveReview(
-            id,
-            session.hash,
-            validateReview(await readJson(request)),
-          ),
-        );
-      }
+    if (setCookie) headers.set("Set-Cookie", setCookie);
+
+    if (method === "GET" && path === "/ingredients") {
+      if (url.search) invalid("Список ингредиентов не принимает параметры.");
+      return ok({ items: repo.listIngredients() });
     }
-    throw new ApiError(404, "NOT_FOUND", "Маршрут не найден.");
+
+    if (method === "POST" && path === "/ai/parse-query") {
+      // Nginx ограничивает обращения к модели по IP, приложение — по сессии.
+      checkModelLimit(hash);
+      const body = await readJson(request);
+      return ok(await parseQuery(body));
+    }
+
+    if (method === "GET" && path === "/recipes")
+      return ok(repo.search(parseFilters(params, repo), hash));
+
+    const match = path.match(
+      /^\/recipes\/([0-9a-fA-F-]{36})(?:\/(favorite|review))?$/,
+    );
+    if (!match) notFound();
+    const [, id, action] = match;
+    if (method === "GET" && !action) {
+      if (url.search) invalid("Для просмотра рецепта достаточно его ID.");
+      return ok(repo.detail(id, hash));
+    }
+
+    if (!action || (method !== "PUT" && method !== "DELETE")) notFound();
+    if (action === "favorite") {
+      const saved = method === "PUT";
+      const result = repo.setFavorite(id, hash, saved);
+      return saved ? ok(result) : empty();
+    }
+    if (method === "DELETE") {
+      repo.deleteReview(id, hash);
+      return empty();
+    }
+    const review = validateReview(await readJson(request));
+    return ok(repo.saveReview(id, hash, review));
   } catch (error) {
-    const known =
-      error instanceof ApiError
-        ? error
-        : new ApiError(
-            500,
-            "INTERNAL_ERROR",
-            "Не удалось выполнить запрос. Повторите попытку.",
-          );
-    if (!(error instanceof ApiError))
-      console.error(
-        "Request failed",
-        requestId,
-        error instanceof Error ? error.message : "Unknown error",
-      );
-    if (known.status === 429) headers.set("Retry-After", "60");
-    return Response.json(known.body(requestId), {
-      status: known.status,
+    const failure = error instanceof ApiError ? error : internalError(error);
+    if (failure.status === 429) headers.set("Retry-After", "60");
+    return Response.json(failure.toResponseBody(), {
+      status: failure.status,
       headers,
     });
   }
 }
 
-// Чтение JSON из запроса пользователя или ответа модели.
-const REQUEST_LIMIT = 16 * 1024;
+function internalError(error: unknown) {
+  console.error(error instanceof Error ? error.message : "Unknown error");
+  return new ApiError(
+    500,
+    "INTERNAL_ERROR",
+    "Не удалось выполнить запрос. Повторите попытку.",
+  );
+}
 
-function readJson(request: Request): Promise<unknown> {
+function notFound(): never {
+  throw new ApiError(404, "NOT_FOUND", "Маршрут не найден.");
+}
+
+function checkOrigin(headers: Headers, expected: string) {
+  const origin = headers.get("origin");
+  const site = headers.get("sec-fetch-site");
+  const url = new URL(expected);
+  const localAlias =
+    (url.hostname === "localhost" || url.hostname === "127.0.0.1") &&
+    origin ===
+      expected.replace(
+        url.hostname,
+        url.hostname === "localhost" ? "127.0.0.1" : "localhost",
+      ) &&
+    headers.get("host") === new URL(origin).host;
   if (
-    !request.headers
-      .get("content-type")
-      ?.toLowerCase()
-      .startsWith("application/json")
+    (origin && origin !== expected && !localAlias) ||
+    (!origin && site && site !== "same-origin")
   )
+    throw new ApiError(403, "ORIGIN_NOT_ALLOWED", "Запрос не прошел");
+}
+
+function readJson(request: Request) {
+  const header = request.headers.get("content-type");
+  const type = header?.split(";")[0].trim().toLowerCase();
+  if (type !== "application/json")
     throw new ApiError(415, "CONTENT_TYPE", "Используйте формат JSON.");
-  if (Number(request.headers.get("content-length") ?? 0) > REQUEST_LIMIT)
-    throw new ApiError(413, "BODY_TOO_LARGE", "Слишком большой запрос.");
-  return readJsonBody(request.body, "request");
+  checkRequestSize(Number(request.headers.get("content-length")));
+  return readJsonBody(request.body);
 }
 
-// Читаем по частям, потому что заголовок Content-Length может отсутствовать.
-export async function readJsonBody(
-  body: AsyncIterable<Uint8Array> | null,
-  source: "request" | "model",
-): Promise<unknown> {
-  const limit = source === "model" ? 64 * 1024 : REQUEST_LIMIT;
-  const chunks: Uint8Array[] = [];
-  let size = 0;
-  for await (const chunk of body ?? []) {
-    size += chunk.byteLength;
-    if (size > limit) {
-      if (source === "model")
-        throw new ApiError(
-          502,
-          "MODEL_INVALID_RESPONSE",
-          "Ответ модели слишком большой.",
-        );
-      throw new ApiError(413, "BODY_TOO_LARGE", "Слишком большой запрос.");
-    }
-    chunks.push(chunk);
-  }
-  try {
-    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
-  } catch {
-    if (source === "model")
-      throw new ApiError(
-        502,
-        "MODEL_INVALID_RESPONSE",
-        "Модель вернула некорректный JSON.",
-      );
-    throw new ApiError(400, "INVALID_JSON", "Некорректный JSON.");
-  }
-}
+// В API повторный параметр приходит второй парой, на странице Next.js — массивом.
+type Params = Iterable<[string, string | string[] | undefined]>;
 
-// Проверка параметров поиска и отзывов.
-export function invalid(message: string): never {
-  throw new ApiError(422, "VALIDATION_ERROR", message);
-}
-
-function checkParams(params: URLSearchParams, allowed: string[]) {
-  for (const key of params.keys()) {
-    if (!allowed.includes(key) || params.getAll(key).length > 1)
-      invalid("Неизвестный или повторяющийся параметр.");
-  }
-}
-
-function positiveInteger(value: string | null, max: number, label: string) {
-  if (value === null) return null;
-  if (!/^[1-9]\d*$/.test(value) || Number(value) > max)
+function positiveInteger(
+  value: string | undefined,
+  max: number,
+  label: string,
+) {
+  if (value === undefined) return null;
+  const number = Number(value);
+  if (!/^[1-9]\d*$/.test(value) || number > max)
     invalid(`Проверьте поле «${label}».`);
-  return Number(value);
-}
-
-function parseReviewPagination(params: URLSearchParams) {
-  checkParams(params, ["reviews_page", "reviews_page_size"]);
-  const page = params.get("reviews_page");
-  const size = params.get("reviews_page_size");
-  return {
-    page: positiveInteger(page, 100000, "Страница отзывов") ?? 1,
-    pageSize: positiveInteger(size, 50, "Размер страницы") ?? 10,
-  };
+  return number;
 }
 
 export function parseFilters(
-  params: URLSearchParams,
-  catalog: IngredientCatalog,
+  params: Params,
+  repo: RecipeRepository,
 ): SearchFilters {
   const result = emptyFilters();
-  checkParams(params, [...Object.keys(result), "catalog_version"]);
-  if (
-    params.has("catalog_version") &&
-    params.get("catalog_version") !== catalog.version
-  )
-    throw new ApiError(
-      409,
-      "CATALOG_VERSION_MISMATCH",
-      "Словарь обновился. Перезагрузите страницу и проверьте продукты.",
-    );
+  const input: Record<string, string> = {};
+  for (const [key, value] of params) {
+    if (!Object.hasOwn(result, key)) invalid("Неизвестный параметр.");
+    if (Array.isArray(value) || Object.hasOwn(input, key))
+      invalid("Параметр указан несколько раз.");
+    if (value !== undefined) input[key] = value;
+  }
+
+  const tooMany = `Можно выбрать не более ${MAX_PRODUCTS} продуктов.`;
   for (const key of ["include", "exclude", "required"] as const) {
-    const raw = params.get(key);
-    result[key] = raw ? [...new Set(raw.split(","))] : [];
-    if (
-      result[key].length > MAX_PRODUCTS ||
-      result[key].some((id) => !catalog.byId.has(id))
-    )
+    const raw = input[key];
+    if (!raw) continue;
+    const ids = [...new Set(raw.split(","))];
+    if (ids.length > MAX_PRODUCTS) invalid(tooMany);
+    result[key] = repo.ingredientsByIds(ids);
+    if (result[key].length !== ids.length)
       invalid("Выберите продукты из актуального словаря.");
   }
+  result.include = removeExcluded(result.include, result.exclude);
+  result.required = removeExcluded(result.required, result.exclude);
   if (result.include.length + result.exclude.length > MAX_PRODUCTS)
-    invalid(`Можно выбрать не более ${MAX_PRODUCTS} продуктов.`);
-  if (result.include.some((id) => result.exclude.includes(id)))
-    invalid("Продукт одновременно выбран и исключён. Уточните списки.");
-  if (result.required.some((id) => !result.include.includes(id)))
+    invalid(tooMany);
+  if (result.required.some((item) => !hasIngredient(result.include, item)))
     invalid("Обязательные ингредиенты должны входить в список имеющихся.");
-  result.q = (params.get("q") ?? "").trim();
-  if ([...result.q].length > 200)
+
+  result.query = (input.query ?? "").trim();
+  if ([...result.query].length > 200)
     invalid("Название для поиска слишком длинное.");
-  result.category = params.get("category") ?? "";
+  result.category = input.category ?? "";
   if (result.category && !Object.hasOwn(CATEGORIES, result.category))
     invalid("Неизвестная категория.");
   result.max_time = positiveInteger(
-    params.get("max_time"),
+    input.max_time,
     10080,
     "Время приготовления",
   );
-  const sort = params.get("sort") ?? result.sort;
+
+  const { sort = "overlap", favorites_only = "false" } = input;
   if (sort !== "overlap" && sort !== "missing")
     invalid("Неизвестный способ сортировки.");
+  if (favorites_only !== "true" && favorites_only !== "false")
+    invalid("Укажите true или false.");
   result.sort = sort;
-  const favorite = params.get("favorites_only");
-  if (favorite !== null && !["true", "false"].includes(favorite))
-    invalid("Некорректный фильтр избранного.");
-  result.favorites_only = favorite === "true";
-  result.page =
-    positiveInteger(params.get("page"), 100000, "Страница") ?? result.page;
+  result.favorites_only = favorites_only === "true";
+
+  result.page = positiveInteger(input.page, 100000, "Страница") ?? result.page;
   result.page_size =
-    positiveInteger(params.get("page_size"), 50, "Размер страницы") ??
-    result.page_size;
+    positiveInteger(input.page_size, 50, "Размер страницы") ?? result.page_size;
   return result;
 }
 

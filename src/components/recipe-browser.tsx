@@ -4,14 +4,18 @@ import { useRouter } from "next/navigation";
 import {
   CATEGORIES,
   searchUrl,
-  type SearchMode,
-  type IngredientRef,
+  type Ingredient,
   type RecipePage,
   type SearchFilters,
-} from "../lib/recipes.ts";
+  type SearchMode,
+} from "../lib/types.ts";
 import { IngredientPicker } from "./ingredient-picker.tsx";
-import { Pagination } from "./pagination.tsx";
 import { RecipeCard } from "./recipe-card.tsx";
+
+// На телефоне фильтры изначально свернуты.
+function openFilters(panel: HTMLDetailsElement | null) {
+  if (panel) panel.open = window.innerWidth > 700;
+}
 
 export function RecipeBrowser({
   data,
@@ -21,7 +25,7 @@ export function RecipeBrowser({
 }: {
   data: RecipePage;
   applied: SearchFilters;
-  ingredients: IngredientRef[];
+  ingredients: Ingredient[];
   mode: SearchMode;
 }) {
   const router = useRouter();
@@ -29,121 +33,27 @@ export function RecipeBrowser({
   // В форме можно менять фильтры, пока список показывает предыдущий результат.
   const [filters, setFilters] = useState(applied);
 
-  function applyFilters(next: SearchFilters) {
-    setFilters(next);
+  function change(values: Partial<SearchFilters>) {
+    setFilters({ ...filters, ...values });
+  }
+
+  function apply(next: SearchFilters, page = 1) {
     startTransition(() => {
-      router.push(searchUrl(mode, next), { scroll: false });
+      router.push(searchUrl(mode, { ...next, page }), { scroll: false });
     });
   }
 
-  const filterForm = (desktop = false) => (
-    <form
-      className="filter-form"
-      onSubmit={(e) => {
-        e.preventDefault();
-        applyFilters({ ...filters, page: 1 });
-      }}
-    >
-      <label>
-        Название блюда
-        <input
-          value={filters.q}
-          maxLength={200}
-          onChange={(e) => setFilters({ ...filters, q: e.target.value })}
-          placeholder="Например, сырники"
-        />
-      </label>
-      {desktop && mode === "catalog" ? (
-        <fieldset className="catalog-categories">
-          <legend>Категории</legend>
-          {[["", "Все рецепты"], ...Object.entries(CATEGORIES)].map(
-            ([id, name]) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={applied.category === id}
-                disabled={busy}
-                onClick={() =>
-                  applyFilters({ ...filters, category: id, page: 1 })
-                }
-              >
-                {name}
-              </button>
-            ),
-          )}
-        </fieldset>
-      ) : (
-        <label>
-          Категория
-          <select
-            value={filters.category}
-            onChange={(e) =>
-              setFilters({ ...filters, category: e.target.value })
-            }
-          >
-            <option value="">Все категории</option>
-            {Object.entries(CATEGORIES).map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
-      <label>
-        Время, не более
-        <input
-          type="number"
-          min={1}
-          max={10080}
-          value={filters.max_time ?? ""}
-          onChange={(e) =>
-            setFilters({
-              ...filters,
-              max_time: e.target.value === "" ? null : Number(e.target.value),
-            })
-          }
-          placeholder="Минут"
-        />
-      </label>
-      {mode === "results" && (
-        <label>
-          Сортировка
-          <select
-            value={filters.sort}
-            onChange={(e) =>
-              setFilters({
-                ...filters,
-                sort: e.target.value as SearchFilters["sort"],
-              })
-            }
-          >
-            <option value="overlap">По совпадению продуктов</option>
-            <option value="missing">Минимальные докупки</option>
-          </select>
-        </label>
-      )}
-      <button type="submit" className="button primary" disabled={busy}>
-        Применить фильтры
-      </button>
-      <button
-        type="button"
-        className="quiet-button"
-        onClick={() => {
-          applyFilters({
-            ...filters,
-            q: "",
-            category: "",
-            max_time: null,
-            sort: "overlap",
-            page: 1,
-          });
-        }}
-      >
-        Сбросить фильтры
-      </button>
-    </form>
-  );
+  function reset() {
+    const next = {
+      ...filters,
+      query: "",
+      category: "",
+      max_time: null,
+      sort: "overlap" as const,
+    };
+    setFilters(next);
+    apply(next);
+  }
   return (
     <>
       {mode === "results" && (
@@ -158,12 +68,12 @@ export function RecipeBrowser({
           <IngredientPicker
             ingredients={ingredients}
             selection={filters}
-            onChange={(value) => setFilters({ ...filters, ...value })}
+            onChange={change}
           />
           <button
             type="button"
             className="button secondary"
-            onClick={() => applyFilters({ ...filters, page: 1 })}
+            onClick={() => apply(filters)}
             disabled={busy}
           >
             Обновить подбор
@@ -171,24 +81,89 @@ export function RecipeBrowser({
         </details>
       )}
       <div className="browser-layout">
-        <aside className="filters-desktop">
-          <h2>Фильтры</h2>
-          {filterForm(true)}
-        </aside>
+        <details className="filters" ref={openFilters}>
+          <summary>Фильтры и сортировка</summary>
+          <form
+            className="filter-form"
+            onSubmit={(event) => {
+              event.preventDefault();
+              apply(filters);
+            }}
+          >
+            <label>
+              Название блюда
+              <input
+                value={filters.query}
+                maxLength={200}
+                onChange={(event) => change({ query: event.target.value })}
+                placeholder="Например, сырники"
+              />
+            </label>
+            <label>
+              Категория
+              <select
+                value={filters.category}
+                onChange={(event) => change({ category: event.target.value })}
+              >
+                <option value="">Все категории</option>
+                {Object.entries(CATEGORIES).map(([id, name]) => (
+                  <option key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Время, не более
+              <input
+                type="number"
+                min={1}
+                max={10080}
+                placeholder="Минут"
+                value={filters.max_time ?? ""}
+                onChange={(event) =>
+                  change({
+                    max_time: event.target.value
+                      ? event.target.valueAsNumber
+                      : null,
+                  })
+                }
+              />
+            </label>
+            {mode === "results" && filters.include.length > 0 && (
+              <label>
+                Сортировка
+                <select
+                  value={filters.sort}
+                  onChange={(event) =>
+                    change({
+                      sort: event.target.value as SearchFilters["sort"],
+                    })
+                  }
+                >
+                  <option value="overlap">По совпадению продуктов</option>
+                  <option value="missing">Минимальные докупки</option>
+                </select>
+              </label>
+            )}
+            <button type="submit" className="button primary" disabled={busy}>
+              Применить фильтры
+            </button>
+            <button type="button" className="quiet-button" onClick={reset}>
+              Сбросить фильтры
+            </button>
+          </form>
+        </details>
         <div className="results-area">
-          <details className="filters-mobile">
-            <summary>Фильтры и сортировка</summary>
-            {filterForm()}
-          </details>
           <div className="results-toolbar">
             <p role="status">
               {busy ? "Обновляем рецепты…" : `Найдено рецептов: ${data.total}`}
             </p>
-            <span>
-              {data.total_pages > 0
-                ? `Страница ${data.page} из ${data.total_pages}`
-                : ""}
-            </span>
+            {data.total_pages > 0 && (
+              <span>
+                Страница {data.page} из {data.total_pages}
+              </span>
+            )}
           </div>
           <div aria-busy={busy} className={busy ? "results-loading" : ""}>
             {data.items.length ? (
@@ -199,9 +174,6 @@ export function RecipeBrowser({
               </div>
             ) : (
               <div className="empty-state">
-                <span className="empty-symbol" aria-hidden="true">
-                  ◌
-                </span>
                 <h2>
                   {mode === "favorites"
                     ? "Здесь будут любимые рецепты"
@@ -220,13 +192,27 @@ export function RecipeBrowser({
               </div>
             )}
           </div>
-          <Pagination
-            label="Страницы рецептов"
-            page={data.page}
-            total={data.total_pages}
-            busy={busy}
-            onChange={(page) => applyFilters({ ...applied, page })}
-          />
+          {data.total_pages > 1 && (
+            <nav className="pagination" aria-label="Страницы рецептов">
+              <button
+                className="button secondary"
+                disabled={busy || data.page === 1}
+                onClick={() => apply(applied, data.page - 1)}
+              >
+                ← Назад
+              </button>
+              <span>
+                {data.page} / {data.total_pages}
+              </span>
+              <button
+                className="button secondary"
+                disabled={busy || data.page >= data.total_pages}
+                onClick={() => apply(applied, data.page + 1)}
+              >
+                Далее →
+              </button>
+            </nav>
+          )}
         </div>
       </div>
     </>

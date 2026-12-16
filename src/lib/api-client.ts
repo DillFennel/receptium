@@ -11,23 +11,20 @@ const errorMessages: Record<number, string> = {
 
 export async function api<T>(
   path: string,
-  method: "GET" | "POST" | "PUT" | "DELETE" = "GET",
+  method: "POST" | "PUT" | "DELETE",
   data?: unknown,
 ): Promise<T> {
-  const isWrite = method !== "GET";
-  // Ждем пока предыдуший зпрос на запись не закончится
-  while (isWrite && pendingWrite) await pendingWrite;
+  // Ждём предыдущую запись, чтобы браузер успел получить cookie сессии.
+  while (pendingWrite) await pendingWrite;
 
-  const request = fetch("/api/v1" + path, {
+  pendingWrite = fetch("/api/v1" + path, {
     method,
-    cache: "no-store",
     headers: data === undefined ? {} : { "Content-Type": "application/json" },
     body: JSON.stringify(data),
   }).catch(() => null); // при сетевой ошибке - null
 
-  if (isWrite) pendingWrite = request; // сохраняем запрос в Promise
-  const response = await request; // Ждем ответа от сервера
-  if (isWrite) pendingWrite = null; // Убираем запрос из Promise
+  const response = await pendingWrite;
+  pendingWrite = null;
 
   if (!response) {
     throw new Error(

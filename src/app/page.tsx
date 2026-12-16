@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SearchForm } from "../components/search-form.tsx";
 import { getServices } from "../server/services.ts";
-import { CATEGORIES } from "../lib/recipes.ts";
+import { CATEGORIES } from "../lib/types.ts";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Подбор рецептов" };
@@ -17,10 +17,10 @@ const featuredCategories = [
 ] as const;
 
 export default function Home() {
-  const { catalog } = getServices();
+  const { repo } = getServices();
   return (
     <>
-      <SearchForm ingredients={catalog.options} />
+      <SearchForm ingredients={repo.listIngredients()} />
       <section className="browse-kitchen" aria-labelledby="browse-title">
         <div className="browse-heading">
           <h2 id="browse-title">Рецепты по категориям</h2>

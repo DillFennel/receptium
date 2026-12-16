@@ -4,24 +4,20 @@ import {
   type ServerResponse,
 } from "node:http";
 import { setTimeout as delay } from "node:timers/promises";
-import { randomUUID } from "node:crypto";
-import type { IngredientCatalog } from "../../src/data/catalog.ts";
-import { queryText } from "../../src/server/model.ts";
-import { readJsonBody } from "../../src/server/api.ts";
-import { ApiError } from "../../src/lib/errors.ts";
+import { queryText, readJsonBody } from "../../src/lib/contracts.ts";
+import { ApiError, type Ingredient } from "../../src/lib/types.ts";
 import { mockParse } from "./parser.ts";
 
 export type MockMode =
   "normal" | "unavailable" | "timeout" | "invalid-response";
 
 export function createMockModel(
-  catalog: IngredientCatalog,
+  catalog: Ingredient[],
   options: { mode?: MockMode; delayMs?: number } = {},
 ) {
   const mode = options.mode ?? "normal";
 
   async function handleRequest(req: IncomingMessage, res: ServerResponse) {
-    const requestId = String(req.headers["x-request-id"] ?? randomUUID());
     try {
       if (req.method === "GET" && req.url === "/health/ready") {
         handleHealth(res);
@@ -37,7 +33,7 @@ export function createMockModel(
         error instanceof ApiError
           ? error
           : new ApiError(500, "INTERNAL_ERROR", "Ошибка mock-сервиса.");
-      send(res, known.status, known.body(requestId));
+      send(res, known.status, known.toResponseBody());
     }
   }
 
@@ -45,7 +41,6 @@ export function createMockModel(
     const unavailable = mode === "unavailable";
     send(res, unavailable ? 503 : 200, {
       status: unavailable ? "unavailable" : "ready",
-      catalog_version: catalog.version,
     });
   }
 
@@ -54,12 +49,8 @@ export function createMockModel(
       throw new ApiError(503, "MODEL_UNAVAILABLE", "Mock: сервис недоступен.");
     }
 
-    const body = await readJsonBody(req, "request");
+    const body = await readJsonBody(req);
     const text = queryText(body);
-    const version = req.headers["x-catalog-version"];
-    if (version && version !== catalog.version) {
-      throw new ApiError(409, "CATALOG_VERSION_MISMATCH", "Другой словарь.");
-    }
 
     if (mode === "timeout") {
       return simulateTimeout(res, options.delayMs ?? 12000);
@@ -73,7 +64,6 @@ export function createMockModel(
   function send(res: ServerResponse, status: number, body: unknown) {
     res.writeHead(status, {
       "Content-Type": "application/json; charset=utf-8",
-      "X-Catalog-Version": catalog.version,
     });
     res.end(JSON.stringify(body));
   }

@@ -3,12 +3,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { api } from "../lib/api-client.ts";
-import {
-  CATEGORIES,
-  type RecipeDetail as Detail,
-  type Review,
-} from "../lib/recipes.ts";
-import { Pagination } from "./pagination.tsx";
+import { CATEGORIES, type ReceiptFull, type Review } from "../lib/types.ts";
 import { FavoriteButton, FoodImage } from "./recipe-card.tsx";
 
 const date = new Intl.DateTimeFormat("ru-RU", {
@@ -18,7 +13,7 @@ const date = new Intl.DateTimeFormat("ru-RU", {
   timeZone: "Europe/Moscow",
 });
 
-export function RecipeDetail({ data }: { data: Detail }) {
+export function RecipeDetail({ data }: { data: ReceiptFull }) {
   return (
     <article className="recipe-detail">
       <Link className="back-link" href="/recipes">
@@ -40,7 +35,7 @@ export function RecipeDetail({ data }: { data: Detail }) {
               <strong>
                 {data.rating === null ? "—" : data.rating.toFixed(1)}
               </strong>
-              {data.rating_count} оценок
+              Оценок {data.rating_count}
             </span>
           </div>
           <FavoriteButton id={data.id} saved={data.is_favorite} full />
@@ -52,16 +47,11 @@ export function RecipeDetail({ data }: { data: Detail }) {
       <div className="recipe-content">
         <aside className="ingredients-sheet">
           <h2>Ингредиенты</h2>
-          <p className="muted">
-            {data.servings
-              ? "На " + data.servings + " порций"
-              : "Количество порций не указано"}
-          </p>
           <ul>
             {data.ingredients.map((line) => (
-              <li key={line.ingredient.id}>
-                <span>{line.ingredient.name}</span>
-                <strong>{line.amount_text ?? "Не указано"}</strong>
+              <li key={line.id}>
+                <span>{line.name}</span>
+                <strong>{line.amount ?? "Не указано"}</strong>
               </li>
             ))}
           </ul>
@@ -82,12 +72,7 @@ export function RecipeDetail({ data }: { data: Detail }) {
           )}
           <ol>
             {data.steps.map((step, i) => (
-              <li key={i}>
-                <span className="step-number">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <p>{step}</p>
-              </li>
+              <li key={i}>{step}</li>
             ))}
           </ol>
           <p className="source-note">
@@ -103,7 +88,7 @@ export function RecipeDetail({ data }: { data: Detail }) {
   );
 }
 
-function Reviews({ data }: { data: Detail }) {
+function Reviews({ data }: { data: ReceiptFull }) {
   const router = useRouter();
   const [busy, startTransition] = useTransition();
   const [draft, setDraft] = useState({
@@ -114,19 +99,15 @@ function Reviews({ data }: { data: Detail }) {
     type: "error" | "success";
     text: string;
   }>();
-  const [reviewPage, setReviewPage] = useState<Detail["reviews"]>();
-  const reviews = reviewPage ?? data.reviews;
-  const path = "/recipes/" + data.id;
-
   function save(remove = false) {
+    const path = "/recipes/" + data.id + "/review";
     setMessage(undefined);
     startTransition(async () => {
       try {
         const saved = remove
-          ? await api<void>(path + "/review", "DELETE")
-          : await api<Review>(path + "/review", "PUT", draft);
+          ? await api<void>(path, "DELETE")
+          : await api<Review>(path, "PUT", draft);
         setDraft({ rating: saved?.rating ?? 0, text: saved?.text ?? "" });
-        setReviewPage(undefined);
         router.refresh();
         setMessage({
           type: "success",
@@ -140,34 +121,9 @@ function Reviews({ data }: { data: Detail }) {
     });
   }
 
-  function changePage(page: number) {
-    setMessage(undefined);
-    startTransition(async () => {
-      try {
-        const next = await api<Detail>(path + "?reviews_page=" + page);
-        setReviewPage(next.reviews);
-      } catch (e) {
-        setMessage({ type: "error", text: (e as Error).message });
-      }
-    });
-  }
-
   return (
     <section className="reviews-section">
-      <div className="reviews-heading">
-        <div>
-          <p className="eyebrow">Как получилось у вас?</p>
-          <h2>Оценки и отзывы</h2>
-        </div>
-        <div className="rating-total">
-          <strong>
-            {data.rating === null
-              ? "Нет оценок"
-              : "★ " + data.rating.toFixed(1)}
-          </strong>
-          <span>{data.rating_count} голосов</span>
-        </div>
-      </div>
+      <h2>Оценки и отзывы</h2>
       <div className="reviews-layout">
         <form
           className="review-form"
@@ -242,8 +198,8 @@ function Reviews({ data }: { data: Detail }) {
           )}
         </form>
         <div className="reviews-list" aria-live="polite">
-          {reviews.items.length ? (
-            reviews.items.map((review, i) => (
+          {data.reviews.length ? (
+            data.reviews.map((review, i) => (
               <article className="review" key={review.created_at + ":" + i}>
                 <div className="review-meta">
                   <strong>Посетитель</strong>
@@ -262,18 +218,11 @@ function Reviews({ data }: { data: Detail }) {
               </article>
             ))
           ) : (
-            <div className="empty-reviews">
-              <h3>Первый отзыв может быть вашим</h3>
-              <p>Оценки без комментария учитываются в общем рейтинге.</p>
-            </div>
+            <p className="muted">
+              Пока нет текстовых отзывов. Оценки без комментария учитываются в
+              общем рейтинге.
+            </p>
           )}
-          <Pagination
-            label="Страницы отзывов"
-            page={reviews.page}
-            total={reviews.total_pages}
-            busy={busy}
-            onChange={changePage}
-          />
         </div>
       </div>
     </section>

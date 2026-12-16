@@ -139,14 +139,18 @@ legend {
   padding: 16px var(--gutter);
   gap: 25px;
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.brand,
+.footer-brand {
+  color: var(--ink);
   line-height: 1.2;
   font-size: 24px;
   font-weight: 850;
   letter-spacing: -0.065em;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 .brand-mark {
   border-radius: 13px;
@@ -166,7 +170,7 @@ legend {
   font-weight: 650;
 }
 .header-inner nav a:hover {
-  background: #ffffff;
+  background: white;
 }
 .header-inner nav a[aria-current="page"] {
   background: var(--ink);
@@ -178,13 +182,6 @@ legend {
   gap: 20px;
   color: var(--muted);
   font-size: 13px;
-}
-.footer-brand {
-  color: var(--ink);
-  font:
-    800 24px/1.2 system-ui,
-    sans-serif;
-  letter-spacing: -0.06em;
 }
 .site-footer > div:last-child {
   display: flex;
@@ -255,7 +252,8 @@ legend {
   font-weight: 700;
   font-size: 14px;
 }
-.button.primary {
+.button.primary,
+.favorite-button[aria-pressed="true"] {
   background: var(--accent);
   color: white;
 }
@@ -328,23 +326,13 @@ legend {
   margin-top: 15px;
   overflow-wrap: anywhere;
 }
-.message.error {
+.message.error,
+.favorite-error {
   background: #fae8e2;
   color: #933f29;
 }
 .message.success {
   background: #edf1e8;
-}
-.message.warning {
-  background: #fff1d7;
-  color: #75582a;
-}
-.message button {
-  background: transparent;
-  border: 0;
-  text-decoration: underline;
-  color: inherit;
-  padding: 5px;
 }
 .muted {
   color: var(--muted);
@@ -379,11 +367,6 @@ legend {
   color: var(--muted);
   margin: 15px auto 23px;
   max-width: 480px;
-}
-.empty-symbol {
-  display: block;
-  font-size: 44px;
-  color: #8c9f7d;
 }
 .spinner {
   width: 15px;

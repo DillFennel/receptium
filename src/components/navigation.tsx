@@ -4,12 +4,7 @@ import { usePathname } from "next/navigation";
 
 export function Navigation() {
   const path = usePathname();
-  const active =
-    path === "/" || path === "/recipes/search"
-      ? "find"
-      : path === "/favorites"
-        ? "favorites"
-        : "catalog";
+  const active = path === "/recipes/search" ? "/" : "/" + path.split("/")[1];
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -25,14 +20,14 @@ export function Navigation() {
         </Link>
         <nav aria-label="Основная навигация">
           {[
-            ["find", "/", "Подобрать"],
-            ["catalog", "/recipes", "Каталог"],
-            ["favorites", "/favorites", "Избранное"],
-          ].map(([key, href, label]) => (
+            ["/", "Подобрать"],
+            ["/recipes", "Каталог"],
+            ["/favorites", "Избранное"],
+          ].map(([href, label]) => (
             <Link
-              key={key}
+              key={href}
               href={href}
-              aria-current={active === key ? "page" : undefined}
+              aria-current={active === href ? "page" : undefined}
             >
               {label}
             </Link>

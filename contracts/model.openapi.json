@@ -2,8 +2,8 @@
   "openapi": "3.1.1",
   "info": {
     "title": "Контракт модели извлечения ингредиентов",
-    "version": "2.0.0",
-    "description": "На вход передаётся полный текст. На выходе строго два массива названий. required, фильтры, SQLite и ранжирование обрабатываются приложением. Та же версия ingredient-catalog.json. X-Catalog-Version в запросе/ответе рекомендуется для проверки совместимости; сам JSON не содержит метаданных."
+    "version": "3.0.0",
+    "description": "Модель получает полный текст и возвращает два массива идентификаторов ингредиентов из общего словаря. Приложение проверяет ID, применяет фильтры и ищет рецепты."
   },
   "servers": [
     {
@@ -26,7 +26,7 @@
         },
         "responses": {
           "200": {
-            "description": "Извлечённые названия, включая пустые массивы",
+            "description": "Идентификаторы ингредиентов, включая пустые массивы",
             "content": {
               "application/json": {
                 "schema": {
@@ -40,9 +40,6 @@
           },
           "504": {
             "description": "Тайм-аут"
-          },
-          "409": {
-            "description": "Несовместимый словарь (если версия проверяется)"
           }
         }
       }
@@ -60,9 +57,7 @@
             "maxLength": 4000
           }
         },
-        "required": [
-          "text"
-        ]
+        "required": ["text"]
       },
       "ModelParseResponse": {
         "type": "object",
@@ -73,8 +68,7 @@
             "maxItems": 30,
             "items": {
               "type": "string",
-              "minLength": 1,
-              "maxLength": 120
+              "format": "uuid"
             }
           },
           "exclude": {
@@ -82,15 +76,11 @@
             "maxItems": 30,
             "items": {
               "type": "string",
-              "minLength": 1,
-              "maxLength": 120
+              "format": "uuid"
             }
           }
         },
-        "required": [
-          "include",
-          "exclude"
-        ]
+        "required": ["include", "exclude"]
       }
     }
   }

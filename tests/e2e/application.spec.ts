@@ -28,6 +28,7 @@ test("text → confirmation → required ingredient → recipe → favorites and
   await page.getByLabel("Обязательно в рецепте").first().check();
   await page.getByRole("button", { name: "Найти рецепты" }).click();
   await expect(page).toHaveURL(/\/recipes\/search\?/);
+  await expect(page.locator('option[value="missing"]').first()).toBeAttached();
   await expect(page.locator(".recipe-card").first()).toBeVisible();
   await expect(page.locator(".results-toolbar")).not.toContainText("Обновляем");
   await page.screenshot({
@@ -99,6 +100,69 @@ test("text → confirmation → required ingredient → recipe → favorites and
     ),
   ).toBe(true);
 });
+test("exclusions take priority in parsed text and manual selection", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByLabel("Ваш запрос", { exact: true })
+    .fill("Есть рис и молоко. Хочу без риса.");
+  await page.getByRole("button", { name: "Разобрать запрос" }).click();
+  const search = page.getByRole("button", { name: "Найти рецепты" });
+  await expect(page.locator(".exclude .ingredient-chips")).toContainText("Рис");
+  await expect(page.locator(".include .ingredient-chips")).not.toContainText(
+    "Рис",
+  );
+  await expect(search).toBeEnabled();
+  await page.getByLabel("Обязательно в рецепте").check();
+  await page.reload();
+  await expect(page.getByLabel("Обязательно в рецепте")).toBeChecked();
+  await page
+    .locator(".exclude")
+    .getByRole("button", { name: "Выбрать из списка" })
+    .click();
+  await page.getByRole("dialog").getByLabel("Молоко", { exact: true }).check();
+  await page.getByRole("button", { name: "Готово", exact: true }).click();
+  await expect(page.locator(".include .ingredient-chips")).toHaveCount(0);
+  await search.click();
+  await expect(page).toHaveURL(/\/recipes\/search\?exclude=/);
+  await expect(page.locator('option[value="missing"]')).toHaveCount(0);
+  expect(new URL(page.url()).searchParams.has("required")).toBe(false);
+  await expect(page.locator(".exclude .ingredient-chips")).toContainText("Рис");
+  await expect(page.locator(".exclude .ingredient-chips")).toContainText(
+    "Молоко",
+  );
+});
+test("manual choice by alias survives a late model response", async ({
+  page,
+}) => {
+  await page.goto("/");
+  let release!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/ai/parse-query", async (route) => {
+    const response = await route.fetch();
+    await pending;
+    await route.fulfill({ response });
+  });
+  await page.getByLabel("Ваш запрос", { exact: true }).fill("Есть яйца");
+  const parse = page.getByRole("button", { name: "Разобрать запрос" });
+  await parse.click();
+  try {
+    await page.locator(".include .add-ingredient").click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByRole("searchbox").fill("лавровый лист");
+    await dialog.getByLabel("Лист лавровый", { exact: true }).check();
+    await dialog.getByRole("button", { name: "Готово" }).click();
+  } finally {
+    release();
+  }
+  await expect(parse).toBeEnabled();
+  await expect(page.locator(".include .ingredient-chips")).toContainText(
+    "Лист лавровый",
+  );
+});
 test("model failure preserves text and manual selection remains usable; mobile picker fits viewport", async ({
   page,
 }) => {
@@ -145,17 +209,21 @@ test("model failure preserves text and manual selection remains usable; mobile p
   ).toBe(true);
 });
 
-test("removing the last favorite on a page returns to the previous page", async ({
+test("two quick favorites share a session and removing the last one returns to the previous page", async ({
   page,
 }) => {
+  await page.route("**/api/v1/ingredients", (route) => route.abort());
   await page.goto("/recipes?page_size=2");
   const cards = page.locator(".recipe-card");
-  for (const card of [cards.first(), cards.last()]) {
-    await card.getByRole("button", { name: "Добавить в избранное" }).click();
-    await expect(
-      card.getByRole("button", { name: "Удалить из избранного" }),
-    ).toBeVisible();
-  }
+  const add = cards.getByRole("button", { name: "Добавить в избранное" });
+  await expect(add).toHaveCount(2);
+  // Нажимаем обе кнопки до получения первого ответа.
+  await add.evaluateAll((buttons) => {
+    for (const button of buttons) (button as HTMLButtonElement).click();
+  });
+  await expect(
+    cards.getByRole("button", { name: "Удалить из избранного" }),
+  ).toHaveCount(2);
   await page.goto("/favorites?page_size=1");
   const firstTitle = await cards.locator("h3").innerText();
   await page.getByRole("button", { name: /Далее/ }).click();

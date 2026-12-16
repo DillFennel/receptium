@@ -1,24 +1,32 @@
-import { copyFileSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  renameSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync, backup } from "node:sqlite";
-import { loadCatalog } from "../src/data/catalog.ts";
-import { importRecipes } from "../src/data/importer.ts";
-import {
-  fileHash,
-  readRecipeLines,
-  type FullManifest,
-} from "../src/data/full-dataset.ts";
-import { jsonBytes, projectPath, readJson } from "../src/lib/files.ts";
+import { countIngredients } from "../src/data/catalog.ts";
+import { importDataset, type FullManifest } from "../src/data/full.ts";
+import { formatJson, projectPath, readJson } from "../src/lib/files.ts";
+
+const dryRun = process.argv.includes("--check");
+const args = process.argv.slice(2).filter((arg) => arg !== "--check");
+const mode = args[0] ?? "all";
+if (
+  args.length > 1 ||
+  (mode !== "all" && mode !== "ingredients" && mode !== "recipes")
+)
+  throw new Error("Выберите режим импорта all, ingredients или recipes.");
+const label = mode === "all" ? "full" : mode;
 
 const stage = projectPath(".local/full-prepared");
-const release = readJson<FullManifest>(stage + "/manifest.json");
-const catalog = loadCatalog(stage + "/ingredient-catalog.json");
-if (
-  catalog.version !== release.catalog_version ||
-  fileHash(stage + "/recipes.jsonl") !== release.recipes_sha256
-)
-  throw new Error("Staged dataset checksum mismatch");
-const dryRun = process.argv.includes("--check");
+const manifestPath = projectPath("data/manifest.json");
+const current =
+  !dryRun && mode !== "all" && existsSync(manifestPath)
+    ? readJson<FullManifest>(manifestPath)
+    : null;
 const path = projectPath(
   dryRun
     ? ".local/full-check.sqlite"
@@ -30,7 +38,7 @@ try {
   if (!dryRun) {
     mkdirSync(projectPath(".local/backups"), { recursive: true });
     const snapshot = projectPath(
-      ".local/backups/pre-full-" +
+      `.local/backups/pre-${label}-` +
         new Date().toISOString().replaceAll(":", "-") +
         ".sqlite",
     );
@@ -47,50 +55,45 @@ try {
     });
   const before = interactions();
   const started = performance.now();
-  const report = importRecipes(
-    db,
-    catalog,
-    readRecipeLines(stage + "/recipes.jsonl"),
-  );
-  if (report.inserted + report.updated + report.unchanged !== release.recipes)
-    throw new Error("Source count mismatch");
+  const { manifest, ...report } = importDataset(db, mode, stage);
   if (JSON.stringify(before) !== JSON.stringify(interactions()))
     throw new Error("User interactions changed");
   if (db.prepare("PRAGMA integrity_check").get()?.integrity_check !== "ok")
     throw new Error("Database integrity failure");
   db.exec("ANALYZE; PRAGMA optimize; PRAGMA wal_checkpoint(TRUNCATE);");
+  const summary = {
+    mode,
+    ...report,
+    seconds: (performance.now() - started) / 1000,
+    integrity: "ok",
+    interactions_preserved: true,
+  };
   if (!dryRun) {
     mkdirSync(projectPath("data"), { recursive: true });
-    // Run with web/model stopped: publish the same dictionary and release to both.
-    for (const file of [
-      "recipes.jsonl",
-      "ingredient-catalog.json",
-      "manifest.json",
-    ]) {
+    // Обновляем только файлы и поля manifest.json выбранной части.
+    function publish(file: string) {
       const destination = projectPath("data", file);
       copyFileSync(stage + "/" + file, destination + ".tmp");
       renameSync(destination + ".tmp", destination);
     }
+    const published = { ...manifest };
+    if (mode !== "recipes") publish("ingredient-catalog.json");
+    else
+      published.ingredients =
+        current?.ingredients ?? Number(countIngredients(db));
+    if (mode !== "ingredients") publish("recipes.jsonl");
+    else {
+      published.dataset = current?.dataset ?? manifest.dataset;
+      published.recipes = current?.recipes ?? 0;
+    }
+    writeFileSync(manifestPath + ".tmp", formatJson(published));
+    renameSync(manifestPath + ".tmp", manifestPath);
     writeFileSync(
-      projectPath(".local/full-import-report.json"),
-      jsonBytes({
-        ...report,
-        seconds: (performance.now() - started) / 1000,
-        integrity: "ok",
-        interactions_preserved: true,
-        database: path,
-      }),
+      projectPath(`.local/${label}-import-report.json`),
+      formatJson({ ...summary, database: path }),
     );
   }
-  console.log(
-    jsonBytes({
-      ...report,
-      seconds: (performance.now() - started) / 1000,
-      integrity: "ok",
-      interactions_preserved: true,
-      dry_run: dryRun,
-    }),
-  );
+  console.log(formatJson({ ...summary, dry_run: dryRun }));
 } finally {
   db.close();
 }

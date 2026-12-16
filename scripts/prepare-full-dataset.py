@@ -2,7 +2,6 @@
 
 No live application files or database are changed by this preparation step.
 """
-import collections
 import hashlib
 import json
 import pathlib
@@ -10,7 +9,6 @@ import re
 import subprocess
 import unicodedata
 import uuid
-from datetime import datetime, timezone
 
 import pyarrow.parquet as pq
 
@@ -43,7 +41,6 @@ def normalize(value):
     return " ".join(unicodedata.normalize("NFKC", value).lower().replace("ё", "е").split())
 
 
-sources = []
 for index, (name, expected) in enumerate(FILES):
     path = cache / f"part-{index}.parquet"
     url = f"https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/data/{name}"
@@ -53,16 +50,16 @@ for index, (name, expected) in enumerate(FILES):
         partial.rename(path)
     if sha(path) != expected:
         raise ValueError(f"Source checksum mismatch: {path}")
-    sources.append({"url": url, "sha256": expected, "bytes": path.stat().st_size})
 
 catalog = json.loads((ROOT / "data/ingredient-catalog.json").read_text(encoding="utf-8"))
-ingredient_ids = {}
-for item in catalog["ingredients"]:
-    for name in [item["normalized_name"], *item["aliases"]]:
+ingredients_by_name = {}
+for ingredient in catalog:
+    ingredient["aliases"].sort()
+    for name in [ingredient["normalized_name"], *ingredient["aliases"]]:
         key = normalize(name)
-        if key in ingredient_ids and ingredient_ids[key] != item["id"]:
+        if key in ingredients_by_name and ingredients_by_name[key] != ingredient:
             raise ValueError(f"Ingredient collision: {key}")
-        ingredient_ids[key] = item["id"]
+        ingredients_by_name[key] = ingredient
 
 categories = {
     "Горячие блюда": "main", "Выпечка": "baking", "Десерты": "desserts", "Салаты": "salads",
@@ -71,8 +68,6 @@ categories = {
     "Готовим в мультиварке": "multicooker", "Готовим в пароварке": "steamer", "Готовим в аэрогриле": "airgrill",
     "Украшения для блюд": "decorations", "Приготовление молочных продуктов": "dairy", "Маринад, панировка": "marinades",
 }
-stats = collections.Counter()
-category_counts = collections.Counter()
 ids = set()
 
 
@@ -98,23 +93,22 @@ with (stage / "recipes.jsonl").open("w", encoding="utf-8") as out:
                 if any(c in row["kroshki"] for c in ["Блюда из яиц", "Сырники"]):
                     category = "breakfast"
                 ingredients = []
-                for position, line in enumerate(row["ingredients"], 1):
+                for line in row["ingredients"]:
                     key = normalize(line["name"])
                     if not key:
                         raise ValueError(f"Empty ingredient: {record_id}")
-                    if key not in ingredient_ids:
-                        ingredient_ids[key] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/ingredients/{key}"))
-                        catalog["ingredients"].append({
-                            "id": ingredient_ids[key],
+                    if key not in ingredients_by_name:
+                        ingredient = {
+                            "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/ingredients/{key}")),
                             "name": line["name"].strip(),
                             "normalized_name": key,
                             "aliases": [],
-                        })
+                        }
+                        ingredients_by_name[key] = ingredient
+                        catalog.append(ingredient)
                     ingredients.append({
-                        "position": position,
-                        "ingredient_id": ingredient_ids[key],
-                        "original_name": line["name"].strip(),
-                        "amount_text": (line["count"] or "").strip() or None,
+                        "id": ingredients_by_name[key]["id"],
+                        "amount": (line["count"] or "").strip() or None,
                     })
                 recipe = {
                     "id": str(uuid.uuid5(uuid.NAMESPACE_URL, f"{DATASET}/recipes/{record_id}")),
@@ -128,22 +122,11 @@ with (stage / "recipes.jsonl").open("w", encoding="utf-8") as out:
                 # Retain the recipe, show our placeholder instead of treating an overlay as a photo.
                 if recipe["image_url"] and recipe["image_url"].startswith("/i/"):
                     recipe["image_url"] = None
-                    stats["relative_service_images_omitted"] += 1
                 out.write(json.dumps(recipe, ensure_ascii=False, separators=(",", ":")) + "\n")
-                stats["recipes"] += 1
-                stats["without_steps"] += not bool(recipe["steps"])
-                stats["without_ingredients"] += not bool(ingredients)
-                stats["without_time"] += recipe["cooking_time_minutes"] is None
-                stats["without_servings"] += recipe["servings"] is None
-                stats["max_step_length"] = max(stats["max_step_length"], max(map(len, recipe["steps"]), default=0))
-                category_counts[category] += 1
-        print(f"Prepared {stats['recipes']} recipes", flush=True)
+        print(f"Prepared {len(ids)} recipes", flush=True)
 
-for item in catalog["ingredients"]:
-    item["aliases"].sort()
-catalog["ingredients"].sort(key=lambda i: i["id"])
+catalog.sort(key=lambda i: i["id"])
 dump(stage / "ingredient-catalog.json", catalog)
-catalog_version = "sha256:" + sha(stage / "ingredient-catalog.json")
-report = {"dataset": DATASET, "revision": REVISION, "prepared_at": datetime.now(timezone.utc).isoformat(), "sources": sources, **stats, "ingredients": len(catalog["ingredients"]), "aliases": sum(len(i["aliases"]) for i in catalog["ingredients"]), "categories": dict(sorted(category_counts.items())), "catalog_version": catalog_version, "recipes_sha256": sha(stage / "recipes.jsonl"), "omitted_records": 0, "note": "All source records retained, including absent steps/ingredients. No recipe content generated. Images are remote source URLs only."}
-dump(stage / "manifest.json", report)
-print(json.dumps(report, ensure_ascii=False, indent=2))
+manifest = {"dataset": DATASET, "recipes": len(ids), "ingredients": len(catalog)}
+dump(stage / "manifest.json", manifest)
+print(json.dumps(manifest, ensure_ascii=False, indent=2))

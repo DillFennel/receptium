@@ -1,0 +1,25 @@
+services:
+  app:
+    environment:
+      MODEL_TIMEOUT_MS: "105000"
+  model:
+    build:
+      context: .
+      dockerfile: ai-service/Dockerfile
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      LLM_MODEL: qwen2.5:1.5b
+      TIMEOUT_S: "90"
+      ALLOW_DEBUG: "0"
+    depends_on:
+      - ollama
+  ollama:
+    image: ollama/ollama
+    volumes:
+      - ollama-data:/root/.ollama
+    networks: [backend, model-download]
+    restart: unless-stopped
+volumes:
+  ollama-data:
+networks:
+  model-download:

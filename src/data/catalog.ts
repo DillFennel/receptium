@@ -1,41 +1,70 @@
-import { readFileSync } from "node:fs";
-import type { Catalog, Ingredient } from "./types.ts";
-import { normalizeIngredient, type IngredientRef } from "../lib/recipes.ts";
-import { projectPath, sha256 } from "../lib/files.ts";
+// Загрузка и проверка каталога ингредиентов
+
+import type { DatabaseSync } from "node:sqlite";
+import { normalizeIngredient, type Ingredient } from "../lib/types.ts";
+import { projectPath, readJson } from "../lib/files.ts";
 import { catalogValidator } from "../lib/contracts.ts";
 
-export class IngredientCatalog {
-  version: string;
-  data: Catalog;
-  readonly options: IngredientRef[];
-  byId = new Map<string, Ingredient>();
-  exact = new Map<string, Ingredient>();
-  constructor(bytes: Buffer | string) {
-    this.version = `sha256:${sha256(bytes)}`;
-    this.data = JSON.parse(bytes.toString());
-    if (!catalogValidator(this.data))
-      throw new Error("Invalid ingredient catalog schema");
-    for (const ingredient of this.data.ingredients) {
-      if (this.byId.has(ingredient.id))
-        throw new Error(`Duplicate ingredient ID: ${ingredient.id}`);
-      if (normalizeIngredient(ingredient.name) !== ingredient.normalized_name)
-        throw new Error(`Incorrect normalized name: ${ingredient.name}`);
-      this.byId.set(ingredient.id, ingredient);
-      for (const key of [ingredient.normalized_name, ...ingredient.aliases]) {
-        if (normalizeIngredient(key) !== key || this.exact.has(key))
-          throw new Error(
-            `Catalog alias collision or unnormalized key: ${key}`,
-          );
-        this.exact.set(key, ingredient);
-      }
-    }
-    this.options = this.data.ingredients
-      .map(({ id, name }) => ({ id, name }))
-      .sort((a, b) => a.name.localeCompare(b.name, "ru"));
-  }
-}
+// Если путь не указан, загружаем каталог ингредиентов из data.
 export function loadCatalog(
   path = projectPath("data/ingredient-catalog.json"),
-): IngredientCatalog {
-  return new IngredientCatalog(readFileSync(path));
+) {
+  const ingredients = readJson<Ingredient[]>(path);
+  validateCatalog(ingredients);
+  return ingredients;
+}
+
+// Проверка каталога перед импортом
+export function validateCatalog(items: Ingredient[]) {
+  if (!catalogValidator(items))
+    throw new Error("Invalid ingredient catalog schema");
+
+  const ids = new Set<string>();
+  const names = new Set<string>();
+  for (const { id, name, normalized_name, aliases } of items) {
+    if (ids.has(id)) throw new Error("Duplicate ingredient ID");
+    ids.add(id);
+    if (normalizeIngredient(name) !== normalized_name)
+      throw new Error(`Incorrect normalized name: ${name}`);
+
+    // По названию или синониму можно найти только один ингредиент
+    for (const key of [normalized_name, ...aliases]) {
+      if (normalizeIngredient(key) !== key)
+        throw new Error(`Unnormalized catalog name: ${key}`);
+      if (names.has(key)) throw new Error(`Catalog alias collision: ${key}`);
+      names.add(key);
+    }
+  }
+}
+
+// Кол-во ингридиентов в БД
+export function countIngredients(db: DatabaseSync) {
+  return db.prepare("SELECT COUNT(*) AS n FROM ingredients").get()?.n;
+}
+
+// Сохраняем словарь в транзакции, которую открыла команда импорта
+export function importIngredients(
+  db: DatabaseSync,
+  directory: string,
+  expectedCount: number,
+) {
+  const path = projectPath(directory, "ingredient-catalog.json");
+  const ingredients = loadCatalog(path);
+  if (ingredients.length !== expectedCount)
+    throw new Error("Количество ингредиентов не совпадает с manifest.json.");
+
+  const save = db.prepare(`
+    INSERT INTO ingredients(id, name, normalized_name, aliases_json)
+    VALUES (:id, :name, :normalized_name, :aliases)
+    ON CONFLICT(id) DO UPDATE SET
+      (name, normalized_name, aliases_json) = (:name, :normalized_name, :aliases),
+      updated_at = strftime('%Y-%m-%dT%H:%M:%fZ','now')
+    WHERE (name, normalized_name, aliases_json) <> (:name, :normalized_name, :aliases)`);
+
+  for (const item of ingredients)
+    save.run({ ...item, aliases: JSON.stringify(item.aliases) });
+
+  // Лишние строки означают, что в новом словаре пропущены старые ID.
+  if (countIngredients(db) !== expectedCount)
+    throw new Error("В новом словаре отсутствуют ID из старого словаря.");
 }

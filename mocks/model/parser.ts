@@ -1,20 +1,21 @@
-import type { IngredientCatalog } from "../../src/data/catalog.ts";
-import { normalizeIngredient } from "../../src/lib/recipes.ts";
+import { normalizeIngredient, type Ingredient } from "../../src/lib/types.ts";
 
 /** Deterministic development mock. It is not a trained model or an accuracy claim. */
 export function mockParse(
   text: string,
-  catalog: IngredientCatalog,
+  catalog: Ingredient[],
 ): { include: string[]; exclude: string[] } {
   const normalized = normalizeIngredient(text);
   const variants: Record<string, string[]> = {
     "Яйцо куриное": ["яйцо", "яйца", "яиц", "яйцами", "яйцами куриными"],
     "Лук репчатый": ["лук", "лука", "луком", "луком репчатым"],
     Молоко: ["молока", "молоком"],
-    "Сыр твердый": ["сыр", "сыра", "сыром"],
+    "Сыр твердый": ["сыром твердым", "твердого сыра"],
+    Сыр: ["сыра", "сыром"],
     Томат: ["томатов", "помидоров", "помидорки", "помидорами"],
     Картофель: ["картофеля", "картошки", "картошку"],
-    Морковь: ["моркови", "морковкой"],
+    Морковь: ["моркови", "морковкой", "морковка"],
+    Чеснок: ["чеснока", "чесноком"],
     Рис: ["риса", "рисом"],
     Сахар: ["сахара"],
     Курица: ["курицы", "курицу"],
@@ -23,22 +24,8 @@ export function mockParse(
     "Масло сливочное": ["сливочного масла"],
     "Масло растительное": ["растительного масла"],
   };
-  const names = new Map<string, string>();
-  for (const ingredient of catalog.data.ingredients)
-    for (const alias of [
-      ingredient.normalized_name,
-      ...ingredient.aliases,
-      ...(variants[ingredient.name] ?? []),
-    ])
-      names.set(normalizeIngredient(alias), ingredient.name);
-  // An exact catalog name or curated alias always wins over a mock-only inflection.
-  for (const [name, ingredient] of catalog.exact)
-    names.set(name, ingredient.name);
-  // Ambiguous words remain unresolved for the UI, not guessed as a particular product.
-  for (const name of ["масло", "перец", "мука"])
-    if (!names.has(name)) names.set(name, name);
   const occurrences: { start: number; end: number; name: string }[] = [];
-  for (const [phrase, name] of names) {
+  function find(phrase: string, name: string) {
     let at = normalized.indexOf(phrase);
     while (at !== -1) {
       const before = normalized[at - 1] ?? "",
@@ -48,6 +35,14 @@ export function mockParse(
       at = normalized.indexOf(phrase, at + 1);
     }
   }
+  // При совпадении сначала выбираем название из словаря, затем форму слова из мока.
+  for (const { name, normalized_name, aliases } of catalog) {
+    find(normalized_name, name);
+    for (const alias of aliases) find(alias, name);
+  }
+  for (const { name } of catalog)
+    for (const variant of variants[name] ?? []) find(variant, name);
+
   occurrences.sort((a, b) => a.start - b.start || b.end - a.end);
   const matched: typeof occurrences = [];
   let end = -1;
@@ -72,5 +67,9 @@ export function mockParse(
     (excluded ? exclude : include).add(match.name);
     previous = match.end;
   }
-  return { include: [...include], exclude: [...exclude] };
+  const ids = new Map(catalog.map(({ name, id }) => [name, id]));
+  return {
+    include: [...include].map((name) => ids.get(name)!),
+    exclude: [...exclude].map((name) => ids.get(name)!),
+  };
 }

@@ -1,19 +1,16 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { performance } from "node:perf_hooks";
+import type { Ingredient } from "../src/lib/types.ts";
+
 const base = process.env.APP_BASE_URL ?? "http://localhost:3000";
-const bootstrap = await fetch(base + "/api/v1/ingredients");
-if (!bootstrap.ok) throw new Error("App is unavailable");
-const cookie = bootstrap.headers.get("set-cookie")?.split(";")[0] ?? "";
-const dictionary = (await bootstrap.json()).data.items as {
-  id: string;
-  name: string;
-}[];
+const ingredients = await fetch(base + "/api/v1/ingredients");
+if (!ingredients.ok) throw new Error("App is unavailable");
+const dictionary: Ingredient[] = (await ingredients.json()).data.items;
 const egg = dictionary.find((i) => i.name === "Яйцо куриное")!.id;
-const catalogResponse = await fetch(base + "/api/v1/recipes?page_size=1", {
-  headers: { cookie },
-});
+const catalogResponse = await fetch(base + "/api/v1/recipes?page_size=1");
 if (!catalogResponse.ok) throw new Error("Catalog is unavailable");
 const recipeCount = (await catalogResponse.json()).data.total as number;
+let cookie: string | undefined;
 const results: Record<
   string,
   {
@@ -41,12 +38,13 @@ for (const [name, path, body, count, budget] of [
     const response = await fetch(base + "/api/v1" + path, {
       method: body ? "POST" : "GET",
       headers: {
-        cookie,
+        ...(cookie ? { cookie } : {}),
         origin: base,
         ...(body ? { "content-type": "application/json" } : {}),
       },
       body: body ? JSON.stringify(body) : undefined,
     });
+    cookie ??= response.headers.get("set-cookie")?.split(";")[0];
     const result = await response.json();
     if (!response.ok) throw new Error(JSON.stringify(result));
     values.push(performance.now() - start);

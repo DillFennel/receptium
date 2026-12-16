@@ -9,7 +9,6 @@ services:
       DATABASE_PATH: /app/.local/recipes.sqlite
       MODEL_URL: http://model:8000
       MODEL_TIMEOUT_MS: "10000"
-      TRUST_PROXY: "true"
     volumes:
       - recipe-data:/app/.local
     networks: [frontend, backend]

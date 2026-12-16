@@ -1,3 +1,4 @@
+// Для бэкапов БД
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
 import { DatabaseSync, backup } from "node:sqlite";
