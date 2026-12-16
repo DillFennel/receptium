@@ -3,3 +3,4 @@ uvicorn
 httpx
 numpy
 sentence-transformers
+pymorphy3
