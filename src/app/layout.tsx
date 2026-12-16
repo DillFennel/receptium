@@ -4,6 +4,10 @@ import { Navigation } from "../components/navigation.tsx";
 import "./globals.css";
 import "./kitchen.css";
 export const metadata: Metadata = {
+  icons: {
+    icon: "/chef-cat-logo.png",
+    apple: "/chef-cat-logo.png",
+  },
   title: {
     default: "Рецептиум — что приготовить из того, что есть",
     template: "%s · Рецептиум",
