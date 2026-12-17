@@ -45,82 +45,8 @@ const recipeFields = `r.id, r.title, r.category, r.description, r.cooking_time_m
   (SELECT COUNT(*) FROM reviews WHERE recipe_id=r.id) AS rating_count,
   EXISTS(SELECT 1 FROM favorites WHERE recipe_id=r.id AND session_hash=?) AS is_favorite`;
 
-const eggs = {
-  common: [
-    "яйцо",
-    "яйца",
-    "яйцо куриное",
-    "яйцо сырое",
-    "яйцо отварное",
-    "яйца отварные",
-    "яйцо вареное",
-  ],
-  other: ["яйцо перепелиное", "перепелиные яйца"],
-};
-const productVariants = new Map([
-  ["яйцо", eggs],
-  ["яйца", eggs],
-  [
-    "лук",
-    {
-      common: ["лук репчатый", "лук репчастый", "луковица", "луковица большая"],
-      other: [
-        "лук белый",
-        "лук красный",
-        "лук репчатый красный",
-        "лук зеленый",
-        "лук-порей",
-        "лук-шалот",
-        "шнитт-лук",
-        "порошок луковый",
-      ],
-    },
-  ],
-  [
-    "сыр",
-    {
-      common: ["сыр твердый", "сыр полутвердый", "сыр голландский"],
-      other: [
-        "сыр плавленый",
-        "сыр козий",
-        "сыр голубой",
-        "сыр адыгейский",
-        "сыр сулугуни",
-        "сыр копченый",
-        "сыр сливочный",
-        "сыр колбасный",
-        "сыр мягкий",
-        "сыр творожный",
-        "моцарелла",
-        "пармезан",
-        "фета",
-        "рикотта",
-        "фетаки",
-        "сырок плавленый",
-        "плавленый сырок",
-      ],
-    },
-  ],
-]);
-
 // Класс для работы с БД
 export class RecipeRepository {
-  // Общие названия в датасете имеют собственные ID. Для поиска учитываем
-  // распространённые варианты, сохраняя точность явно выбранных видов.
-  private productIds(item: Ingredient, exclude = false): string[] {
-    const variants = productVariants.get(item.normalized_name);
-    if (!variants) return [item.id];
-    const names = exclude
-      ? [...variants.common, ...variants.other]
-      : variants.common;
-    const rows = this.db
-      .prepare(
-        "SELECT id FROM ingredients WHERE normalized_name IN (SELECT value FROM json_each(?))",
-      )
-      .all(JSON.stringify(names));
-    return [...new Set([item.id, ...rows.map((row) => String(row.id))])];
-  }
-
   private readonly db: DatabaseSync; // открытое подключение к БД
 
   constructor(db: DatabaseSync) {
@@ -187,23 +113,8 @@ export class RecipeRepository {
   // Поиск рецептов
   search(filters: SearchFilters, sessionHash: string | null): RecipePage {
     // Собираем запрос с учётом фильтров.
-    const groups = new Map(
-      filters.include.map((item) => [item.id, this.productIds(item)]),
-    );
-    const available = new Set([...groups.values()].flat());
-    const excluded = filters.exclude.flatMap((item) =>
-      this.productIds(item, true),
-    );
-    const required = filters.required.map(
-      (item) => groups.get(item.id) ?? [item.id],
-    );
-    const { from, params, order } = searchQuery(
-      filters,
-      sessionHash,
-      available,
-      excluded,
-      required,
-    );
+    const available = new Set(filters.include.map((item) => item.id));
+    const { from, params, order } = searchQuery(filters, sessionHash, available);
     const { page, page_size } = filters;
 
     // Считаем все подходящие рецепты.
@@ -329,8 +240,6 @@ function searchQuery(
   filters: SearchFilters,
   sessionHash: string | null,
   available: Set<string>,
-  excluded: string[],
-  required: string[][],
 ) {
   let from = "FROM recipes r";
   let order = "r.normalized_title, r.id";
@@ -373,16 +282,12 @@ function searchQuery(
     );
 
   const composition = "SELECT 1 FROM recipe_ingredients WHERE recipe_id=r.id";
-  // Хотя бы один вариант каждого обязательного продукта.
-  for (const group of required)
-    filter(
-      `EXISTS (${composition} AND ingredient_id IN (SELECT value FROM json_each(?)))`,
-      JSON.stringify(group),
-    );
-  if (excluded.length)
+  for (const item of filters.required)
+    filter(`EXISTS (${composition} AND ingredient_id=?)`, item.id);
+  if (filters.exclude.length)
     filter(
       `NOT EXISTS (${composition} AND ingredient_id IN (SELECT value FROM json_each(?)))`,
-      JSON.stringify(excluded),
+      JSON.stringify(filters.exclude.map((item) => item.id)),
     );
   if (conditions.length) from += " WHERE " + conditions.join(" AND ");
   return { from, params, order };

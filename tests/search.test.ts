@@ -161,50 +161,20 @@ test("recipes without ingredients remain in the catalog and pass exclusions but 
   }
 });
 
-test("Общие продукты учитываются в обязательных, исключениях и докупках, конкретные виды остаются точными", () => {
+test("Выбор и исключение сыра не распространяются на моцареллу", () => {
   const db = new DatabaseSync(":memory:");
   try {
-    const byName = (name: string) =>
-      catalog.find((i) => i.normalized_name === name)!;
-    const eggs = byName("яйца"),
-      onion = byName("лук"),
-      cheese = byName("сыр");
-    const chicken = byName("яйцо куриное"),
-      bulb = byName("лук репчатый");
-    const omelet = recipe("Омлет", [chicken, bulb, byName("сыр твердый")]);
-    const salad = recipe("Салат", [byName("яйцо перепелиное"), bulb]);
-    const snack = recipe("Закуска", [chicken, byName("лук зеленый")]);
-    importSample(db, [omelet, salad, snack]);
+    const cheese = catalog.find((i) => i.normalized_name === "сыр")!;
+    const mozzarella = catalog.find((i) => i.normalized_name === "моцарелла")!;
+    const tomato = catalog.find((i) => i.normalized_name === "томат")!;
+    importSample(db, [recipe("Капрезе", [tomato, mozzarella])]);
     const repo = new RecipeRepository(db);
-    const filters = {
-      ...emptyFilters(),
-      include: [eggs, onion, cheese],
-      required: [eggs, onion],
-    };
-    const found = repo.search(filters, null);
-    assert.deepEqual(
-      found.items.map((r) => r.id),
-      [omelet.id],
-    );
-    assert.deepEqual(found.items[0].missing, []);
-    assert.equal(
-      repo.search(
-        { ...filters, exclude: [cheese], include: [eggs, onion] },
-        null,
-      ).total,
-      0,
-    );
-    assert.equal(
-      repo.search({ ...emptyFilters(), exclude: [onion] }, null).total,
-      0,
-    );
-    assert.equal(
-      repo.search(
-        { ...emptyFilters(), include: [chicken], required: [chicken] },
-        null,
-      ).total,
-      2,
-    );
+    const filters = { ...emptyFilters(), include: [tomato, cheese] };
+    const [item] = repo.search(filters, null).items;
+    assert.deepEqual(item.missing.map((i) => i.id), [mozzarella.id]);
+    assert.equal(repo.search({ ...filters, required: [cheese] }, null).total, 0);
+    const exclude = { ...emptyFilters(), include: [tomato], exclude: [cheese] };
+    assert.equal(repo.search(exclude, null).total, 1);
   } finally {
     db.close();
   }
